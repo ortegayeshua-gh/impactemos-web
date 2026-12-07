@@ -24,8 +24,34 @@ const paypalUrl = "https://www.paypal.com/paypalme/impactemosmx";
 // URL de tu Google Apps Script conectada a la hoja Impactemos México | A.C. (pestaña Board)
 const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyrUJRtqUii7Hr1301pvBC_AjeMvoZILGd6khAAMOtUxIhMYp5pn_Tm5F-PTt77gXs3Eg/exec";
 
-// Fecha objetivo: 12 de diciembre de 2026 a las 10:00 AM (Hora de Tijuana PST -08:00)
-const TARGET_DATE = new Date('2026-12-12T10:00:00-08:00').getTime();
+// Fechas objetivo (Hora de Tijuana PST -08:00)
+const TARGET_DATE_RELLENO = new Date('2026-12-12T10:00:00-08:00').getTime();
+const TARGET_DATE_MEMORIAS = new Date('2026-12-20T10:00:00-08:00').getTime();
+
+// Relación de los 21 niños y niñas del Albergue Las Memorias
+const menoresAlbergue = [
+  { nombre: "Lidia Quiroz", tipo: "NIÑA", edadEs: "14 años", edadEn: "14 years old", ropaEs: "L adulto", ropaEn: "Adult L", calzadoEs: "8 americano", calzadoEn: "8 US" },
+  { nombre: "Briana Ruiz", tipo: "NIÑA", edadEs: "13 años", edadEn: "13 years old", ropaEs: "S adulto", ropaEn: "Adult S", calzadoEs: "5 mexicano", calzadoEn: "5 MX" },
+  { nombre: "Mar Sofia", tipo: "NIÑA", edadEs: "16 años", edadEn: "16 years old", ropaEs: "M", ropaEn: "M", calzadoEs: "23½ mexicano", calzadoEn: "23½ MX" },
+  { nombre: "Tadeo Maya", tipo: "NIÑO", edadEs: "18 años", edadEn: "18 years old", ropaEs: "S juvenil", ropaEn: "Youth S", calzadoEs: "7 americano", calzadoEn: "7 US" },
+  { nombre: "Diego Reinol", tipo: "NIÑO", edadEs: "15 años", edadEn: "15 years old", ropaEs: "L", ropaEn: "L", calzadoEs: "12 americano", calzadoEn: "12 US" },
+  { nombre: "Iker Jimenez", tipo: "NIÑO", edadEs: "9 años", edadEn: "9 years old", ropaEs: "10-11 niño", ropaEn: "Kids 10-11", calzadoEs: "20½ cm", calzadoEn: "20½ cm" },
+  { nombre: "Mateo Jimenez", tipo: "NIÑO", edadEs: "10 años", edadEn: "10 years old", ropaEs: "16", ropaEn: "16", calzadoEs: "23 cm", calzadoEn: "23 cm" },
+  { nombre: "Isabella Rubio", tipo: "NIÑA", edadEs: "10 años", edadEn: "10 years old", ropaEs: "14", ropaEn: "14", calzadoEs: "6 americano", calzadoEn: "6 US" },
+  { nombre: "Cholain Medrano", tipo: "NIÑA", edadEs: "13 años", edadEn: "13 years old", ropaEs: "M", ropaEn: "M", calzadoEs: "4½ americano", calzadoEn: "4½ US" },
+  { nombre: "Karen Gonzales", tipo: "NIÑA", edadEs: "10 años", edadEn: "10 years old", ropaEs: "S", ropaEn: "S", calzadoEs: "5 mexicano", calzadoEn: "5 MX" },
+  { nombre: "Liam Gonzales", tipo: "NIÑO", edadEs: "8 años", edadEn: "8 years old", ropaEs: "7-8", ropaEn: "7-8", calzadoEs: "19 cm", calzadoEn: "19 cm" },
+  { nombre: "Sofia D' Leon", tipo: "NIÑA", edadEs: "3 años", edadEn: "3 years old", ropaEs: "3T", ropaEn: "3T", calzadoEs: "13 cm", calzadoEn: "13 cm" },
+  { nombre: "Emiliano Negrete", tipo: "NIÑO", edadEs: "10 años", edadEn: "10 years old", ropaEs: "16", ropaEn: "16", calzadoEs: "4 americano", calzadoEn: "4 US" },
+  { nombre: "Zoe Trejo", tipo: "NIÑA", edadEs: "14 años", edadEn: "14 years old", ropaEs: "M", ropaEn: "M", calzadoEs: "5 mexicano", calzadoEn: "5 MX" },
+  { nombre: "Leira Ruiz", tipo: "NIÑA", edadEs: "recién nacida", edadEn: "newborn", ropaEs: "recién nacida", ropaEn: "newborn", calzadoEs: "—", calzadoEn: "—" },
+  { nombre: "Jasiel Hernandez", tipo: "NIÑO", edadEs: "2½ años", edadEn: "2½ years old", ropaEs: "3T", ropaEn: "3T", calzadoEs: "14 cm", calzadoEn: "14 cm" },
+  { nombre: "Alessi Quezada", tipo: "NIÑA", edadEs: "14 años", edadEn: "14 years old", ropaEs: "XS", ropaEn: "XS", calzadoEs: "3½ americano", calzadoEn: "3½ US" },
+  { nombre: "Maggie Quezada", tipo: "NIÑA", edadEs: "13 años", edadEn: "13 years old", ropaEs: "XS", ropaEn: "XS", calzadoEs: "3 americano", calzadoEn: "3 US" },
+  { nombre: "Paola Lopez", tipo: "NIÑA", edadEs: "10 años", edadEn: "10 years old", ropaEs: "10", ropaEn: "10", calzadoEs: "1 americano", calzadoEn: "1 US" },
+  { nombre: "Keila Lopez", tipo: "NIÑA", edadEs: "10 años", edadEn: "10 years old", ropaEs: "10", ropaEn: "10", calzadoEs: "1 americano", calzadoEn: "1 US" },
+  { nombre: "Celeste Cuadros", tipo: "NIÑA", edadEs: "10 años", edadEn: "10 years old", ropaEs: "S", ropaEn: "S", calzadoEs: "5 mexicano", calzadoEn: "5 MX" }
+];
 
 // Historias emotivas asociadas a cada fotografía (títulos y nombres propios se conservan)
 const galeriaHistorias = [
@@ -61,14 +87,26 @@ const galeriaHistorias = [
   }
 ];
 
-const opcionesActividad = [
+const opcionesActividadEs = [
   "Llevemos Esperanza al Relleno Sanitario de Tijuana (12 de Diciembre 2026)",
+  "Ser madrina o padrino en el Albergue Las Memorias",
   "Voluntariado general / Próximas actividades",
   "Juntos Somos Más",
   "EcoImpacto México",
   "Zoolidario México",
   "Red de Líderes",
   "Otra"
+];
+
+const opcionesActividadEn = [
+  "Llevemos Esperanza al Relleno Sanitario de Tijuana (12 de Diciembre 2026)",
+  "Become a godmother or godfather at Albergue Las Memorias",
+  "General volunteering / Upcoming activities",
+  "Juntos Somos Más",
+  "EcoImpacto México",
+  "Zoolidario México",
+  "Red de Líderes",
+  "Other"
 ];
 
 const estadosRepublica = [
@@ -156,6 +194,20 @@ const initialFormState = {
   comentarios: ""
 };
 
+const calcularTiempoRestante = (targetTimestamp) => {
+  const difference = targetTimestamp - Date.now();
+  if (difference <= 0) {
+    return { dias: 0, horas: 0, minutos: 0, segundos: 0, finalizado: true };
+  }
+  return {
+    dias: Math.floor(difference / (1000 * 60 * 60 * 24)),
+    horas: Math.floor((difference / (1000 * 60 * 60)) % 24),
+    minutos: Math.floor((difference / 1000 / 60) % 60),
+    segundos: Math.floor((difference / 1000) % 60),
+    finalizado: false
+  };
+};
+
 const translations = {
   es: {
     navInicio: "Inicio",
@@ -195,6 +247,45 @@ const translations = {
     btnVoluntario: "📝 Regístrate como Voluntario",
     btnPaypal: "💳 Dona a través de PayPal",
     btnKevin: "💬 Mensaje a Kevin (Donación en Especie)",
+
+    // Sección Albergue Las Memorias
+    memoriasTagSuperior: "Actividad Solidaria • Apadrinamiento",
+    memoriasTituloPrefijo: "¡Llevemos",
+    memoriasTituloCursiva: "Alegría",
+    memoriasTituloSufijo: "al Albergue Las Memorias!",
+    memoriasSubtitulo: "Entrega de obsequios y convivencia con los niños y niñas del albergue",
+    memoriasFinalizado: "✨ ¡Hoy es el gran día! Llevamos alegría al Albergue Las Memorias.",
+    memoriasCuentaPiePrefix: "...para llevar",
+    memoriasCuentaPieResaltado: "obsequios y convivencia",
+    memoriasCuentaPieSuffix: "al Albergue Las Memorias ✨",
+    labelFecha: "Fecha",
+    valorFechaMemorias: "Domingo 20 de diciembre de 2026",
+    labelHora: "Hora",
+    valorHoraMemorias: "10:00 a. m. – 12:00 p. m.",
+    labelLugar: "Lugar",
+    valorLugarMemorias: "Albergue Las Memorias, Tijuana, B.C.",
+    labelBeneficiarios: "Beneficiarios",
+    valorBeneficiariosMemorias: "21 menores (14 niñas y 7 niños), de recién nacida a 18 años",
+    labelOrganiza: "Organiza",
+    valorOrganizaMemorias: "Impactemos México A.C. y Juntos Somos Más",
+    labelAliado: "Aliado",
+    valorAliadoMemorias: "MM Verdugo Bienes Raíces",
+    labelContactoMemorias: "Contacto para sumarse",
+    valorContactoMemorias: "Por Facebook o WhatsApp desde www.impactemosmx.org",
+    btnSumarseVoluntario: "🙋‍♀️ Sumarse como Voluntario",
+    btnQuieroApadrinar: "🎁 Quiero Apadrinar",
+    btnDonarSeccion: "💙 Donar",
+    apadrinamientoTitulo: "Apadrinamiento — Madrinas y Padrinos",
+    apadrinamientoDesc: "Se buscan madrinas y padrinos que apadrinen a un niño o niña con un obsequio, según su edad, talla de ropa y calzado. Quien quiera sumarse nos escribe por Facebook o WhatsApp desde www.impactemosmx.org.",
+    relacionTitulo: "Relación de niños y niñas",
+    relacionSub: "21 menores (14 niñas y 7 niños) • Selecciona tu favorito para apadrinar",
+    chipNina: "NIÑA",
+    chipNino: "NIÑO",
+    labelEdad: "Edad",
+    labelRopa: "Ropa",
+    labelCalzado: "Calzado",
+    apadrinarEsteMenor: "Apadrinar",
+
     quienesBadge: "Institucional",
     quienesTitulo: "¿Quiénes Somos?",
     quienesDesc: "Constituida legalmente en julio de 2026 en Tijuana, Baja California, Impactemos México A.C. es una organización civil sin fines de lucro comprometida con mejorar la calidad de vida de las comunidades en situación de vulnerabilidad.",
@@ -376,6 +467,45 @@ const translations = {
     btnVoluntario: "📝 Register as a Volunteer",
     btnPaypal: "💳 Donate via PayPal",
     btnKevin: "💬 Message Kevin (In-Kind Donation)",
+
+    // Sección Albergue Las Memorias
+    memoriasTagSuperior: "Solidarity Event • Sponsorship",
+    memoriasTituloPrefijo: "¡Llevemos",
+    memoriasTituloCursiva: "Alegría",
+    memoriasTituloSufijo: "al Albergue Las Memorias!",
+    memoriasSubtitulo: "Gift distribution and time together with the boys and girls of the shelter",
+    memoriasFinalizado: "✨ Today is the big day! Bringing joy to Albergue Las Memorias.",
+    memoriasCuentaPiePrefix: "...until we bring",
+    memoriasCuentaPieResaltado: "gifts and fellowship",
+    memoriasCuentaPieSuffix: "to Albergue Las Memorias ✨",
+    labelFecha: "Date",
+    valorFechaMemorias: "Sunday, December 20, 2026",
+    labelHora: "Time",
+    valorHoraMemorias: "10:00 a. m. – 12:00 p. m.",
+    labelLugar: "Location",
+    valorLugarMemorias: "Albergue Las Memorias, Tijuana, B.C.",
+    labelBeneficiarios: "Beneficiaries",
+    valorBeneficiariosMemorias: "21 children & youth (14 girls and 7 boys), from newborn to 18 years old",
+    labelOrganiza: "Organized by",
+    valorOrganizaMemorias: "Impactemos México A.C. and Juntos Somos Más",
+    labelAliado: "Partner",
+    valorAliadoMemorias: "MM Verdugo Bienes Raíces",
+    labelContactoMemorias: "Contact to join",
+    valorContactoMemorias: "Via Facebook or WhatsApp from www.impactemosmx.org",
+    btnSumarseVoluntario: "🙋‍♀️ Join as a Volunteer",
+    btnQuieroApadrinar: "🎁 I Want to Sponsor",
+    btnDonarSeccion: "💙 Donate",
+    apadrinamientoTitulo: "Sponsorship — Godmothers & Godfathers",
+    apadrinamientoDesc: "We are looking for godmothers and godfathers to sponsor a boy or girl with a gift based on their age, clothing size, and shoe size. Anyone who wants to join can message us on Facebook or WhatsApp from www.impactemosmx.org.",
+    relacionTitulo: "List of boys and girls",
+    relacionSub: "21 children & youth (14 girls and 7 boys) • Pick one to sponsor",
+    chipNina: "GIRL",
+    chipNino: "BOY",
+    labelEdad: "Age",
+    labelRopa: "Clothing",
+    labelCalzado: "Shoes",
+    apadrinarEsteMenor: "Sponsor",
+
     quienesBadge: "Institutional",
     quienesTitulo: "About Us",
     quienesDesc: "Legally incorporated in July 2026 in Tijuana, Baja California, Impactemos México A.C. is a non-profit civil organization committed to improving quality of life in vulnerable communities.",
@@ -539,37 +669,14 @@ export default function App() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitSuccess, setSubmitSuccess] = useState(false);
 
-  // Estado para la cuenta regresiva automatizada
-  const [timeLeft, setTimeLeft] = useState(() => {
-    const difference = TARGET_DATE - Date.now();
-    if (difference <= 0) {
-      return { dias: 0, horas: 0, minutos: 0, segundos: 0, finalizado: true };
-    }
-    return {
-      dias: Math.floor(difference / (1000 * 60 * 60 * 24)),
-      horas: Math.floor((difference / (1000 * 60 * 60)) % 24),
-      minutos: Math.floor((difference / 1000 / 60) % 60),
-      segundos: Math.floor((difference / 1000) % 60),
-      finalizado: false
-    };
-  });
+  // Cuentas regresivas automatizadas
+  const [timeLeftRelleno, setTimeLeftRelleno] = useState(() => calcularTiempoRestante(TARGET_DATE_RELLENO));
+  const [timeLeftMemorias, setTimeLeftMemorias] = useState(() => calcularTiempoRestante(TARGET_DATE_MEMORIAS));
 
-  // Actualización automática cada segundo
   useEffect(() => {
     const timer = setInterval(() => {
-      const difference = TARGET_DATE - Date.now();
-      if (difference <= 0) {
-        setTimeLeft({ dias: 0, horas: 0, minutos: 0, segundos: 0, finalizado: true });
-        clearInterval(timer);
-      } else {
-        setTimeLeft({
-          dias: Math.floor(difference / (1000 * 60 * 60 * 24)),
-          horas: Math.floor((difference / (1000 * 60 * 60)) % 24),
-          minutos: Math.floor((difference / 1000 / 60) % 60),
-          segundos: Math.floor((difference / 1000) % 60),
-          finalizado: false
-        });
-      }
+      setTimeLeftRelleno(calcularTiempoRestante(TARGET_DATE_RELLENO));
+      setTimeLeftMemorias(calcularTiempoRestante(TARGET_DATE_MEMORIAS));
     }, 1000);
 
     return () => clearInterval(timer);
@@ -596,11 +703,12 @@ export default function App() {
     setModalOpen(true);
   };
 
-  // Abrir formulario de registro (con actividad prellenada opcional)
-  const openRegistroModal = (actividadDefault = "") => {
+  // Abrir formulario de registro (con actividad y comentario inicial opcionales)
+  const openRegistroModal = (actividadDefault = "", comentarioDefault = "") => {
     setFormData({
       ...initialFormState,
-      actividad: actividadDefault
+      actividad: actividadDefault,
+      comentarios: comentarioDefault
     });
     setFormError("");
     setSubmitSuccess(false);
@@ -632,6 +740,8 @@ export default function App() {
     e.preventDefault();
     setFormError("");
 
+    const esOtra = formData.actividad === "Otra" || formData.actividad === "Other";
+
     // Validación de campos obligatorios
     if (
       !formData.actividad.trim() ||
@@ -650,7 +760,7 @@ export default function App() {
       return;
     }
 
-    if (formData.actividad === "Otra" && !formData.actividadOtra.trim()) {
+    if (esOtra && !formData.actividadOtra.trim()) {
       setFormError(t.errActividadOtra);
       return;
     }
@@ -676,10 +786,9 @@ export default function App() {
     }
 
     // Preparar valores finales para Google Sheets
-    const actividadFinal =
-      formData.actividad === "Otra"
-        ? `Otra: ${formData.actividadOtra.trim()}`
-        : formData.actividad.trim();
+    const actividadFinal = esOtra
+      ? `Otra: ${formData.actividadOtra.trim()}`
+      : formData.actividad.trim();
 
     const generoFinal =
       formData.genero === "Otros"
@@ -767,8 +876,14 @@ export default function App() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [lightboxIndex, registroModalOpen]);
 
+  const opcionesActividadActuales = lang === 'es' ? opcionesActividadEs : opcionesActividadEn;
+  const esOpcionOtraSeleccionada = formData.actividad === "Otra" || formData.actividad === "Other";
+
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-800 font-sans antialiased selection:bg-blue-600 selection:text-white scroll-smooth">
+    <div
+      style={{ fontFamily: "'Montserrat', sans-serif" }}
+      className="min-h-screen bg-slate-50 text-slate-800 antialiased selection:bg-blue-600 selection:text-white scroll-smooth"
+    >
       {/* 1. Barra de navegación fija */}
       <header className="bg-white/90 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-50 shadow-xs transition-all duration-300">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex justify-between items-center gap-2">
@@ -809,9 +924,7 @@ export default function App() {
               {t.btnUnete}
             </button>
             <a 
-              href={paypalUrl} 
-              target="_blank" 
-              rel="noopener noreferrer"
+              href="#otras-formas-de-ayudar"
               className="bg-teal-600 hover:bg-teal-700 text-white px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-semibold shadow-md shadow-teal-500/25 transition-all duration-300 active:scale-95 text-center"
             >
               {t.btnDona}
@@ -850,7 +963,7 @@ export default function App() {
         </div>
       </section>
 
-      {/* 3. SECCIÓN: Próxima Actividad con Cuenta Regresiva, Imágenes Grandes y Galería Interactiva */}
+      {/* 3. SECCIÓN: Próxima Actividad (Relleno Sanitario) */}
       <section id="proxima-actividad" className="py-20 px-6 max-w-7xl mx-auto">
         <div className="bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 text-white rounded-3xl p-8 sm:p-14 shadow-2xl relative overflow-hidden">
           <div className="absolute top-0 right-0 w-96 h-96 bg-teal-500/10 rounded-full blur-3xl"></div>
@@ -868,7 +981,7 @@ export default function App() {
 
             {/* CUENTA REGRESIVA AUTOMATIZADA */}
             <div className="bg-white/5 backdrop-blur-md border border-teal-400/25 rounded-2xl p-6 sm:p-8 max-w-2xl mx-auto mb-10 shadow-xl">
-              {timeLeft.finalizado ? (
+              {timeLeftRelleno.finalizado ? (
                 <p className="text-xl sm:text-2xl font-black text-teal-300">
                   {t.jornadaFinalizado}
                 </p>
@@ -880,7 +993,7 @@ export default function App() {
                   <div className="grid grid-cols-4 gap-3 sm:gap-5 mb-5">
                     <div className="bg-slate-950/60 border border-white/10 rounded-2xl py-3 sm:py-4 px-2 flex flex-col items-center justify-center shadow-inner">
                       <span className="text-2xl sm:text-4xl font-black text-white tabular-nums">
-                        {String(timeLeft.dias).padStart(2, '0')}
+                        {String(timeLeftRelleno.dias).padStart(2, '0')}
                       </span>
                       <span className="text-[10px] sm:text-xs font-semibold text-teal-300 uppercase tracking-wider mt-1">
                         {t.diasLabel}
@@ -888,7 +1001,7 @@ export default function App() {
                     </div>
                     <div className="bg-slate-950/60 border border-white/10 rounded-2xl py-3 sm:py-4 px-2 flex flex-col items-center justify-center shadow-inner">
                       <span className="text-2xl sm:text-4xl font-black text-white tabular-nums">
-                        {String(timeLeft.horas).padStart(2, '0')}
+                        {String(timeLeftRelleno.horas).padStart(2, '0')}
                       </span>
                       <span className="text-[10px] sm:text-xs font-semibold text-teal-300 uppercase tracking-wider mt-1">
                         {t.horasLabel}
@@ -896,7 +1009,7 @@ export default function App() {
                     </div>
                     <div className="bg-slate-950/60 border border-white/10 rounded-2xl py-3 sm:py-4 px-2 flex flex-col items-center justify-center shadow-inner">
                       <span className="text-2xl sm:text-4xl font-black text-white tabular-nums">
-                        {String(timeLeft.minutos).padStart(2, '0')}
+                        {String(timeLeftRelleno.minutos).padStart(2, '0')}
                       </span>
                       <span className="text-[10px] sm:text-xs font-semibold text-teal-300 uppercase tracking-wider mt-1">
                         {t.minutosLabel}
@@ -904,7 +1017,7 @@ export default function App() {
                     </div>
                     <div className="bg-slate-950/60 border border-white/10 rounded-2xl py-3 sm:py-4 px-2 flex flex-col items-center justify-center shadow-inner">
                       <span className="text-2xl sm:text-4xl font-black text-teal-400 tabular-nums">
-                        {String(timeLeft.segundos).padStart(2, '0')}
+                        {String(timeLeftRelleno.segundos).padStart(2, '0')}
                       </span>
                       <span className="text-[10px] sm:text-xs font-semibold text-teal-300 uppercase tracking-wider mt-1">
                         {t.segundosLabel}
@@ -970,9 +1083,7 @@ export default function App() {
                 <span>{t.btnVoluntario}</span>
               </button>
               <a 
-                href={paypalUrl} 
-                target="_blank" 
-                rel="noopener noreferrer"
+                href="#otras-formas-de-ayudar"
                 className="bg-[#0070ba] hover:bg-[#005ea6] text-white font-bold px-6 py-3.5 rounded-2xl shadow-lg shadow-[#0070ba]/30 transition-all duration-300 text-sm flex items-center space-x-2"
               >
                 <span>{t.btnPaypal}</span>
@@ -985,6 +1096,286 @@ export default function App() {
               >
                 <span>{t.btnKevin}</span>
               </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 3B. NUEVA SECCIÓN: ¡Llevemos Alegría al Albergue Las Memorias! */}
+      <section id="albergue-las-memorias" className="pb-20 px-6 max-w-7xl mx-auto">
+        <div
+          style={{
+            background: "linear-gradient(135deg, #0B1131 0%, #141E52 50%, #1C276F 100%)"
+          }}
+          className="text-white rounded-3xl p-8 sm:p-14 shadow-2xl relative overflow-hidden border border-[#F2C14E]/30"
+        >
+          {/* Destellos decorativos dorados y aqua */}
+          <div
+            style={{ backgroundColor: "rgba(242, 193, 78, 0.14)" }}
+            className="absolute -top-24 -right-24 w-96 h-96 rounded-full blur-3xl pointer-events-none"
+          ></div>
+          <div
+            style={{ backgroundColor: "rgba(168, 240, 234, 0.10)" }}
+            className="absolute -bottom-24 -left-24 w-96 h-96 rounded-full blur-3xl pointer-events-none"
+          ></div>
+
+          <div className="relative z-10 max-w-5xl mx-auto">
+            {/* Encabezado */}
+            <div className="text-center max-w-4xl mx-auto mb-10">
+              <span
+                style={{
+                  borderColor: "rgba(242, 193, 78, 0.5)",
+                  backgroundColor: "rgba(242, 193, 78, 0.12)",
+                  color: "#F2C14E"
+                }}
+                className="inline-block border text-xs sm:text-sm font-extrabold px-4 py-1.5 rounded-full uppercase tracking-wider mb-5"
+              >
+                ✦ {t.memoriasTagSuperior} ✦
+              </span>
+
+              <h2 className="text-3xl sm:text-5xl font-black tracking-tight leading-tight mb-3 text-white">
+                {t.memoriasTituloPrefijo}{" "}
+                <span
+                  style={{
+                    fontFamily: "'Great Vibes', cursive",
+                    color: "#F2C14E"
+                  }}
+                  className="text-5xl sm:text-7xl font-normal px-2 inline-block align-middle"
+                >
+                  {t.memoriasTituloCursiva}
+                </span>{" "}
+                {t.memoriasTituloSufijo}
+              </h2>
+
+              <p className="text-base sm:text-lg text-white/90 font-medium">
+                {t.memoriasSubtitulo}
+              </p>
+            </div>
+
+            {/* Cuenta regresiva automatizada para el 20 de diciembre de 2026 */}
+            <div
+              style={{ borderColor: "rgba(242, 193, 78, 0.35)" }}
+              className="bg-white/5 backdrop-blur-md border rounded-2xl p-6 sm:p-8 max-w-2xl mx-auto mb-10 text-center shadow-xl"
+            >
+              {timeLeftMemorias.finalizado ? (
+                <p style={{ color: "#F2C14E" }} className="text-xl sm:text-2xl font-black">
+                  {t.memoriasFinalizado}
+                </p>
+              ) : (
+                <>
+                  <p style={{ color: "#F2C14E" }} className="text-xs sm:text-sm font-extrabold uppercase tracking-widest mb-4">
+                    {t.faltanLabel}
+                  </p>
+                  <div className="grid grid-cols-4 gap-3 sm:gap-5 mb-5">
+                    <div className="bg-[#0B1131]/80 border border-white/10 rounded-2xl py-3 sm:py-4 px-2 flex flex-col items-center justify-center shadow-inner">
+                      <span className="text-2xl sm:text-4xl font-black text-white tabular-nums">
+                        {String(timeLeftMemorias.dias).padStart(2, '0')}
+                      </span>
+                      <span style={{ color: "#A8F0EA" }} className="text-[10px] sm:text-xs font-bold uppercase tracking-wider mt-1">
+                        {t.diasLabel}
+                      </span>
+                    </div>
+                    <div className="bg-[#0B1131]/80 border border-white/10 rounded-2xl py-3 sm:py-4 px-2 flex flex-col items-center justify-center shadow-inner">
+                      <span className="text-2xl sm:text-4xl font-black text-white tabular-nums">
+                        {String(timeLeftMemorias.horas).padStart(2, '0')}
+                      </span>
+                      <span style={{ color: "#A8F0EA" }} className="text-[10px] sm:text-xs font-bold uppercase tracking-wider mt-1">
+                        {t.horasLabel}
+                      </span>
+                    </div>
+                    <div className="bg-[#0B1131]/80 border border-white/10 rounded-2xl py-3 sm:py-4 px-2 flex flex-col items-center justify-center shadow-inner">
+                      <span className="text-2xl sm:text-4xl font-black text-white tabular-nums">
+                        {String(timeLeftMemorias.minutos).padStart(2, '0')}
+                      </span>
+                      <span style={{ color: "#A8F0EA" }} className="text-[10px] sm:text-xs font-bold uppercase tracking-wider mt-1">
+                        {t.minutosLabel}
+                      </span>
+                    </div>
+                    <div className="bg-[#0B1131]/80 border border-white/10 rounded-2xl py-3 sm:py-4 px-2 flex flex-col items-center justify-center shadow-inner">
+                      <span style={{ color: "#F2C14E" }} className="text-2xl sm:text-4xl font-black tabular-nums">
+                        {String(timeLeftMemorias.segundos).padStart(2, '0')}
+                      </span>
+                      <span style={{ color: "#A8F0EA" }} className="text-[10px] sm:text-xs font-bold uppercase tracking-wider mt-1">
+                        {t.segundosLabel}
+                      </span>
+                    </div>
+                  </div>
+                  <p className="text-sm sm:text-base font-medium text-white/90">
+                    {t.memoriasCuentaPiePrefix}{" "}
+                    <span style={{ color: "#F2C14E" }} className="font-bold">
+                      {t.memoriasCuentaPieResaltado}
+                    </span>{" "}
+                    {t.memoriasCuentaPieSuffix}
+                  </p>
+                </>
+              )}
+            </div>
+
+            {/* Tarjeta de detalles de la actividad */}
+            <div className="bg-white/5 backdrop-blur-md border border-white/15 rounded-2xl p-6 sm:p-8 mb-10">
+              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 text-sm">
+                <div className="bg-[#0B1131]/60 rounded-xl p-4 border border-white/10">
+                  <p style={{ color: "#F2C14E" }} className="text-xs font-extrabold uppercase tracking-wider mb-1">
+                    📅 {t.labelFecha}
+                  </p>
+                  <p className="text-white font-semibold">{t.valorFechaMemorias}</p>
+                </div>
+                <div className="bg-[#0B1131]/60 rounded-xl p-4 border border-white/10">
+                  <p style={{ color: "#F2C14E" }} className="text-xs font-extrabold uppercase tracking-wider mb-1">
+                    🕒 {t.labelHora}
+                  </p>
+                  <p className="text-white font-semibold">{t.valorHoraMemorias}</p>
+                </div>
+                <div className="bg-[#0B1131]/60 rounded-xl p-4 border border-white/10">
+                  <p style={{ color: "#F2C14E" }} className="text-xs font-extrabold uppercase tracking-wider mb-1">
+                    📍 {t.labelLugar}
+                  </p>
+                  <p className="text-white font-semibold">{t.valorLugarMemorias}</p>
+                </div>
+                <div className="bg-[#0B1131]/60 rounded-xl p-4 border border-white/10">
+                  <p style={{ color: "#A8F0EA" }} className="text-xs font-extrabold uppercase tracking-wider mb-1">
+                    🎁 {t.labelBeneficiarios}
+                  </p>
+                  <p className="text-white font-semibold">{t.valorBeneficiariosMemorias}</p>
+                </div>
+                <div className="bg-[#0B1131]/60 rounded-xl p-4 border border-white/10">
+                  <p style={{ color: "#FF9E94" }} className="text-xs font-extrabold uppercase tracking-wider mb-1">
+                    🤝 {t.labelOrganiza}
+                  </p>
+                  <p className="text-white font-semibold">{t.valorOrganizaMemorias}</p>
+                </div>
+                <div className="bg-[#0B1131]/60 rounded-xl p-4 border border-white/10">
+                  <p style={{ color: "#F2C14E" }} className="text-xs font-extrabold uppercase tracking-wider mb-1">
+                    🏡 {t.labelAliado}
+                  </p>
+                  <p className="text-white font-semibold">{t.valorAliadoMemorias}</p>
+                </div>
+              </div>
+
+              <div className="mt-5 pt-4 border-t border-white/10 text-center text-xs sm:text-sm text-white/85">
+                <strong style={{ color: "#F2C14E" }}>{t.labelContactoMemorias}:</strong>{" "}
+                {t.valorContactoMemorias}
+              </div>
+
+              {/* Botones de acción: Donar, Sumarse como voluntario y Quiero apadrinar */}
+              <div className="mt-7 flex flex-wrap justify-center gap-4">
+                <a
+                  href="#otras-formas-de-ayudar"
+                  style={{ backgroundColor: "#F2C14E", color: "#0B1131" }}
+                  className="hover:opacity-95 font-black px-6 py-3.5 rounded-2xl shadow-lg transition-all duration-300 text-sm flex items-center space-x-2"
+                >
+                  <span>{t.btnDonarSeccion}</span>
+                </a>
+                <button
+                  type="button"
+                  onClick={() => openRegistroModal("Voluntariado general / Próximas actividades", "Interesado(a) en sumarme como voluntario(a) a ¡Llevemos Alegría al Albergue Las Memorias! (20 de diciembre de 2026).")}
+                  style={{ backgroundColor: "#A8F0EA", color: "#0B1131" }}
+                  className="hover:opacity-95 font-black px-6 py-3.5 rounded-2xl shadow-lg transition-all duration-300 text-sm flex items-center space-x-2 cursor-pointer"
+                >
+                  <span>{t.btnSumarseVoluntario}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => openRegistroModal(lang === 'es' ? "Ser madrina o padrino en el Albergue Las Memorias" : "Become a godmother or godfather at Albergue Las Memorias")}
+                  style={{ backgroundColor: "#FF9E94", color: "#0B1131" }}
+                  className="hover:opacity-95 font-black px-6 py-3.5 rounded-2xl shadow-lg transition-all duration-300 text-sm flex items-center space-x-2 cursor-pointer"
+                >
+                  <span>{t.btnQuieroApadrinar}</span>
+                </button>
+              </div>
+            </div>
+
+            {/* Apadrinamiento — Madrinas y Padrinos */}
+            <div
+              style={{ borderColor: "rgba(242, 193, 78, 0.35)" }}
+              className="bg-[#0B1131]/65 backdrop-blur-md border rounded-2xl p-6 sm:p-8 mb-10 text-center"
+            >
+              <h3 style={{ color: "#F2C14E" }} className="text-2xl sm:text-3xl font-black mb-3">
+                {t.apadrinamientoTitulo}
+              </h3>
+              <p className="text-white/90 text-sm sm:text-base leading-relaxed max-w-3xl mx-auto">
+                {t.apadrinamientoDesc}
+              </p>
+            </div>
+
+            {/* Relación de niños y niñas */}
+            <div>
+              <div className="text-center mb-6">
+                <h3 className="text-2xl sm:text-3xl font-black text-white">
+                  {t.relacionTitulo}
+                </h3>
+                <p style={{ color: "#A8F0EA" }} className="text-xs sm:text-sm font-semibold mt-1">
+                  {t.relacionSub}
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                {menoresAlbergue.map((menor, index) => {
+                  const esNina = menor.tipo === "NIÑA";
+                  const chipBg = esNina ? "#FF9E94" : "#A8F0EA";
+                  const chipTexto = esNina ? t.chipNina : t.chipNino;
+                  const edadTexto = lang === 'es' ? menor.edadEs : menor.edadEn;
+                  const ropaTexto = lang === 'es' ? menor.ropaEs : menor.ropaEn;
+                  const calzadoTexto = lang === 'es' ? menor.calzadoEs : menor.calzadoEn;
+
+                  return (
+                    <div
+                      key={index}
+                      className="bg-white/5 hover:bg-white/10 border border-white/15 rounded-2xl p-4 flex flex-col justify-between transition-all duration-200"
+                    >
+                      <div>
+                        <div className="flex items-center justify-between gap-2 mb-2.5">
+                          <h4 className="font-extrabold text-white text-base leading-snug">
+                            {menor.nombre}
+                          </h4>
+                          <span
+                            style={{ backgroundColor: chipBg, color: "#0B1131" }}
+                            className="text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full shrink-0"
+                          >
+                            {chipTexto}
+                          </span>
+                        </div>
+
+                        <div className="space-y-1 text-xs text-white/85">
+                          <p>
+                            <span style={{ color: "#F2C14E" }} className="font-bold">{t.labelEdad}:</span>{" "}
+                            {edadTexto}
+                          </p>
+                          <p>
+                            <span style={{ color: "#F2C14E" }} className="font-bold">{t.labelRopa}:</span>{" "}
+                            {ropaTexto}
+                          </p>
+                          <p>
+                            <span style={{ color: "#F2C14E" }} className="font-bold">{t.labelCalzado}:</span>{" "}
+                            {calzadoTexto}
+                          </p>
+                        </div>
+                      </div>
+
+                      <div className="mt-4 pt-3 border-t border-white/10 flex justify-end">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            openRegistroModal(
+                              lang === 'es'
+                                ? "Ser madrina o padrino en el Albergue Las Memorias"
+                                : "Become a godmother or godfather at Albergue Las Memorias",
+                              `Apadrinar a ${menor.nombre} (${menor.tipo}, ${menor.edadEs} · Ropa: ${menor.ropaEs} · Calzado: ${menor.calzadoEs})`
+                            )
+                          }
+                          style={{
+                            borderColor: chipBg,
+                            color: chipBg
+                          }}
+                          className="text-xs font-extrabold border hover:bg-white/10 px-3.5 py-1.5 rounded-xl transition-colors cursor-pointer"
+                        >
+                          🎁 {t.apadrinarEsteMenor}
+                        </button>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
             </div>
           </div>
         </div>
@@ -1476,7 +1867,7 @@ export default function App() {
         </div>
 
         {/* 7. Apartado: Otras formas de ayudar */}
-        <div id="otras-formas-de-ayudar" className="mt-16 bg-white rounded-3xl p-8 sm:p-10 shadow-xl border border-slate-200/80">
+        <div id="otras-formas-de-ayudar" className="mt-16 bg-white rounded-3xl p-8 sm:p-10 shadow-xl border border-slate-200/80 scroll-mt-24">
           <div className="text-center max-w-3xl mx-auto mb-10">
             <span className="text-teal-600 font-bold text-xs sm:text-sm tracking-widest uppercase bg-teal-50 px-3.5 py-1 rounded-full">
               {t.otrasFormasBadge}
@@ -1661,13 +2052,13 @@ export default function App() {
                       className="w-full bg-white border border-slate-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 rounded-xl px-4 py-2.5 text-sm outline-none transition-all"
                     >
                       <option value="">{t.q1PlaceholderSelect}</option>
-                      {opcionesActividad.map((opcion) => (
+                      {opcionesActividadActuales.map((opcion) => (
                         <option key={opcion} value={opcion}>
                           {opcion}
                         </option>
                       ))}
                     </select>
-                    {formData.actividad === "Otra" && (
+                    {esOpcionOtraSeleccionada && (
                       <input
                         type="text"
                         name="actividadOtra"
