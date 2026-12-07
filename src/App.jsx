@@ -26,7 +26,7 @@ const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyrUJRtqUii7H
 
 // Fechas objetivo (Hora de Tijuana PST -08:00)
 const TARGET_DATE_RELLENO = new Date('2026-12-12T10:00:00-08:00').getTime();
-const TARGET_DATE_MEMORIAS = new Date('2026-12-20T10:00:00-08:00').getTime();
+const TARGET_DATE_MEMORIAS = new Date('2026-12-20T12:00:00-08:00').getTime();
 
 // Relación de los 21 niños y niñas del Albergue Las Memorias
 const menoresAlbergue = [
@@ -254,24 +254,11 @@ const translations = {
     memoriasTituloCursiva: "Alegría",
     memoriasTituloSufijo: "al Albergue Las Memorias!",
     memoriasSubtitulo: "Entrega de obsequios y convivencia con los niños y niñas del albergue",
+    memoriasFechaBadge: "Domingo 20 de diciembre de 2026 • 12:00 PM",
     memoriasFinalizado: "✨ ¡Hoy es el gran día! Llevamos alegría al Albergue Las Memorias.",
     memoriasCuentaPiePrefix: "...para llevar",
     memoriasCuentaPieResaltado: "obsequios y convivencia",
     memoriasCuentaPieSuffix: "al Albergue Las Memorias ✨",
-    labelFecha: "Fecha",
-    valorFechaMemorias: "Domingo 20 de diciembre de 2026",
-    labelHora: "Hora",
-    valorHoraMemorias: "10:00 a. m. – 12:00 p. m.",
-    labelLugar: "Lugar",
-    valorLugarMemorias: "Albergue Las Memorias, Tijuana, B.C.",
-    labelBeneficiarios: "Beneficiarios",
-    valorBeneficiariosMemorias: "21 menores (14 niñas y 7 niños), de recién nacida a 18 años",
-    labelOrganiza: "Organiza",
-    valorOrganizaMemorias: "Impactemos México A.C. y Juntos Somos Más",
-    labelAliado: "Aliado",
-    valorAliadoMemorias: "MM Verdugo Bienes Raíces",
-    labelContactoMemorias: "Contacto para sumarse",
-    valorContactoMemorias: "Por Facebook o WhatsApp desde www.impactemosmx.org",
     btnSumarseVoluntario: "🙋‍♀️ Sumarse como Voluntario",
     btnQuieroApadrinar: "🎁 Quiero Apadrinar",
     btnDonarSeccion: "💙 Donar",
@@ -474,24 +461,11 @@ const translations = {
     memoriasTituloCursiva: "Alegría",
     memoriasTituloSufijo: "al Albergue Las Memorias!",
     memoriasSubtitulo: "Gift distribution and time together with the boys and girls of the shelter",
+    memoriasFechaBadge: "Sunday, December 20, 2026 • 12:00 PM",
     memoriasFinalizado: "✨ Today is the big day! Bringing joy to Albergue Las Memorias.",
     memoriasCuentaPiePrefix: "...until we bring",
     memoriasCuentaPieResaltado: "gifts and fellowship",
     memoriasCuentaPieSuffix: "to Albergue Las Memorias ✨",
-    labelFecha: "Date",
-    valorFechaMemorias: "Sunday, December 20, 2026",
-    labelHora: "Time",
-    valorHoraMemorias: "10:00 a. m. – 12:00 p. m.",
-    labelLugar: "Location",
-    valorLugarMemorias: "Albergue Las Memorias, Tijuana, B.C.",
-    labelBeneficiarios: "Beneficiaries",
-    valorBeneficiariosMemorias: "21 children & youth (14 girls and 7 boys), from newborn to 18 years old",
-    labelOrganiza: "Organized by",
-    valorOrganizaMemorias: "Impactemos México A.C. and Juntos Somos Más",
-    labelAliado: "Partner",
-    valorAliadoMemorias: "MM Verdugo Bienes Raíces",
-    labelContactoMemorias: "Contact to join",
-    valorContactoMemorias: "Via Facebook or WhatsApp from www.impactemosmx.org",
     btnSumarseVoluntario: "🙋‍♀️ Join as a Volunteer",
     btnQuieroApadrinar: "🎁 I Want to Sponsor",
     btnDonarSeccion: "💙 Donate",
@@ -620,13 +594,13 @@ const translations = {
     opcionalTag: "(Optional)",
     q6OtroPlaceholder: "Specify here...",
     q7Label: "7. State of the Republic",
-    q7Desc: "Helps us identify where more people are joining the cause from. Used only for statistical and community impact purposes.",
+    q7Desc: "Helps us identify where more people are joining the cause. Used only for statistical and community impact purposes.",
     q7PlaceholderSelect: "Select a state...",
     q8Label: "8. Municipality",
-    q8Desc: "Helps us identify where more people are joining the cause from. Used only for statistical and community impact purposes.",
+    q8Desc: "Helps us identify where more people are joining the cause. Used only for statistical and community impact purposes.",
     q8Placeholder: "E.g. Tijuana",
     q9Label: "9. Neighborhood / Colonia",
-    q9Desc: "Helps us identify where more people are joining the cause from. Used only for statistical and community impact purposes.",
+    q9Desc: "Helps us identify where more people are joining the cause. Used only for statistical and community impact purposes.",
     q9Placeholder: "Your colonia or neighborhood",
     q10Label: "10. Email address",
     q10Placeholder: "youremail@example.com",
@@ -1147,9 +1121,21 @@ export default function App() {
                 {t.memoriasTituloSufijo}
               </h2>
 
-              <p className="text-base sm:text-lg text-white/90 font-medium">
+              <p className="text-base sm:text-lg text-white/90 font-medium mb-6">
                 {t.memoriasSubtitulo}
               </p>
+
+              {/* Cuadrito de fecha y hora estilo badge del relleno sanitario */}
+              <div
+                style={{
+                  backgroundColor: "rgba(242, 193, 78, 0.14)",
+                  borderColor: "rgba(242, 193, 78, 0.45)",
+                  color: "#F2C14E"
+                }}
+                className="inline-block border text-xs sm:text-sm font-extrabold px-5 py-2 rounded-full uppercase tracking-wider"
+              >
+                {t.memoriasFechaBadge}
+              </div>
             </div>
 
             {/* Cuenta regresiva automatizada para el 20 de diciembre de 2026 */}
@@ -1211,78 +1197,31 @@ export default function App() {
               )}
             </div>
 
-            {/* Tarjeta de detalles de la actividad */}
-            <div className="bg-white/5 backdrop-blur-md border border-white/15 rounded-2xl p-6 sm:p-8 mb-10">
-              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 text-sm">
-                <div className="bg-[#0B1131]/60 rounded-xl p-4 border border-white/10">
-                  <p style={{ color: "#F2C14E" }} className="text-xs font-extrabold uppercase tracking-wider mb-1">
-                    📅 {t.labelFecha}
-                  </p>
-                  <p className="text-white font-semibold">{t.valorFechaMemorias}</p>
-                </div>
-                <div className="bg-[#0B1131]/60 rounded-xl p-4 border border-white/10">
-                  <p style={{ color: "#F2C14E" }} className="text-xs font-extrabold uppercase tracking-wider mb-1">
-                    🕒 {t.labelHora}
-                  </p>
-                  <p className="text-white font-semibold">{t.valorHoraMemorias}</p>
-                </div>
-                <div className="bg-[#0B1131]/60 rounded-xl p-4 border border-white/10">
-                  <p style={{ color: "#F2C14E" }} className="text-xs font-extrabold uppercase tracking-wider mb-1">
-                    📍 {t.labelLugar}
-                  </p>
-                  <p className="text-white font-semibold">{t.valorLugarMemorias}</p>
-                </div>
-                <div className="bg-[#0B1131]/60 rounded-xl p-4 border border-white/10">
-                  <p style={{ color: "#A8F0EA" }} className="text-xs font-extrabold uppercase tracking-wider mb-1">
-                    🎁 {t.labelBeneficiarios}
-                  </p>
-                  <p className="text-white font-semibold">{t.valorBeneficiariosMemorias}</p>
-                </div>
-                <div className="bg-[#0B1131]/60 rounded-xl p-4 border border-white/10">
-                  <p style={{ color: "#FF9E94" }} className="text-xs font-extrabold uppercase tracking-wider mb-1">
-                    🤝 {t.labelOrganiza}
-                  </p>
-                  <p className="text-white font-semibold">{t.valorOrganizaMemorias}</p>
-                </div>
-                <div className="bg-[#0B1131]/60 rounded-xl p-4 border border-white/10">
-                  <p style={{ color: "#F2C14E" }} className="text-xs font-extrabold uppercase tracking-wider mb-1">
-                    🏡 {t.labelAliado}
-                  </p>
-                  <p className="text-white font-semibold">{t.valorAliadoMemorias}</p>
-                </div>
-              </div>
-
-              <div className="mt-5 pt-4 border-t border-white/10 text-center text-xs sm:text-sm text-white/85">
-                <strong style={{ color: "#F2C14E" }}>{t.labelContactoMemorias}:</strong>{" "}
-                {t.valorContactoMemorias}
-              </div>
-
-              {/* Botones de acción: Donar, Sumarse como voluntario y Quiero apadrinar */}
-              <div className="mt-7 flex flex-wrap justify-center gap-4">
-                <a
-                  href="#otras-formas-de-ayudar"
-                  style={{ backgroundColor: "#F2C14E", color: "#0B1131" }}
-                  className="hover:opacity-95 font-black px-6 py-3.5 rounded-2xl shadow-lg transition-all duration-300 text-sm flex items-center space-x-2"
-                >
-                  <span>{t.btnDonarSeccion}</span>
-                </a>
-                <button
-                  type="button"
-                  onClick={() => openRegistroModal("Voluntariado general / Próximas actividades", "Interesado(a) en sumarme como voluntario(a) a ¡Llevemos Alegría al Albergue Las Memorias! (20 de diciembre de 2026).")}
-                  style={{ backgroundColor: "#A8F0EA", color: "#0B1131" }}
-                  className="hover:opacity-95 font-black px-6 py-3.5 rounded-2xl shadow-lg transition-all duration-300 text-sm flex items-center space-x-2 cursor-pointer"
-                >
-                  <span>{t.btnSumarseVoluntario}</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => openRegistroModal(lang === 'es' ? "Ser madrina o padrino en el Albergue Las Memorias" : "Become a godmother or godfather at Albergue Las Memorias")}
-                  style={{ backgroundColor: "#FF9E94", color: "#0B1131" }}
-                  className="hover:opacity-95 font-black px-6 py-3.5 rounded-2xl shadow-lg transition-all duration-300 text-sm flex items-center space-x-2 cursor-pointer"
-                >
-                  <span>{t.btnQuieroApadrinar}</span>
-                </button>
-              </div>
+            {/* Botones de acción: Donar, Sumarse como voluntario y Quiero apadrinar */}
+            <div className="mb-10 flex flex-wrap justify-center gap-4">
+              <a
+                href="#otras-formas-de-ayudar"
+                style={{ backgroundColor: "#F2C14E", color: "#0B1131" }}
+                className="hover:opacity-95 font-black px-6 py-3.5 rounded-2xl shadow-lg transition-all duration-300 text-sm flex items-center space-x-2"
+              >
+                <span>{t.btnDonarSeccion}</span>
+              </a>
+              <button
+                type="button"
+                onClick={() => openRegistroModal("Voluntariado general / Próximas actividades", "Interesado(a) en sumarme como voluntario(a) a ¡Llevemos Alegría al Albergue Las Memorias! (20 de diciembre de 2026).")}
+                style={{ backgroundColor: "#A8F0EA", color: "#0B1131" }}
+                className="hover:opacity-95 font-black px-6 py-3.5 rounded-2xl shadow-lg transition-all duration-300 text-sm flex items-center space-x-2 cursor-pointer"
+              >
+                <span>{t.btnSumarseVoluntario}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => openRegistroModal(lang === 'es' ? "Ser madrina o padrino en el Albergue Las Memorias" : "Become a godmother or godfather at Albergue Las Memorias")}
+                style={{ backgroundColor: "#FF9E94", color: "#0B1131" }}
+                className="hover:opacity-95 font-black px-6 py-3.5 rounded-2xl shadow-lg transition-all duration-300 text-sm flex items-center space-x-2 cursor-pointer"
+              >
+                <span>{t.btnQuieroApadrinar}</span>
+              </button>
             </div>
 
             {/* Apadrinamiento — Madrinas y Padrinos */}
