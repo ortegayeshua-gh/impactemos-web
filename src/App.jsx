@@ -24,6 +24,9 @@ const paypalUrl = "https://www.paypal.com/paypalme/impactemosmx";
 // URL de tu Google Apps Script conectada a la hoja Impactemos México | A.C. (pestaña Board)
 const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyrUJRtqUii7Hr1301pvBC_AjeMvoZILGd6khAAMOtUxIhMYp5pn_Tm5F-PTt77gXs3Eg/exec";
 
+// Clave de almacenamiento local para conservar menores ya apadrinados
+const STORAGE_KEY_APADRINADOS = "impactemosmx_menores_apadrinados_v1";
+
 // Fechas objetivo (Hora de Tijuana PST -08:00)
 const TARGET_DATE_RELLENO = new Date('2026-12-12T10:00:00-08:00').getTime();
 const TARGET_DATE_MEMORIAS = new Date('2026-12-20T12:00:00-08:00').getTime();
@@ -646,6 +649,16 @@ export default function App() {
   const [modalTitle, setModalTitle] = useState('');
   const [activeTab, setActiveTab] = useState('todos');
 
+  // Nombres de niños/niñas ya registrados para apadrinar (oculta su botón automáticamente)
+  const [menoresApadrinados, setMenoresApadrinados] = useState(() => {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY_APADRINADOS);
+      return saved ? JSON.parse(saved) : [];
+    } catch {
+      return [];
+    }
+  });
+
   // Estado para la galería interactiva en pantalla completa (Lightbox)
   const [lightboxIndex, setLightboxIndex] = useState(null);
 
@@ -659,6 +672,14 @@ export default function App() {
   // Cuentas regresivas automatizadas
   const [timeLeftRelleno, setTimeLeftRelleno] = useState(() => calcularTiempoRestante(TARGET_DATE_RELLENO));
   const [timeLeftMemorias, setTimeLeftMemorias] = useState(() => calcularTiempoRestante(TARGET_DATE_MEMORIAS));
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEY_APADRINADOS, JSON.stringify(menoresApadrinados));
+    } catch {
+      // Ignorar errores de almacenamiento si el navegador restringe localStorage
+    }
+  }, [menoresApadrinados]);
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -850,6 +871,14 @@ export default function App() {
           body: JSON.stringify(payload)
         });
       }
+
+      if (esApadrinamientoSeleccionado && formData.apadrinado.trim()) {
+        const nombreApadrinado = formData.apadrinado.trim();
+        setMenoresApadrinados((prev) =>
+          prev.includes(nombreApadrinado) ? prev : [...prev, nombreApadrinado]
+        );
+      }
+
       setSubmitSuccess(true);
     } catch (error) {
       setFormError(t.errConexion);
@@ -892,6 +921,9 @@ export default function App() {
 
   const opcionesActividadActuales = lang === 'es' ? opcionesActividadEs : opcionesActividadEn;
   const esOpcionOtraSeleccionada = formData.actividad === "Otra" || formData.actividad === "Other";
+  const menoresDisponiblesSelect = menoresAlbergue.filter(
+    (m) => !menoresApadrinados.includes(m.nombre) || m.nombre === formData.apadrinado
+  );
   const menorSeleccionadoForm = menoresAlbergue.find((m) => m.nombre === formData.apadrinado);
 
   return (
@@ -1315,6 +1347,7 @@ export default function App() {
                   const edadTexto = lang === 'es' ? menor.edadEs : menor.edadEn;
                   const ropaTexto = lang === 'es' ? menor.ropaEs : menor.ropaEn;
                   const calzadoTexto = lang === 'es' ? menor.calzadoEs : menor.calzadoEn;
+                  const yaApadrinado = menoresApadrinados.includes(menor.nombre);
 
                   return (
                     <div
@@ -1350,27 +1383,29 @@ export default function App() {
                         </div>
                       </div>
 
-                      <div className="mt-4 pt-3 border-t border-white/10 flex justify-end">
-                        <button
-                          type="button"
-                          onClick={() =>
-                            openRegistroModal(
-                              lang === 'es'
-                                ? "Ser madrina o padrino en el Albergue Las Memorias"
-                                : "Become a godmother or godfather at Albergue Las Memorias",
-                              "",
-                              menor.nombre
-                            )
-                          }
-                          style={{
-                            borderColor: chipBg,
-                            color: chipBg
-                          }}
-                          className="text-xs font-extrabold border hover:bg-white/10 px-3.5 py-1.5 rounded-xl transition-colors cursor-pointer"
-                        >
-                          🎁 {t.apadrinarEsteMenor}
-                        </button>
-                      </div>
+                      {!yaApadrinado && (
+                        <div className="mt-4 pt-3 border-t border-white/10 flex justify-end">
+                          <button
+                            type="button"
+                            onClick={() =>
+                              openRegistroModal(
+                                lang === 'es'
+                                  ? "Ser madrina o padrino en el Albergue Las Memorias"
+                                  : "Become a godmother or godfather at Albergue Las Memorias",
+                                "",
+                                menor.nombre
+                              )
+                            }
+                            style={{
+                              borderColor: chipBg,
+                              color: chipBg
+                            }}
+                            className="text-xs font-extrabold border hover:bg-white/10 px-3.5 py-1.5 rounded-xl transition-colors cursor-pointer"
+                          >
+                            🎁 {t.apadrinarEsteMenor}
+                          </button>
+                        </div>
+                      )}
                     </div>
                   );
                 })}
@@ -2085,7 +2120,7 @@ export default function App() {
                           className="w-full bg-blue-50/70 border border-blue-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-900 outline-none transition-all"
                         >
                           <option value="">{t.qApadrinadoPlaceholder}</option>
-                          {menoresAlbergue.map((menor) => (
+                          {menoresDisponiblesSelect.map((menor) => (
                             <option key={menor.nombre} value={menor.nombre}>
                               {menor.nombre} ({menor.tipo === "NIÑA" ? t.chipNina : t.chipNino} • {lang === 'es' ? menor.edadEs : menor.edadEn})
                             </option>
