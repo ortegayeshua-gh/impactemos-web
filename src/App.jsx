@@ -53,7 +53,7 @@ const menoresAlbergue = [
   { nombre: "Celeste Cuadros", tipo: "NIÑA", edadEs: "10 años", edadEn: "10 years old", ropaEs: "S", ropaEn: "S", calzadoEs: "5 mexicano", calzadoEn: "5 MX" }
 ];
 
-// Historias emotivas asociadas a cada fotografía (títulos y nombres propios se conservan)
+// Historias emotivas asociadas a cada fotografía
 const galeriaHistorias = [
   {
     img: imgRelleno1,
@@ -176,6 +176,7 @@ const opcionesContacto = [
 const initialFormState = {
   actividad: "",
   actividadOtra: "",
+  apadrinado: "",
   primerApellido: "",
   segundoApellido: "",
   nombres: "",
@@ -362,6 +363,7 @@ const translations = {
     btnVolverSitio: "Volver al sitio",
     errCamposObligatorios: "Por favor completa todos los campos marcados con * antes de enviar.",
     errActividadOtra: "Por favor especifica a qué actividad te estás registrando.",
+    errApadrinadoVacio: "Por favor selecciona el nombre de la niña o niño que deseas apadrinar.",
     errGeneroOtro: "Por favor especifica tu respuesta en la opción 'Otros' de género.",
     errEnterasteOtro: "Por favor especifica cómo te enteraste de esta actividad.",
     errContactoVacio: "Por favor selecciona al menos una opción en '¿Cómo te gustaría mantenerte en contacto con nosotros?'.",
@@ -371,6 +373,9 @@ const translations = {
     q1Desc: "Esta información nos ayuda a organizar mejor cada actividad y a darte seguimiento personalizado.",
     q1PlaceholderSelect: "Selecciona una actividad...",
     q1OtraPlaceholder: "Escribe el nombre de la actividad...",
+    qApadrinadoLabel: "🎁 ¿A qué niña o niño del Albergue Las Memorias deseas apadrinar?",
+    qApadrinadoDesc: "Confirma o selecciona el menor para reservar tu apadrinamiento con su edad y tallas correspondientes.",
+    qApadrinadoPlaceholder: "Selecciona una niña o niño...",
     q2Label: "2. Primer Apellido",
     q2Desc: "(Para poder dirigirnos a ti de forma cercana y personalizada)",
     q2Placeholder: "Tu primer apellido",
@@ -569,6 +574,7 @@ const translations = {
     btnVolverSitio: "Back to site",
     errCamposObligatorios: "Please complete all fields marked with * before submitting.",
     errActividadOtra: "Please specify which activity you are registering for.",
+    errApadrinadoVacio: "Please select the boy or girl you would like to sponsor.",
     errGeneroOtro: "Please specify your answer under 'Otros' for gender/sex.",
     errEnterasteOtro: "Please specify how you heard about this activity.",
     errContactoVacio: "Please select at least one option under 'How would you like to stay in touch with us?'.",
@@ -578,6 +584,9 @@ const translations = {
     q1Desc: "This information helps us organize each activity better and follow up personally with you.",
     q1PlaceholderSelect: "Select an activity...",
     q1OtraPlaceholder: "Write the name of the activity...",
+    qApadrinadoLabel: "🎁 Which boy or girl from Albergue Las Memorias would you like to sponsor?",
+    qApadrinadoDesc: "Confirm or select the child to register your sponsorship along with their age and sizes.",
+    qApadrinadoPlaceholder: "Select a boy or girl...",
     q2Label: "2. First Last Name",
     q2Desc: "(So we can address you warmly and personally)",
     q2Placeholder: "Your first last name",
@@ -677,11 +686,12 @@ export default function App() {
     setModalOpen(true);
   };
 
-  // Abrir formulario de registro (con actividad y comentario inicial opcionales)
-  const openRegistroModal = (actividadDefault = "", comentarioDefault = "") => {
+  // Abrir formulario de registro (con actividad, comentario y menor apadrinado opcionales)
+  const openRegistroModal = (actividadDefault = "", comentarioDefault = "", apadrinadoDefault = "") => {
     setFormData({
       ...initialFormState,
       actividad: actividadDefault,
+      apadrinado: apadrinadoDefault,
       comentarios: comentarioDefault
     });
     setFormError("");
@@ -709,6 +719,10 @@ export default function App() {
       return { ...prev, contacto: nuevaLista };
     });
   };
+
+  const esApadrinamientoSeleccionado =
+    formData.actividad === "Ser madrina o padrino en el Albergue Las Memorias" ||
+    formData.actividad === "Become a godmother or godfather at Albergue Las Memorias";
 
   const handleFormSubmit = async (e) => {
     e.preventDefault();
@@ -739,6 +753,11 @@ export default function App() {
       return;
     }
 
+    if (esApadrinamientoSeleccionado && !formData.apadrinado.trim()) {
+      setFormError(t.errApadrinadoVacio);
+      return;
+    }
+
     if (formData.genero === "Otros" && !formData.generoOtro.trim()) {
       setFormError(t.errGeneroOtro);
       return;
@@ -760,9 +779,13 @@ export default function App() {
     }
 
     // Preparar valores finales para Google Sheets
-    const actividadFinal = esOtra
+    let actividadFinal = esOtra
       ? `Otra: ${formData.actividadOtra.trim()}`
       : formData.actividad.trim();
+
+    if (esApadrinamientoSeleccionado && formData.apadrinado.trim()) {
+      actividadFinal = `${actividadFinal} — Apadrina a: ${formData.apadrinado.trim()}`;
+    }
 
     const generoFinal =
       formData.genero === "Otros"
@@ -780,8 +803,21 @@ export default function App() {
       )
       .join(", ");
 
+    const menorSeleccionadoObj = menoresAlbergue.find(
+      (m) => m.nombre === formData.apadrinado.trim()
+    );
+
+    const detalleApadrinado = menorSeleccionadoObj
+      ? `Apadrina a: ${menorSeleccionadoObj.nombre} (${menorSeleccionadoObj.tipo}, ${menorSeleccionadoObj.edadEs} · Ropa: ${menorSeleccionadoObj.ropaEs} · Calzado: ${menorSeleccionadoObj.calzadoEs})`
+      : "";
+
+    const comentariosFinales = [detalleApadrinado, formData.comentarios.trim()]
+      .filter(Boolean)
+      .join(" | ");
+
     const payload = {
       actividad: actividadFinal,
+      apadrinado: esApadrinamientoSeleccionado ? formData.apadrinado.trim() : "",
       primerApellido: formData.primerApellido.trim(),
       segundoApellido: formData.segundoApellido.trim(),
       nombres: formData.nombres.trim(),
@@ -794,7 +830,7 @@ export default function App() {
       whatsapp: formData.whatsapp.trim(),
       comoTeEnteraste: comoTeEnterasteFinal,
       contacto: contactoFinal,
-      comentarios: formData.comentarios.trim()
+      comentarios: comentariosFinales
     };
 
     setIsSubmitting(true);
@@ -852,6 +888,7 @@ export default function App() {
 
   const opcionesActividadActuales = lang === 'es' ? opcionesActividadEs : opcionesActividadEn;
   const esOpcionOtraSeleccionada = formData.actividad === "Otra" || formData.actividad === "Other";
+  const menorSeleccionadoForm = menoresAlbergue.find((m) => m.nombre === formData.apadrinado);
 
   return (
     <div
@@ -1075,7 +1112,7 @@ export default function App() {
         </div>
       </section>
 
-      {/* 3B. NUEVA SECCIÓN: ¡Llevemos Alegría al Albergue Las Memorias! */}
+      {/* 3B. SECCIÓN: ¡Llevemos Alegría al Albergue Las Memorias! */}
       <section id="albergue-las-memorias" className="pb-20 px-6 max-w-7xl mx-auto">
         <div
           style={{
@@ -1125,7 +1162,7 @@ export default function App() {
                 {t.memoriasSubtitulo}
               </p>
 
-              {/* Cuadrito de fecha y hora estilo badge del relleno sanitario */}
+              {/* Cuadrito de fecha y hora */}
               <div
                 style={{
                   backgroundColor: "rgba(242, 193, 78, 0.14)",
@@ -1216,7 +1253,15 @@ export default function App() {
               </button>
               <button
                 type="button"
-                onClick={() => openRegistroModal(lang === 'es' ? "Ser madrina o padrino en el Albergue Las Memorias" : "Become a godmother or godfather at Albergue Las Memorias")}
+                onClick={() =>
+                  openRegistroModal(
+                    lang === 'es'
+                      ? "Ser madrina o padrino en el Albergue Las Memorias"
+                      : "Become a godmother or godfather at Albergue Las Memorias",
+                    "",
+                    ""
+                  )
+                }
                 style={{ backgroundColor: "#FF9E94", color: "#0B1131" }}
                 className="hover:opacity-95 font-black px-6 py-3.5 rounded-2xl shadow-lg transition-all duration-300 text-sm flex items-center space-x-2 cursor-pointer"
               >
@@ -1299,7 +1344,8 @@ export default function App() {
                               lang === 'es'
                                 ? "Ser madrina o padrino en el Albergue Las Memorias"
                                 : "Become a godmother or godfather at Albergue Las Memorias",
-                              `Apadrinar a ${menor.nombre} (${menor.tipo}, ${menor.edadEs} · Ropa: ${menor.ropaEs} · Calzado: ${menor.calzadoEs})`
+                              "",
+                              menor.nombre
                             )
                           }
                           style={{
@@ -2006,6 +2052,49 @@ export default function App() {
                         placeholder={t.q1OtraPlaceholder}
                         className="mt-2.5 w-full bg-white border border-slate-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 rounded-xl px-4 py-2.5 text-sm outline-none transition-all"
                       />
+                    )}
+
+                    {/* Selector dinámico del menor a apadrinar */}
+                    {esApadrinamientoSeleccionado && (
+                      <div className="mt-4 pt-4 border-t border-slate-200">
+                        <label className="block text-sm font-bold text-blue-900">
+                          {t.qApadrinadoLabel} <span className="text-rose-600">*</span>
+                        </label>
+                        <p className="text-xs text-slate-500 mt-1 mb-2.5">
+                          {t.qApadrinadoDesc}
+                        </p>
+                        <select
+                          name="apadrinado"
+                          required
+                          value={formData.apadrinado}
+                          onChange={handleInputChange}
+                          className="w-full bg-blue-50/70 border border-blue-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-900 outline-none transition-all"
+                        >
+                          <option value="">{t.qApadrinadoPlaceholder}</option>
+                          {menoresAlbergue.map((menor) => (
+                            <option key={menor.nombre} value={menor.nombre}>
+                              {menor.nombre} ({menor.tipo === "NIÑA" ? t.chipNina : t.chipNino} • {lang === 'es' ? menor.edadEs : menor.edadEn})
+                            </option>
+                          ))}
+                        </select>
+
+                        {menorSeleccionadoForm && (
+                          <div className="mt-2.5 bg-white border border-blue-200 rounded-xl px-4 py-2.5 text-xs text-slate-700 flex flex-wrap gap-x-4 gap-y-1">
+                            <span>
+                              <strong className="text-blue-700">{t.labelEdad}:</strong>{" "}
+                              {lang === 'es' ? menorSeleccionadoForm.edadEs : menorSeleccionadoForm.edadEn}
+                            </span>
+                            <span>
+                              <strong className="text-blue-700">{t.labelRopa}:</strong>{" "}
+                              {lang === 'es' ? menorSeleccionadoForm.ropaEs : menorSeleccionadoForm.ropaEn}
+                            </span>
+                            <span>
+                              <strong className="text-blue-700">{t.labelCalzado}:</strong>{" "}
+                              {lang === 'es' ? menorSeleccionadoForm.calzadoEs : menorSeleccionadoForm.calzadoEn}
+                            </span>
+                          </div>
+                        )}
+                      </div>
                     )}
                   </div>
 
