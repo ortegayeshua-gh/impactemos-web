@@ -221,15 +221,17 @@ const translations = {
     navContacto: "Contacto",
     btnUnete: "Únete",
     btnDona: "Dona",
-    verDetallesActividad: "Ver detalles →",
-    proximasActividadesBadge: "Agenda Solidaria",
-    proximasActividadesTitulo: "Próximas Actividades",
-    proximasActividadesSub: "Presiona el nombre de cualquier actividad para abrir su ventana con toda la información.",
-
     heroTitulo: "Unidos por el cambio",
     heroSubtitulo: "Asociación civil enfocada en el desarrollo comunitario, asistencia social, protección ambiental, bienestar animal y participación cívica.",
-    heroBtnActividad: "🌟 Apoya Nuestra Próxima Actividad",
+    heroBtnActividad: "🌟 Ver Próximas Actividades",
     heroBtnEjes: "Conoce nuestros 4 ejes",
+
+    // Encabezado de Próximas Actividades en pantalla principal
+    proximasBadge: "Agenda Solidaria",
+    proximasTitulo: "Próximas Actividades",
+    proximasSub: "Presiona sobre el nombre de cualquier actividad para abrir su ventana con todos los detalles, galería y registro.",
+    abrirVentanaLabel: "Abrir detalles de la actividad",
+
     jornadaBadge: "Sábado 12 de Diciembre de 2026 • 10:00 AM",
     jornadaTituloPrefijo: "Llevemos",
     jornadaTituloCursiva: "Esperanza",
@@ -439,15 +441,17 @@ const translations = {
     navContacto: "Contact",
     btnUnete: "Join Us",
     btnDona: "Donate",
-    verDetallesActividad: "View details →",
-    proximasActividadesBadge: "Solidarity Schedule",
-    proximasActividadesTitulo: "Upcoming Activities",
-    proximasActividadesSub: "Click the name of any activity to open its pop-up window with full details.",
-
     heroTitulo: "United for Change",
     heroSubtitulo: "Civil association focused on community development, social assistance, environmental protection, animal welfare, and civic participation.",
-    heroBtnActividad: "🌟 Support Our Next Activity",
+    heroBtnActividad: "🌟 View Upcoming Activities",
     heroBtnEjes: "Explore our 4 pillars",
+
+    // Encabezado de Próximas Actividades en pantalla principal
+    proximasBadge: "Outreach Schedule",
+    proximasTitulo: "Upcoming Activities",
+    proximasSub: "Click on any activity name to open its window with full details, gallery, and registration.",
+    abrirVentanaLabel: "Open activity details window",
+
     jornadaBadge: "Saturday, December 12, 2026 • 10:00 AM",
     jornadaTituloPrefijo: "Llevemos",
     jornadaTituloCursiva: "Esperanza",
@@ -655,12 +659,12 @@ export default function App() {
   const [lang, setLang] = useState('es');
   const t = translations[lang];
 
-  // Modal de actividad seleccionada ("relleno" | "memorias" | null)
-  const [actividadModal, setActividadModal] = useState(null);
-
   const [modalOpen, setModalOpen] = useState(false);
   const [modalTitle, setModalTitle] = useState('');
   const [activeTab, setActiveTab] = useState('todos');
+
+  // Ventana modal de actividad seleccionada ('relleno' | 'memorias' | null)
+  const [actividadModal, setActividadModal] = useState(null);
 
   // Nombres de niños/niñas ya registrados para apadrinar (oculta su botón automáticamente)
   const [menoresApadrinados, setMenoresApadrinados] = useState(() => {
@@ -724,6 +728,7 @@ export default function App() {
     setModalOpen(true);
   };
 
+  // Abrir formulario de registro (con actividad, comentario y menor apadrinado opcionales)
   const openRegistroModal = (actividadDefault = "", comentarioDefault = "", apadrinadoDefault = "") => {
     setFormData({
       ...initialFormState,
@@ -905,6 +910,7 @@ export default function App() {
     setLightboxIndex((prev) => (prev - 1 + galeriaHistorias.length) % galeriaHistorias.length);
   };
 
+  // Funcionalidad de teclado (Flechas izq/der y tecla ESC)
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') {
@@ -1027,107 +1033,94 @@ export default function App() {
         </div>
       </section>
 
-      {/* 3. CUADROS RESUMEN DE ACTIVIDADES (Al presionar el nombre se abre su ventana modal con X) */}
+      {/* 3. SECCIÓN PRINCIPAL: Próximas Actividades (Solo cuadros compactos; al presionar el nombre se abre su ventana modal) */}
       <section id="proxima-actividad" className="py-20 px-6 max-w-7xl mx-auto">
         <div className="text-center max-w-3xl mx-auto mb-12">
           <span className="text-teal-600 font-bold text-sm tracking-widest uppercase bg-teal-50 px-3.5 py-1 rounded-full">
-            {t.proximasActividadesBadge}
+            {t.proximasBadge}
           </span>
-          <h2 className="text-3xl sm:text-5xl font-black text-slate-900 mt-3 mb-3 tracking-tight">
-            {t.proximasActividadesTitulo}
+          <h2 className="text-3xl sm:text-5xl font-black text-slate-900 mt-3 mb-4 tracking-tight">
+            {t.proximasTitulo}
           </h2>
-          <p className="text-slate-600 text-base sm:text-lg">
-            {t.proximasActividadesSub}
+          <p className="text-slate-600 text-base sm:text-lg leading-relaxed">
+            {t.proximasSub}
           </p>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-8 items-stretch">
+        <div className="grid md:grid-cols-2 gap-8">
           {/* Cuadro 1: Relleno Sanitario */}
-          <div className="bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 text-white rounded-3xl p-7 sm:p-9 shadow-2xl relative overflow-hidden border border-teal-400/25 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1">
-            <div className="absolute -top-24 -right-24 w-72 h-72 bg-teal-500/10 rounded-full blur-3xl pointer-events-none"></div>
-
-            <div className="relative z-10 text-center">
-              <span className="inline-block bg-teal-500/20 border border-teal-400/30 text-teal-300 text-xs font-bold px-4 py-1.5 rounded-full uppercase tracking-wider mb-5">
-                📅 {t.jornadaBadge}
+          <div className="bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 text-white rounded-3xl p-8 sm:p-10 shadow-2xl border border-teal-400/25 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1">
+            <div>
+              <span className="inline-block bg-teal-500/20 border border-teal-400/30 text-teal-300 text-xs font-bold px-3.5 py-1 rounded-full uppercase tracking-wider mb-5">
+                {t.jornadaBadge}
               </span>
 
-              <h3 className="text-2xl sm:text-3xl font-black tracking-tight mb-6 leading-snug">
-                <button
-                  type="button"
-                  onClick={() => setActividadModal("relleno")}
-                  className="text-white hover:text-teal-300 transition-colors underline decoration-teal-400/50 underline-offset-4 cursor-pointer"
-                >
+              <button
+                type="button"
+                onClick={() => setActividadModal('relleno')}
+                aria-label={t.abrirVentanaLabel}
+                className="text-left group cursor-pointer block w-full"
+              >
+                <h3 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight text-white group-hover:text-teal-300 transition-colors underline decoration-teal-400/40 underline-offset-4">
                   {t.jornadaTituloPrefijo}{" "}
                   <span
                     style={{
                       fontFamily: "'Great Vibes', cursive",
                       color: "#F2C14E"
                     }}
-                    className="text-4xl sm:text-5xl font-normal px-1.5 inline-block align-middle"
+                    className="text-4xl sm:text-6xl font-normal px-1.5 inline-block align-middle"
                   >
                     {t.jornadaTituloCursiva}
                   </span>{" "}
                   {t.jornadaTituloSufijo}
-                </button>
-              </h3>
+                </h3>
+              </button>
             </div>
 
-            <div className="relative z-10 bg-white/5 backdrop-blur-md border border-teal-400/25 rounded-2xl p-5 text-center">
+            <div className="mt-8 pt-6 border-t border-white/10">
               {timeLeftRelleno.finalizado ? (
-                <p className="text-base sm:text-lg font-black text-teal-300">
-                  {t.jornadaFinalizado}
-                </p>
+                <p className="text-base font-black text-teal-300">{t.jornadaFinalizado}</p>
               ) : (
                 <>
                   <p className="text-xs font-bold text-teal-300 uppercase tracking-widest mb-3">
                     {t.faltanLabel}
                   </p>
-                  <div className="grid grid-cols-4 gap-2.5 sm:gap-3">
-                    <div className="bg-slate-950/60 border border-white/10 rounded-xl py-2.5 px-1 flex flex-col items-center">
-                      <span className="text-xl sm:text-2xl font-black text-white tabular-nums">
+                  <div className="grid grid-cols-4 gap-2.5">
+                    <div className="bg-slate-950/60 border border-white/10 rounded-xl py-2.5 px-2 text-center">
+                      <span className="text-xl sm:text-2xl font-black text-white tabular-nums block">
                         {String(timeLeftRelleno.dias).padStart(2, '0')}
                       </span>
-                      <span className="text-[10px] font-semibold text-teal-300 uppercase tracking-wider mt-0.5">
+                      <span className="text-[10px] font-semibold text-teal-300 uppercase tracking-wider">
                         {t.diasLabel}
                       </span>
                     </div>
-                    <div className="bg-slate-950/60 border border-white/10 rounded-xl py-2.5 px-1 flex flex-col items-center">
-                      <span className="text-xl sm:text-2xl font-black text-white tabular-nums">
+                    <div className="bg-slate-950/60 border border-white/10 rounded-xl py-2.5 px-2 text-center">
+                      <span className="text-xl sm:text-2xl font-black text-white tabular-nums block">
                         {String(timeLeftRelleno.horas).padStart(2, '0')}
                       </span>
-                      <span className="text-[10px] font-semibold text-teal-300 uppercase tracking-wider mt-0.5">
+                      <span className="text-[10px] font-semibold text-teal-300 uppercase tracking-wider">
                         {t.horasLabel}
                       </span>
                     </div>
-                    <div className="bg-slate-950/60 border border-white/10 rounded-xl py-2.5 px-1 flex flex-col items-center">
-                      <span className="text-xl sm:text-2xl font-black text-white tabular-nums">
+                    <div className="bg-slate-950/60 border border-white/10 rounded-xl py-2.5 px-2 text-center">
+                      <span className="text-xl sm:text-2xl font-black text-white tabular-nums block">
                         {String(timeLeftRelleno.minutos).padStart(2, '0')}
                       </span>
-                      <span className="text-[10px] font-semibold text-teal-300 uppercase tracking-wider mt-0.5">
+                      <span className="text-[10px] font-semibold text-teal-300 uppercase tracking-wider">
                         {t.minutosLabel}
                       </span>
                     </div>
-                    <div className="bg-slate-950/60 border border-white/10 rounded-xl py-2.5 px-1 flex flex-col items-center">
-                      <span className="text-xl sm:text-2xl font-black text-teal-400 tabular-nums">
+                    <div className="bg-slate-950/60 border border-white/10 rounded-xl py-2.5 px-2 text-center">
+                      <span className="text-xl sm:text-2xl font-black text-teal-400 tabular-nums block">
                         {String(timeLeftRelleno.segundos).padStart(2, '0')}
                       </span>
-                      <span className="text-[10px] font-semibold text-teal-300 uppercase tracking-wider mt-0.5">
+                      <span className="text-[10px] font-semibold text-teal-300 uppercase tracking-wider">
                         {t.segundosLabel}
                       </span>
                     </div>
                   </div>
                 </>
               )}
-
-              <div className="mt-5">
-                <button
-                  type="button"
-                  onClick={() => setActividadModal("relleno")}
-                  className="inline-flex items-center justify-center bg-teal-500 hover:bg-teal-400 text-slate-950 font-extrabold text-xs sm:text-sm px-5 py-2.5 rounded-xl shadow-md transition-colors cursor-pointer"
-                >
-                  {t.verDetallesActividad}
-                </button>
-              </div>
             </div>
           </div>
 
@@ -1136,110 +1129,516 @@ export default function App() {
             style={{
               background: "linear-gradient(135deg, #0B1131 0%, #141E52 50%, #1C276F 100%)"
             }}
-            className="text-white rounded-3xl p-7 sm:p-9 shadow-2xl relative overflow-hidden border border-[#F2C14E]/35 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1"
+            className="text-white rounded-3xl p-8 sm:p-10 shadow-2xl border border-[#F2C14E]/35 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1"
           >
-            <div
-              style={{ backgroundColor: "rgba(242, 193, 78, 0.14)" }}
-              className="absolute -top-24 -right-24 w-72 h-72 rounded-full blur-3xl pointer-events-none"
-            ></div>
-
-            <div className="relative z-10 text-center">
+            <div>
               <span
                 style={{
                   backgroundColor: "rgba(242, 193, 78, 0.14)",
                   borderColor: "rgba(242, 193, 78, 0.45)",
                   color: "#F2C14E"
                 }}
-                className="inline-block border text-xs font-extrabold px-4 py-1.5 rounded-full uppercase tracking-wider mb-5"
+                className="inline-block border text-xs font-extrabold px-3.5 py-1 rounded-full uppercase tracking-wider mb-5"
               >
-                📅 {t.memoriasFechaBadge}
+                {t.memoriasFechaBadge}
               </span>
 
-              <h3 className="text-2xl sm:text-3xl font-black tracking-tight mb-6 leading-snug">
-                <button
-                  type="button"
-                  onClick={() => setActividadModal("memorias")}
-                  className="text-white hover:text-[#F2C14E] transition-colors underline decoration-[#F2C14E]/50 underline-offset-4 cursor-pointer"
-                >
+              <button
+                type="button"
+                onClick={() => setActividadModal('memorias')}
+                aria-label={t.abrirVentanaLabel}
+                className="text-left group cursor-pointer block w-full"
+              >
+                <h3 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight text-white group-hover:text-[#F2C14E] transition-colors underline decoration-[#F2C14E]/40 underline-offset-4">
                   {t.memoriasTituloPrefijo}{" "}
                   <span
                     style={{
                       fontFamily: "'Great Vibes', cursive",
                       color: "#F2C14E"
                     }}
-                    className="text-4xl sm:text-5xl font-normal px-1.5 inline-block align-middle"
+                    className="text-4xl sm:text-6xl font-normal px-1.5 inline-block align-middle"
                   >
                     {t.memoriasTituloCursiva}
                   </span>{" "}
                   {t.memoriasTituloSufijo}
-                </button>
-              </h3>
+                </h3>
+              </button>
             </div>
 
-            <div
-              style={{ borderColor: "rgba(242, 193, 78, 0.35)" }}
-              className="relative z-10 bg-white/5 backdrop-blur-md border rounded-2xl p-5 text-center"
-            >
+            <div className="mt-8 pt-6 border-t border-white/10">
               {timeLeftMemorias.finalizado ? (
-                <p style={{ color: "#F2C14E" }} className="text-base sm:text-lg font-black">
-                  {t.memoriasFinalizado}
-                </p>
+                <p style={{ color: "#F2C14E" }} className="text-base font-black">{t.memoriasFinalizado}</p>
               ) : (
                 <>
                   <p style={{ color: "#F2C14E" }} className="text-xs font-extrabold uppercase tracking-widest mb-3">
                     {t.faltanLabel}
                   </p>
-                  <div className="grid grid-cols-4 gap-2.5 sm:gap-3">
-                    <div className="bg-[#0B1131]/80 border border-white/10 rounded-xl py-2.5 px-1 flex flex-col items-center">
-                      <span className="text-xl sm:text-2xl font-black text-white tabular-nums">
+                  <div className="grid grid-cols-4 gap-2.5">
+                    <div className="bg-[#0B1131]/80 border border-white/10 rounded-xl py-2.5 px-2 text-center">
+                      <span className="text-xl sm:text-2xl font-black text-white tabular-nums block">
                         {String(timeLeftMemorias.dias).padStart(2, '0')}
                       </span>
-                      <span style={{ color: "#A8F0EA" }} className="text-[10px] font-bold uppercase tracking-wider mt-0.5">
+                      <span style={{ color: "#A8F0EA" }} className="text-[10px] font-bold uppercase tracking-wider">
                         {t.diasLabel}
                       </span>
                     </div>
-                    <div className="bg-[#0B1131]/80 border border-white/10 rounded-xl py-2.5 px-1 flex flex-col items-center">
-                      <span className="text-xl sm:text-2xl font-black text-white tabular-nums">
+                    <div className="bg-[#0B1131]/80 border border-white/10 rounded-xl py-2.5 px-2 text-center">
+                      <span className="text-xl sm:text-2xl font-black text-white tabular-nums block">
                         {String(timeLeftMemorias.horas).padStart(2, '0')}
                       </span>
-                      <span style={{ color: "#A8F0EA" }} className="text-[10px] font-bold uppercase tracking-wider mt-0.5">
+                      <span style={{ color: "#A8F0EA" }} className="text-[10px] font-bold uppercase tracking-wider">
                         {t.horasLabel}
                       </span>
                     </div>
-                    <div className="bg-[#0B1131]/80 border border-white/10 rounded-xl py-2.5 px-1 flex flex-col items-center">
-                      <span className="text-xl sm:text-2xl font-black text-white tabular-nums">
+                    <div className="bg-[#0B1131]/80 border border-white/10 rounded-xl py-2.5 px-2 text-center">
+                      <span className="text-xl sm:text-2xl font-black text-white tabular-nums block">
                         {String(timeLeftMemorias.minutos).padStart(2, '0')}
                       </span>
-                      <span style={{ color: "#A8F0EA" }} className="text-[10px] font-bold uppercase tracking-wider mt-0.5">
+                      <span style={{ color: "#A8F0EA" }} className="text-[10px] font-bold uppercase tracking-wider">
                         {t.minutosLabel}
                       </span>
                     </div>
-                    <div className="bg-[#0B1131]/80 border border-white/10 rounded-xl py-2.5 px-1 flex flex-col items-center">
-                      <span style={{ color: "#F2C14E" }} className="text-xl sm:text-2xl font-black tabular-nums">
+                    <div className="bg-[#0B1131]/80 border border-white/10 rounded-xl py-2.5 px-2 text-center">
+                      <span style={{ color: "#F2C14E" }} className="text-xl sm:text-2xl font-black text-white tabular-nums block">
                         {String(timeLeftMemorias.segundos).padStart(2, '0')}
                       </span>
-                      <span style={{ color: "#A8F0EA" }} className="text-[10px] font-bold uppercase tracking-wider mt-0.5">
+                      <span style={{ color: "#A8F0EA" }} className="text-[10px] font-bold uppercase tracking-wider">
                         {t.segundosLabel}
                       </span>
                     </div>
                   </div>
                 </>
               )}
-
-              <div className="mt-5">
-                <button
-                  type="button"
-                  onClick={() => setActividadModal("memorias")}
-                  style={{ backgroundColor: "#F2C14E", color: "#0B1131" }}
-                  className="inline-flex items-center justify-center hover:opacity-95 font-black text-xs sm:text-sm px-5 py-2.5 rounded-xl shadow-md transition-opacity cursor-pointer"
-                >
-                  {t.verDetallesActividad}
-                </button>
-              </div>
             </div>
           </div>
         </div>
       </section>
+
+      {/* VENTANA MODAL: Detalles de Relleno Sanitario */}
+      {actividadModal === 'relleno' && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-md p-3 sm:p-6 overflow-y-auto">
+          <div className="bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 text-white rounded-3xl max-w-5xl w-full max-h-[92vh] flex flex-col shadow-2xl border border-teal-400/30 overflow-hidden my-auto">
+            <div className="px-6 sm:px-8 py-5 flex items-start justify-between gap-4 border-b border-white/10 bg-slate-950/40">
+              <div>
+                <span className="inline-block bg-teal-500/20 border border-teal-400/30 text-teal-300 text-xs font-bold px-3.5 py-1 rounded-full uppercase tracking-wider mb-2">
+                  {t.jornadaBadge}
+                </span>
+                <h3 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight text-white">
+                  {t.jornadaTituloPrefijo}{" "}
+                  <span
+                    style={{
+                      fontFamily: "'Great Vibes', cursive",
+                      color: "#F2C14E"
+                    }}
+                    className="text-4xl sm:text-6xl font-normal px-1.5 inline-block align-middle"
+                  >
+                    {t.jornadaTituloCursiva}
+                  </span>{" "}
+                  {t.jornadaTituloSufijo}
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setActividadModal(null)}
+                aria-label="Cerrar ventana"
+                className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center text-lg font-bold transition-colors shrink-0 cursor-pointer"
+              >
+                ✕
+              </button>
+            </div>
+
+            <div className="p-6 sm:p-8 overflow-y-auto space-y-8 text-center">
+              <p className="text-slate-300 text-base sm:text-lg leading-relaxed font-light max-w-3xl mx-auto">
+                {t.jornadaDesc}
+              </p>
+
+              {/* Cuenta regresiva */}
+              <div className="bg-white/5 backdrop-blur-md border border-teal-400/25 rounded-2xl p-6 max-w-2xl mx-auto shadow-xl">
+                {timeLeftRelleno.finalizado ? (
+                  <p className="text-xl sm:text-2xl font-black text-teal-300">
+                    {t.jornadaFinalizado}
+                  </p>
+                ) : (
+                  <>
+                    <p className="text-xs sm:text-sm font-bold text-teal-300 uppercase tracking-widest mb-4">
+                      {t.faltanLabel}
+                    </p>
+                    <div className="grid grid-cols-4 gap-3 sm:gap-5 mb-4">
+                      <div className="bg-slate-950/60 border border-white/10 rounded-2xl py-3 px-2 flex flex-col items-center justify-center">
+                        <span className="text-2xl sm:text-3xl font-black text-white tabular-nums">
+                          {String(timeLeftRelleno.dias).padStart(2, '0')}
+                        </span>
+                        <span className="text-[10px] sm:text-xs font-semibold text-teal-300 uppercase tracking-wider mt-1">
+                          {t.diasLabel}
+                        </span>
+                      </div>
+                      <div className="bg-slate-950/60 border border-white/10 rounded-2xl py-3 px-2 flex flex-col items-center justify-center">
+                        <span className="text-2xl sm:text-3xl font-black text-white tabular-nums">
+                          {String(timeLeftRelleno.horas).padStart(2, '0')}
+                        </span>
+                        <span className="text-[10px] sm:text-xs font-semibold text-teal-300 uppercase tracking-wider mt-1">
+                          {t.horasLabel}
+                        </span>
+                      </div>
+                      <div className="bg-slate-950/60 border border-white/10 rounded-2xl py-3 px-2 flex flex-col items-center justify-center">
+                        <span className="text-2xl sm:text-3xl font-black text-white tabular-nums">
+                          {String(timeLeftRelleno.minutos).padStart(2, '0')}
+                        </span>
+                        <span className="text-[10px] sm:text-xs font-semibold text-teal-300 uppercase tracking-wider mt-1">
+                          {t.minutosLabel}
+                        </span>
+                      </div>
+                      <div className="bg-slate-950/60 border border-white/10 rounded-2xl py-3 px-2 flex flex-col items-center justify-center">
+                        <span className="text-2xl sm:text-3xl font-black text-teal-400 tabular-nums">
+                          {String(timeLeftRelleno.segundos).padStart(2, '0')}
+                        </span>
+                        <span className="text-[10px] sm:text-xs font-semibold text-teal-300 uppercase tracking-wider mt-1">
+                          {t.segundosLabel}
+                        </span>
+                      </div>
+                    </div>
+                    <p className="text-sm font-medium text-slate-200">
+                      {t.cuentaPiePrefix} <span className="text-teal-300 font-bold">{t.cuentaPieResaltado}</span> {t.cuentaPieSuffix}
+                    </p>
+                  </>
+                )}
+              </div>
+
+              {/* Galería de Imágenes Grandes */}
+              <div className="text-left">
+                <p className="text-xs font-semibold text-teal-300 uppercase tracking-widest text-center mb-4">{t.galeriaAyuda}</p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                  {galeriaHistorias.map((item, idx) => (
+                    <div 
+                      key={idx} 
+                      onClick={() => setLightboxIndex(idx)}
+                      className="group relative overflow-hidden rounded-2xl shadow-xl h-44 bg-slate-800 border-2 border-white/20 cursor-pointer transform transition-all duration-300 hover:-translate-y-1 hover:border-teal-400"
+                    >
+                      <img src={item.img} alt={item.titulo} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent flex items-end p-3">
+                        <span className="text-xs font-bold text-white group-hover:text-teal-300 transition-colors">{t.verHistoria}</span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Listado de colecta */}
+              <div className="bg-white/10 backdrop-blur-md rounded-2xl p-6 text-left max-w-2xl mx-auto border border-white/10">
+                <h4 className="text-xl font-bold text-teal-300 mb-5 text-center">{t.colectaTitulo}</h4>
+                <ul className="grid sm:grid-cols-2 gap-4 text-sm text-slate-200">
+                  <li className="flex items-start space-x-3">
+                    <span className="text-xl">🥫</span>
+                    <span><strong>{t.donarAlimentosLabel}</strong> {t.donarAlimentosDesc}</span>
+                  </li>
+                  <li className="flex items-start space-x-3">
+                    <span className="text-xl">🧥</span>
+                    <span><strong>{t.donarRopaLabel}</strong> {t.donarRopaDesc}</span>
+                  </li>
+                  <li className="flex items-start space-x-3">
+                    <span className="text-xl">🧸</span>
+                    <span><strong>{t.donarJuguetesLabel}</strong> {t.donarJuguetesDesc}</span>
+                  </li>
+                  <li className="flex items-start space-x-3">
+                    <span className="text-xl">🐶</span>
+                    <span><strong>{t.donarAnimalLabel}</strong> {t.donarAnimalDesc}</span>
+                  </li>
+                </ul>
+              </div>
+
+              {/* Botones de Acción */}
+              <div className="flex flex-wrap justify-center gap-4 pt-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setActividadModal(null);
+                    openRegistroModal("Llevemos Esperanza al Relleno Sanitario de Tijuana (12 de Diciembre 2026)");
+                  }}
+                  className="bg-blue-600 hover:bg-blue-700 text-white font-bold px-6 py-3.5 rounded-2xl shadow-lg transition-all duration-300 text-sm flex items-center space-x-2 cursor-pointer"
+                >
+                  <span>{t.btnVoluntario}</span>
+                </button>
+                <a 
+                  href="#otras-formas-de-ayudar"
+                  onClick={() => setActividadModal(null)}
+                  className="bg-[#0070ba] hover:bg-[#005ea6] text-white font-bold px-6 py-3.5 rounded-2xl shadow-lg shadow-[#0070ba]/30 transition-all duration-300 text-sm flex items-center space-x-2"
+                >
+                  <span>{t.btnPaypal}</span>
+                </a>
+                <a 
+                  href={whatsappUrl} 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-6 py-3.5 rounded-2xl shadow-lg transition-all duration-300 text-sm flex items-center space-x-2"
+                >
+                  <span>{t.btnKevin}</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* VENTANA MODAL: Detalles de Albergue Las Memorias */}
+      {actividadModal === 'memorias' && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-md p-3 sm:p-6 overflow-y-auto">
+          <div
+            style={{
+              background: "linear-gradient(135deg, #0B1131 0%, #141E52 50%, #1C276F 100%)"
+            }}
+            className="text-white rounded-3xl max-w-5xl w-full max-h-[92vh] flex flex-col shadow-2xl border border-[#F2C14E]/35 overflow-hidden my-auto"
+          >
+            <div className="px-6 sm:px-8 py-5 flex items-start justify-between gap-4 border-b border-white/10 bg-[#0B1131]/60">
+              <div>
+                <span
+                  style={{
+                    borderColor: "rgba(242, 193, 78, 0.5)",
+                    backgroundColor: "rgba(242, 193, 78, 0.12)",
+                    color: "#F2C14E"
+                  }}
+                  className="inline-block border text-xs font-extrabold px-3.5 py-1 rounded-full uppercase tracking-wider mb-2"
+                >
+                  ✦ {t.memoriasTagSuperior} ✦
+                </span>
+                <h3 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight text-white">
+                  {t.memoriasTituloPrefijo}{" "}
+                  <span
+                    style={{
+                      fontFamily: "'Great Vibes', cursive",
+                      color: "#F2C14E"
+                    }}
+                    className="text-4xl sm:text-6xl font-normal px-1.5 inline-block align-middle"
+                  >
+                    {t.memoriasTituloCursiva}
+                  </span>{" "}
+                  {t.memoriasTituloSufijo}
+                </h3>
+                <p className="text-sm text-white/85 mt-1">{t.memoriasSubtitulo}</p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setActividadModal(null)}
+                aria-label="Cerrar ventana"
+                className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center text-lg font-bold transition-colors shrink-0 cursor-pointer"
+              >
+                ✕
+              </button>
+            </div>
+
+            <div className="p-6 sm:p-8 overflow-y-auto space-y-8">
+              <div className="text-center">
+                <div
+                  style={{
+                    backgroundColor: "rgba(242, 193, 78, 0.14)",
+                    borderColor: "rgba(242, 193, 78, 0.45)",
+                    color: "#F2C14E"
+                  }}
+                  className="inline-block border text-xs sm:text-sm font-extrabold px-5 py-2 rounded-full uppercase tracking-wider"
+                >
+                  {t.memoriasFechaBadge}
+                </div>
+              </div>
+
+              {/* Cuenta regresiva */}
+              <div
+                style={{ borderColor: "rgba(242, 193, 78, 0.35)" }}
+                className="bg-white/5 backdrop-blur-md border rounded-2xl p-6 max-w-2xl mx-auto text-center shadow-xl"
+              >
+                {timeLeftMemorias.finalizado ? (
+                  <p style={{ color: "#F2C14E" }} className="text-xl sm:text-2xl font-black">
+                    {t.memoriasFinalizado}
+                  </p>
+                ) : (
+                  <>
+                    <p style={{ color: "#F2C14E" }} className="text-xs sm:text-sm font-extrabold uppercase tracking-widest mb-4">
+                      {t.faltanLabel}
+                    </p>
+                    <div className="grid grid-cols-4 gap-3 sm:gap-5 mb-4">
+                      <div className="bg-[#0B1131]/80 border border-white/10 rounded-2xl py-3 px-2 flex flex-col items-center justify-center">
+                        <span className="text-2xl sm:text-3xl font-black text-white tabular-nums">
+                          {String(timeLeftMemorias.dias).padStart(2, '0')}
+                        </span>
+                        <span style={{ color: "#A8F0EA" }} className="text-[10px] sm:text-xs font-bold uppercase tracking-wider mt-1">
+                          {t.diasLabel}
+                        </span>
+                      </div>
+                      <div className="bg-[#0B1131]/80 border border-white/10 rounded-2xl py-3 px-2 flex flex-col items-center justify-center">
+                        <span className="text-2xl sm:text-3xl font-black text-white tabular-nums">
+                          {String(timeLeftMemorias.horas).padStart(2, '0')}
+                        </span>
+                        <span style={{ color: "#A8F0EA" }} className="text-[10px] sm:text-xs font-bold uppercase tracking-wider mt-1">
+                          {t.horasLabel}
+                        </span>
+                      </div>
+                      <div className="bg-[#0B1131]/80 border border-white/10 rounded-2xl py-3 px-2 flex flex-col items-center justify-center">
+                        <span className="text-2xl sm:text-3xl font-black text-white tabular-nums">
+                          {String(timeLeftMemorias.minutos).padStart(2, '0')}
+                        </span>
+                        <span style={{ color: "#A8F0EA" }} className="text-[10px] sm:text-xs font-bold uppercase tracking-wider mt-1">
+                          {t.minutosLabel}
+                        </span>
+                      </div>
+                      <div className="bg-[#0B1131]/80 border border-white/10 rounded-2xl py-3 px-2 flex flex-col items-center justify-center">
+                        <span style={{ color: "#F2C14E" }} className="text-2xl sm:text-3xl font-black text-white tabular-nums">
+                          {String(timeLeftMemorias.segundos).padStart(2, '0')}
+                        </span>
+                        <span style={{ color: "#A8F0EA" }} className="text-[10px] sm:text-xs font-bold uppercase tracking-wider mt-1">
+                          {t.segundosLabel}
+                        </span>
+                      </div>
+                    </div>
+                    <p className="text-sm font-medium text-white/90">
+                      {t.memoriasCuentaPiePrefix}{" "}
+                      <span style={{ color: "#F2C14E" }} className="font-bold">
+                        {t.memoriasCuentaPieResaltado}
+                      </span>{" "}
+                      {t.memoriasCuentaPieSuffix}
+                    </p>
+                  </>
+                )}
+              </div>
+
+              {/* Botones de acción */}
+              <div className="flex flex-wrap justify-center gap-4">
+                <a
+                  href="#otras-formas-de-ayudar"
+                  onClick={() => setActividadModal(null)}
+                  style={{ backgroundColor: "#F2C14E", color: "#0B1131" }}
+                  className="hover:opacity-95 font-black px-6 py-3.5 rounded-2xl shadow-lg transition-all duration-300 text-sm flex items-center space-x-2"
+                >
+                  <span>{t.btnDonarSeccion}</span>
+                </a>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setActividadModal(null);
+                    openRegistroModal("Voluntariado general / Próximas actividades", "Interesado(a) en sumarme como voluntario(a) a ¡Llevemos Alegría al Albergue Las Memorias! (20 de diciembre de 2026).");
+                  }}
+                  style={{ backgroundColor: "#A8F0EA", color: "#0B1131" }}
+                  className="hover:opacity-95 font-black px-6 py-3.5 rounded-2xl shadow-lg transition-all duration-300 text-sm flex items-center space-x-2 cursor-pointer"
+                >
+                  <span>{t.btnSumarseVoluntario}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setActividadModal(null);
+                    openRegistroModal(
+                      lang === 'es'
+                        ? "Ser madrina o padrino en el Albergue Las Memorias"
+                        : "Become a godmother or godfather at Albergue Las Memorias",
+                      "",
+                      ""
+                    );
+                  }}
+                  style={{ backgroundColor: "#FF9E94", color: "#0B1131" }}
+                  className="hover:opacity-95 font-black px-6 py-3.5 rounded-2xl shadow-lg transition-all duration-300 text-sm flex items-center space-x-2 cursor-pointer"
+                >
+                  <span>{t.btnQuieroApadrinar}</span>
+                </button>
+              </div>
+
+              {/* Apadrinamiento */}
+              <div
+                style={{ borderColor: "rgba(242, 193, 78, 0.35)" }}
+                className="bg-[#0B1131]/65 backdrop-blur-md border rounded-2xl p-6 text-center"
+              >
+                <h4 style={{ color: "#F2C14E" }} className="text-2xl font-black mb-2">
+                  {t.apadrinamientoTitulo}
+                </h4>
+                <p className="text-white/90 text-sm leading-relaxed max-w-3xl mx-auto">
+                  {t.apadrinamientoDesc}
+                </p>
+              </div>
+
+              {/* Relación de niños y niñas */}
+              <div>
+                <div className="text-center mb-5">
+                  <h4 className="text-2xl font-black text-white">
+                    {t.relacionTitulo}
+                  </h4>
+                  <p style={{ color: "#A8F0EA" }} className="text-xs sm:text-sm font-semibold mt-1">
+                    {t.relacionSub}
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                  {menoresAlbergue.map((menor, index) => {
+                    const esNina = menor.tipo === "NIÑA";
+                    const chipBg = esNina ? "#FF9E94" : "#A8F0EA";
+                    const chipTexto = esNina ? t.chipNina : t.chipNino;
+                    const edadTexto = lang === 'es' ? menor.edadEs : menor.edadEn;
+                    const ropaTexto = lang === 'es' ? menor.ropaEs : menor.ropaEn;
+                    const calzadoTexto = lang === 'es' ? menor.calzadoEs : menor.calzadoEn;
+                    const yaApadrinado = menoresApadrinados.includes(menor.nombre);
+
+                    return (
+                      <div
+                        key={index}
+                        className="bg-white/5 hover:bg-white/10 border border-white/15 rounded-2xl p-4 flex flex-col justify-between transition-all duration-200"
+                      >
+                        <div>
+                          <div className="flex items-center justify-between gap-2 mb-2.5">
+                            <h5 className="font-extrabold text-white text-base leading-snug">
+                              {menor.nombre}
+                            </h5>
+                            <span
+                              style={{ backgroundColor: chipBg, color: "#0B1131" }}
+                              className="text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full shrink-0"
+                            >
+                              {chipTexto}
+                            </span>
+                          </div>
+
+                          <div className="space-y-1 text-xs text-white/85">
+                            <p>
+                              <span style={{ color: "#F2C14E" }} className="font-bold">{t.labelEdad}:</span>{" "}
+                              {edadTexto}
+                            </p>
+                            <p>
+                              <span style={{ color: "#F2C14E" }} className="font-bold">{t.labelRopa}:</span>{" "}
+                              {ropaTexto}
+                            </p>
+                            <p>
+                              <span style={{ color: "#F2C14E" }} className="font-bold">{t.labelCalzado}:</span>{" "}
+                              {calzadoTexto}
+                            </p>
+                          </div>
+                        </div>
+
+                        {!yaApadrinado && (
+                          <div className="mt-4 pt-3 border-t border-white/10 flex justify-end">
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setActividadModal(null);
+                                openRegistroModal(
+                                  lang === 'es'
+                                    ? "Ser madrina o padrino en el Albergue Las Memorias"
+                                    : "Become a godmother or godfather at Albergue Las Memorias",
+                                  "",
+                                  menor.nombre
+                                );
+                              }}
+                              style={{
+                                borderColor: chipBg,
+                                color: chipBg
+                              }}
+                              className="text-xs font-extrabold border hover:bg-white/10 px-3.5 py-1.5 rounded-xl transition-colors cursor-pointer"
+                            >
+                              🎁 {t.apadrinarEsteMenor}
+                            </button>
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* 4. Sección de 'Quiénes Somos' + Socios Fundadores */}
       <section id="quienes-somos" className="py-20 px-6 max-w-7xl mx-auto">
@@ -1825,435 +2224,6 @@ export default function App() {
         </div>
       </section>
 
-      {/* VENTANA MODAL DE ACTIVIDAD (Relleno Sanitario / Albergue Las Memorias) */}
-      {actividadModal && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-md p-3 sm:p-6 overflow-y-auto"
-          onClick={() => setActividadModal(null)}
-        >
-          {actividadModal === "relleno" && (
-            <div
-              onClick={(e) => e.stopPropagation()}
-              className="bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 text-white rounded-3xl max-w-5xl w-full max-h-[92vh] overflow-y-auto p-6 sm:p-10 shadow-2xl relative border border-teal-400/30 my-auto"
-            >
-              <button
-                type="button"
-                aria-label="Cerrar"
-                onClick={() => setActividadModal(null)}
-                className="sticky top-0 float-right z-20 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center text-xl font-bold transition-colors cursor-pointer"
-              >
-                ✕
-              </button>
-
-              <div className="max-w-4xl mx-auto text-center">
-                <span className="inline-block bg-teal-500/20 border border-teal-400/30 text-teal-300 text-xs sm:text-sm font-bold px-4 py-1.5 rounded-full uppercase tracking-wider mb-5">
-                  {t.jornadaBadge}
-                </span>
-                <h2 className="text-3xl sm:text-5xl font-black tracking-tight mb-5 leading-tight text-white">
-                  {t.jornadaTituloPrefijo}{" "}
-                  <span
-                    style={{
-                      fontFamily: "'Great Vibes', cursive",
-                      color: "#F2C14E"
-                    }}
-                    className="text-5xl sm:text-6xl font-normal px-2 inline-block align-middle"
-                  >
-                    {t.jornadaTituloCursiva}
-                  </span>{" "}
-                  {t.jornadaTituloSufijo}
-                </h2>
-                <p className="text-slate-300 text-base sm:text-lg mb-8 leading-relaxed font-light max-w-3xl mx-auto">
-                  {t.jornadaDesc}
-                </p>
-
-                {/* Cuenta Regresiva */}
-                <div className="bg-white/5 backdrop-blur-md border border-teal-400/25 rounded-2xl p-6 max-w-2xl mx-auto mb-8 shadow-xl">
-                  {timeLeftRelleno.finalizado ? (
-                    <p className="text-xl sm:text-2xl font-black text-teal-300">
-                      {t.jornadaFinalizado}
-                    </p>
-                  ) : (
-                    <>
-                      <p className="text-xs sm:text-sm font-bold text-teal-300 uppercase tracking-widest mb-4">
-                        {t.faltanLabel}
-                      </p>
-                      <div className="grid grid-cols-4 gap-3 sm:gap-5 mb-4">
-                        <div className="bg-slate-950/60 border border-white/10 rounded-2xl py-3 px-2 flex flex-col items-center">
-                          <span className="text-2xl sm:text-3xl font-black text-white tabular-nums">
-                            {String(timeLeftRelleno.dias).padStart(2, '0')}
-                          </span>
-                          <span className="text-[10px] sm:text-xs font-semibold text-teal-300 uppercase tracking-wider mt-1">
-                            {t.diasLabel}
-                          </span>
-                        </div>
-                        <div className="bg-slate-950/60 border border-white/10 rounded-2xl py-3 px-2 flex flex-col items-center">
-                          <span className="text-2xl sm:text-3xl font-black text-white tabular-nums">
-                            {String(timeLeftRelleno.horas).padStart(2, '0')}
-                          </span>
-                          <span className="text-[10px] sm:text-xs font-semibold text-teal-300 uppercase tracking-wider mt-1">
-                            {t.horasLabel}
-                          </span>
-                        </div>
-                        <div className="bg-slate-950/60 border border-white/10 rounded-2xl py-3 px-2 flex flex-col items-center">
-                          <span className="text-2xl sm:text-3xl font-black text-white tabular-nums">
-                            {String(timeLeftRelleno.minutos).padStart(2, '0')}
-                          </span>
-                          <span className="text-[10px] sm:text-xs font-semibold text-teal-300 uppercase tracking-wider mt-1">
-                            {t.minutosLabel}
-                          </span>
-                        </div>
-                        <div className="bg-slate-950/60 border border-white/10 rounded-2xl py-3 px-2 flex flex-col items-center">
-                          <span className="text-2xl sm:text-3xl font-black text-teal-400 tabular-nums">
-                            {String(timeLeftRelleno.segundos).padStart(2, '0')}
-                          </span>
-                          <span className="text-[10px] sm:text-xs font-semibold text-teal-300 uppercase tracking-wider mt-1">
-                            {t.segundosLabel}
-                          </span>
-                        </div>
-                      </div>
-                      <p className="text-sm font-medium text-slate-200">
-                        {t.cuentaPiePrefix} <span className="text-teal-300 font-bold">{t.cuentaPieResaltado}</span> {t.cuentaPieSuffix}
-                      </p>
-                    </>
-                  )}
-                </div>
-
-                {/* Galería de Imágenes */}
-                <div className="mb-8 text-left">
-                  <p className="text-xs font-semibold text-teal-300 uppercase tracking-widest text-center mb-4">{t.galeriaAyuda}</p>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-                    {galeriaHistorias.map((item, idx) => (
-                      <div 
-                        key={idx} 
-                        onClick={() => setLightboxIndex(idx)}
-                        className="group relative overflow-hidden rounded-2xl shadow-xl h-44 bg-slate-800 border-2 border-white/20 cursor-pointer transform transition-all duration-300 hover:-translate-y-1 hover:border-teal-400"
-                      >
-                        <img src={item.img} alt={item.titulo} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy" />
-                        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent flex items-end p-3">
-                          <span className="text-xs font-bold text-white group-hover:text-teal-300 transition-colors">{t.verHistoria}</span>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Colecta */}
-                <div className="bg-white/10 backdrop-blur-md rounded-2xl p-6 text-left max-w-2xl mx-auto mb-8 border border-white/10">
-                  <h3 className="text-lg font-bold text-teal-300 mb-4 text-center">{t.colectaTitulo}</h3>
-                  <ul className="grid sm:grid-cols-2 gap-3 text-sm text-slate-200">
-                    <li className="flex items-start space-x-3">
-                      <span className="text-xl">🥫</span>
-                      <span><strong>{t.donarAlimentosLabel}</strong> {t.donarAlimentosDesc}</span>
-                    </li>
-                    <li className="flex items-start space-x-3">
-                      <span className="text-xl">🧥</span>
-                      <span><strong>{t.donarRopaLabel}</strong> {t.donarRopaDesc}</span>
-                    </li>
-                    <li className="flex items-start space-x-3">
-                      <span className="text-xl">🧸</span>
-                      <span><strong>{t.donarJuguetesLabel}</strong> {t.donarJuguetesDesc}</span>
-                    </li>
-                    <li className="flex items-start space-x-3">
-                      <span className="text-xl">🐶</span>
-                      <span><strong>{t.donarAnimalLabel}</strong> {t.donarAnimalDesc}</span>
-                    </li>
-                  </ul>
-                </div>
-
-                {/* Botones de Acción */}
-                <div className="flex flex-wrap justify-center gap-4">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setActividadModal(null);
-                      openRegistroModal("Llevemos Esperanza al Relleno Sanitario de Tijuana (12 de Diciembre 2026)");
-                    }}
-                    className="bg-blue-600 hover:bg-blue-700 text-white font-bold px-6 py-3.5 rounded-2xl shadow-lg transition-all duration-300 text-sm flex items-center space-x-2 cursor-pointer"
-                  >
-                    <span>{t.btnVoluntario}</span>
-                  </button>
-                  <a 
-                    href="#otras-formas-de-ayudar"
-                    onClick={() => setActividadModal(null)}
-                    className="bg-[#0070ba] hover:bg-[#005ea6] text-white font-bold px-6 py-3.5 rounded-2xl shadow-lg shadow-[#0070ba]/30 transition-all duration-300 text-sm flex items-center space-x-2"
-                  >
-                    <span>{t.btnPaypal}</span>
-                  </a>
-                  <a 
-                    href={whatsappUrl} 
-                    target="_blank" 
-                    rel="noopener noreferrer"
-                    className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-6 py-3.5 rounded-2xl shadow-lg transition-all duration-300 text-sm flex items-center space-x-2"
-                  >
-                    <span>{t.btnKevin}</span>
-                  </a>
-                </div>
-              </div>
-            </div>
-          )}
-
-          {actividadModal === "memorias" && (
-            <div
-              onClick={(e) => e.stopPropagation()}
-              style={{
-                background: "linear-gradient(135deg, #0B1131 0%, #141E52 50%, #1C276F 100%)"
-              }}
-              className="text-white rounded-3xl max-w-5xl w-full max-h-[92vh] overflow-y-auto p-6 sm:p-10 shadow-2xl relative border border-[#F2C14E]/35 my-auto"
-            >
-              <button
-                type="button"
-                aria-label="Cerrar"
-                onClick={() => setActividadModal(null)}
-                className="sticky top-0 float-right z-20 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center text-xl font-bold transition-colors cursor-pointer"
-              >
-                ✕
-              </button>
-
-              <div className="max-w-5xl mx-auto">
-                <div className="text-center max-w-4xl mx-auto mb-8">
-                  <span
-                    style={{
-                      borderColor: "rgba(242, 193, 78, 0.5)",
-                      backgroundColor: "rgba(242, 193, 78, 0.12)",
-                      color: "#F2C14E"
-                    }}
-                    className="inline-block border text-xs sm:text-sm font-extrabold px-4 py-1.5 rounded-full uppercase tracking-wider mb-4"
-                  >
-                    ✦ {t.memoriasTagSuperior} ✦
-                  </span>
-
-                  <h2 className="text-3xl sm:text-5xl font-black tracking-tight leading-tight mb-3 text-white">
-                    {t.memoriasTituloPrefijo}{" "}
-                    <span
-                      style={{
-                        fontFamily: "'Great Vibes', cursive",
-                        color: "#F2C14E"
-                      }}
-                      className="text-5xl sm:text-6xl font-normal px-2 inline-block align-middle"
-                    >
-                      {t.memoriasTituloCursiva}
-                    </span>{" "}
-                    {t.memoriasTituloSufijo}
-                  </h2>
-
-                  <p className="text-base sm:text-lg text-white/90 font-medium mb-5">
-                    {t.memoriasSubtitulo}
-                  </p>
-
-                  <div
-                    style={{
-                      backgroundColor: "rgba(242, 193, 78, 0.14)",
-                      borderColor: "rgba(242, 193, 78, 0.45)",
-                      color: "#F2C14E"
-                    }}
-                    className="inline-block border text-xs sm:text-sm font-extrabold px-5 py-2 rounded-full uppercase tracking-wider"
-                  >
-                    {t.memoriasFechaBadge}
-                  </div>
-                </div>
-
-                {/* Cuenta Regresiva */}
-                <div
-                  style={{ borderColor: "rgba(242, 193, 78, 0.35)" }}
-                  className="bg-white/5 backdrop-blur-md border rounded-2xl p-6 max-w-2xl mx-auto mb-8 text-center shadow-xl"
-                >
-                  {timeLeftMemorias.finalizado ? (
-                    <p style={{ color: "#F2C14E" }} className="text-xl sm:text-2xl font-black">
-                      {t.memoriasFinalizado}
-                    </p>
-                  ) : (
-                    <>
-                      <p style={{ color: "#F2C14E" }} className="text-xs sm:text-sm font-extrabold uppercase tracking-widest mb-4">
-                        {t.faltanLabel}
-                      </p>
-                      <div className="grid grid-cols-4 gap-3 sm:gap-5 mb-4">
-                        <div className="bg-[#0B1131]/80 border border-white/10 rounded-2xl py-3 px-2 flex flex-col items-center">
-                          <span className="text-2xl sm:text-3xl font-black text-white tabular-nums">
-                            {String(timeLeftMemorias.dias).padStart(2, '0')}
-                          </span>
-                          <span style={{ color: "#A8F0EA" }} className="text-[10px] sm:text-xs font-bold uppercase tracking-wider mt-1">
-                            {t.diasLabel}
-                          </span>
-                        </div>
-                        <div className="bg-[#0B1131]/80 border border-white/10 rounded-2xl py-3 px-2 flex flex-col items-center">
-                          <span className="text-2xl sm:text-3xl font-black text-white tabular-nums">
-                            {String(timeLeftMemorias.horas).padStart(2, '0')}
-                          </span>
-                          <span style={{ color: "#A8F0EA" }} className="text-[10px] sm:text-xs font-bold uppercase tracking-wider mt-1">
-                            {t.horasLabel}
-                          </span>
-                        </div>
-                        <div className="bg-[#0B1131]/80 border border-white/10 rounded-2xl py-3 px-2 flex flex-col items-center">
-                          <span className="text-2xl sm:text-3xl font-black text-white tabular-nums">
-                            {String(timeLeftMemorias.minutos).padStart(2, '0')}
-                          </span>
-                          <span style={{ color: "#A8F0EA" }} className="text-[10px] sm:text-xs font-bold uppercase tracking-wider mt-1">
-                            {t.minutosLabel}
-                          </span>
-                        </div>
-                        <div className="bg-[#0B1131]/80 border border-white/10 rounded-2xl py-3 px-2 flex flex-col items-center">
-                          <span style={{ color: "#F2C14E" }} className="text-2xl sm:text-3xl font-black tabular-nums">
-                            {String(timeLeftMemorias.segundos).padStart(2, '0')}
-                          </span>
-                          <span style={{ color: "#A8F0EA" }} className="text-[10px] sm:text-xs font-bold uppercase tracking-wider mt-1">
-                            {t.segundosLabel}
-                          </span>
-                        </div>
-                      </div>
-                      <p className="text-sm font-medium text-white/90">
-                        {t.memoriasCuentaPiePrefix}{" "}
-                        <span style={{ color: "#F2C14E" }} className="font-bold">
-                          {t.memoriasCuentaPieResaltado}
-                        </span>{" "}
-                        {t.memoriasCuentaPieSuffix}
-                      </p>
-                    </>
-                  )}
-                </div>
-
-                {/* Botones de acción */}
-                <div className="mb-8 flex flex-wrap justify-center gap-4">
-                  <a
-                    href="#otras-formas-de-ayudar"
-                    onClick={() => setActividadModal(null)}
-                    style={{ backgroundColor: "#F2C14E", color: "#0B1131" }}
-                    className="hover:opacity-95 font-black px-6 py-3.5 rounded-2xl shadow-lg transition-all duration-300 text-sm flex items-center space-x-2"
-                  >
-                    <span>{t.btnDonarSeccion}</span>
-                  </a>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setActividadModal(null);
-                      openRegistroModal("Voluntariado general / Próximas actividades", "Interesado(a) en sumarme como voluntario(a) a ¡Llevemos Alegría al Albergue Las Memorias! (20 de diciembre de 2026).");
-                    }}
-                    style={{ backgroundColor: "#A8F0EA", color: "#0B1131" }}
-                    className="hover:opacity-95 font-black px-6 py-3.5 rounded-2xl shadow-lg transition-all duration-300 text-sm flex items-center space-x-2 cursor-pointer"
-                  >
-                    <span>{t.btnSumarseVoluntario}</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setActividadModal(null);
-                      openRegistroModal(
-                        lang === 'es'
-                          ? "Ser madrina o padrino en el Albergue Las Memorias"
-                          : "Become a godmother or godfather at Albergue Las Memorias",
-                        "",
-                        ""
-                      );
-                    }}
-                    style={{ backgroundColor: "#FF9E94", color: "#0B1131" }}
-                    className="hover:opacity-95 font-black px-6 py-3.5 rounded-2xl shadow-lg transition-all duration-300 text-sm flex items-center space-x-2 cursor-pointer"
-                  >
-                    <span>{t.btnQuieroApadrinar}</span>
-                  </button>
-                </div>
-
-                {/* Apadrinamiento */}
-                <div
-                  style={{ borderColor: "rgba(242, 193, 78, 0.35)" }}
-                  className="bg-[#0B1131]/65 backdrop-blur-md border rounded-2xl p-6 mb-8 text-center"
-                >
-                  <h3 style={{ color: "#F2C14E" }} className="text-2xl font-black mb-2">
-                    {t.apadrinamientoTitulo}
-                  </h3>
-                  <p className="text-white/90 text-sm leading-relaxed max-w-3xl mx-auto">
-                    {t.apadrinamientoDesc}
-                  </p>
-                </div>
-
-                {/* Relación de niños y niñas */}
-                <div>
-                  <div className="text-center mb-6">
-                    <h3 className="text-2xl font-black text-white">
-                      {t.relacionTitulo}
-                    </h3>
-                    <p style={{ color: "#A8F0EA" }} className="text-xs sm:text-sm font-semibold mt-1">
-                      {t.relacionSub}
-                    </p>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                    {menoresAlbergue.map((menor, index) => {
-                      const esNina = menor.tipo === "NIÑA";
-                      const chipBg = esNina ? "#FF9E94" : "#A8F0EA";
-                      const chipTexto = esNina ? t.chipNina : t.chipNino;
-                      const edadTexto = lang === 'es' ? menor.edadEs : menor.edadEn;
-                      const ropaTexto = lang === 'es' ? menor.ropaEs : menor.ropaEn;
-                      const calzadoTexto = lang === 'es' ? menor.calzadoEs : menor.calzadoEn;
-                      const yaApadrinado = menoresApadrinados.includes(menor.nombre);
-
-                      return (
-                        <div
-                          key={index}
-                          className="bg-white/5 hover:bg-white/10 border border-white/15 rounded-2xl p-4 flex flex-col justify-between transition-all duration-200"
-                        >
-                          <div>
-                            <div className="flex items-center justify-between gap-2 mb-2.5">
-                              <h4 className="font-extrabold text-white text-base leading-snug">
-                                {menor.nombre}
-                              </h4>
-                              <span
-                                style={{ backgroundColor: chipBg, color: "#0B1131" }}
-                                className="text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full shrink-0"
-                              >
-                                {chipTexto}
-                              </span>
-                            </div>
-
-                            <div className="space-y-1 text-xs text-white/85">
-                              <p>
-                                <span style={{ color: "#F2C14E" }} className="font-bold">{t.labelEdad}:</span>{" "}
-                                {edadTexto}
-                              </p>
-                              <p>
-                                <span style={{ color: "#F2C14E" }} className="font-bold">{t.labelRopa}:</span>{" "}
-                                {ropaTexto}
-                              </p>
-                              <p>
-                                <span style={{ color: "#F2C14E" }} className="font-bold">{t.labelCalzado}:</span>{" "}
-                                {calzadoTexto}
-                              </p>
-                            </div>
-                          </div>
-
-                          {!yaApadrinado && (
-                            <div className="mt-4 pt-3 border-t border-white/10 flex justify-end">
-                              <button
-                                type="button"
-                                onClick={() => {
-                                  setActividadModal(null);
-                                  openRegistroModal(
-                                    lang === 'es'
-                                      ? "Ser madrina o padrino en el Albergue Las Memorias"
-                                      : "Become a godmother or godfather at Albergue Las Memorias",
-                                    "",
-                                    menor.nombre
-                                  );
-                                }}
-                                style={{
-                                  borderColor: chipBg,
-                                  color: chipBg
-                                }}
-                                className="text-xs font-extrabold border hover:bg-white/10 px-3.5 py-1.5 rounded-xl transition-colors cursor-pointer"
-                              >
-                                🎁 {t.apadrinarEsteMenor}
-                              </button>
-                            </div>
-                          )}
-                        </div>
-                      );
-                    })}
-                  </div>
-                </div>
-              </div>
-            </div>
-          )}
-        </div>
-      )}
-
       {/* Footer */}
       <footer className="bg-slate-900 text-white py-12 px-6 border-t border-slate-800">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center text-center md:text-left gap-6">
@@ -2271,6 +2241,7 @@ export default function App() {
       {registroModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-md p-3 sm:p-6 overflow-y-auto">
           <div className="bg-white rounded-3xl max-w-2xl w-full max-h-[92vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden my-auto">
+            {/* Encabezado fijo del formulario con botón X */}
             <div className="bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 text-white px-6 sm:px-8 py-5 flex items-start justify-between gap-4 border-b border-white/10">
               <div>
                 <h3 className="text-xl sm:text-2xl font-black tracking-tight">
@@ -2290,6 +2261,7 @@ export default function App() {
               </button>
             </div>
 
+            {/* Cuerpo con scroll interno */}
             <div className="p-6 sm:p-8 overflow-y-auto space-y-6 text-slate-800">
               {submitSuccess ? (
                 <div className="py-10 px-4 text-center space-y-5">
@@ -2475,7 +2447,7 @@ export default function App() {
                     />
                   </div>
 
-                  {/* 6. Género o sexo */}
+                  {/* 6. Género o sexo con el que te identificas (Opcional) */}
                   <div className="bg-slate-50 p-4 sm:p-5 rounded-2xl border border-slate-200/80">
                     <label className="block text-sm sm:text-base font-bold text-slate-900">
                       {t.q6Label} <span className="text-xs font-normal text-slate-500">{t.opcionalTag}</span>
@@ -2668,7 +2640,7 @@ export default function App() {
                     </div>
                   </div>
 
-                  {/* 14. Comentarios */}
+                  {/* 14. Comentarios, ideas o algo que quieras compartir con nosotros (Opcional) */}
                   <div className="bg-slate-50 p-4 sm:p-5 rounded-2xl border border-slate-200/80">
                     <label className="block text-sm sm:text-base font-bold text-slate-900 mb-3">
                       {t.q14Label} <span className="text-xs font-normal text-slate-500">{t.opcionalTag}</span>
@@ -2683,7 +2655,7 @@ export default function App() {
                     />
                   </div>
 
-                  {/* Botones */}
+                  {/* Botón final para enviar registro */}
                   <div className="pt-2 flex flex-col sm:flex-row items-center justify-end gap-3">
                     <button
                       type="button"
@@ -2710,27 +2682,31 @@ export default function App() {
       {/* MODAL LIGHTBOX DE GALERÍA */}
       {lightboxIndex !== null && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-md p-4 animate-fade-in">
+          {/* Botón Cerrar (X) */}
           <button 
             onClick={() => setLightboxIndex(null)}
-            className="absolute top-6 right-6 text-white bg-white/10 hover:bg-white/20 p-3 rounded-full text-xl z-50 transition-colors cursor-pointer"
+            className="absolute top-6 right-6 text-white bg-white/10 hover:bg-white/20 p-3 rounded-full text-xl z-50 transition-colors"
           >
             ✕
           </button>
 
+          {/* Botón Anterior */}
           <button 
             onClick={prevImage}
-            className="absolute left-4 sm:left-8 text-white bg-white/10 hover:bg-white/20 p-4 rounded-full text-2xl z-50 transition-colors cursor-pointer"
+            className="absolute left-4 sm:left-8 text-white bg-white/10 hover:bg-white/20 p-4 rounded-full text-2xl z-50 transition-colors"
           >
             ❮
           </button>
 
+          {/* Botón Siguiente */}
           <button 
             onClick={nextImage}
-            className="absolute right-4 sm:right-8 text-white bg-white/10 hover:bg-white/20 p-4 rounded-full text-2xl z-50 transition-colors cursor-pointer"
+            className="absolute right-4 sm:right-8 text-white bg-white/10 hover:bg-white/20 p-4 rounded-full text-2xl z-50 transition-colors"
           >
             ❯
           </button>
 
+          {/* Contenedor Grande y Ajustado */}
           <div className="bg-slate-900 border border-white/10 rounded-3xl max-w-6xl w-full max-h-[92vh] overflow-hidden grid md:grid-cols-2 shadow-2xl text-white">
             <div className="h-80 md:h-[650px] bg-black flex items-center justify-center p-4">
               <img 
@@ -2774,7 +2750,7 @@ export default function App() {
             </p>
             <button 
               onClick={() => setModalOpen(false)}
-              className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-xl transition duration-200 cursor-pointer"
+              className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-xl transition duration-200"
             >
               {t.modalGeneralBtn}
             </button>
