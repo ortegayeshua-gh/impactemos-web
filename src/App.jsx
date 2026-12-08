@@ -223,7 +223,9 @@ const translations = {
     heroBtnActividad: "🌟 Apoya Nuestra Próxima Actividad",
     heroBtnEjes: "Conoce nuestros 4 ejes",
     jornadaBadge: "Próxima Jornada: Sábado 12 de Diciembre de 2026 • 10:00 AM",
-    jornadaTitulo: "Llevemos Esperanza al Relleno Sanitario de Tijuana",
+    jornadaTituloPrefijo: "Llevemos",
+    jornadaTituloCursiva: "Esperanza",
+    jornadaTituloSufijo: "al Relleno Sanitario de Tijuana",
     jornadaDesc: "Hay familias, niñas, niños y perritos viviendo en situación vulnerable en el basurero municipal de Tijuana que necesitan de nuestro apoyo. Súmate con tu donativo en especie, aportación económica o participando como voluntario.",
     jornadaFinalizado: "🌟 ¡Hoy es el gran día! Unidos estamos haciendo el cambio en el relleno sanitario.",
     faltanLabel: "⏳ Faltan:",
@@ -434,7 +436,9 @@ const translations = {
     heroBtnActividad: "🌟 Support Our Next Activity",
     heroBtnEjes: "Explore our 4 pillars",
     jornadaBadge: "Next Event: Saturday, December 12, 2026 • 10:00 AM",
-    jornadaTitulo: "Llevemos Esperanza al Relleno Sanitario de Tijuana",
+    jornadaTituloPrefijo: "Llevemos",
+    jornadaTituloCursiva: "Esperanza",
+    jornadaTituloSufijo: "al Relleno Sanitario de Tijuana",
     jornadaDesc: "There are families, children, and dogs living in vulnerable conditions at Tijuana's municipal dump who need our support. Join us with an in-kind donation, financial contribution, or by volunteering.",
     jornadaFinalizado: "🌟 Today is the big day! Together we are making a difference at the landfill.",
     faltanLabel: "⏳ Time remaining:",
@@ -983,8 +987,18 @@ export default function App() {
             <span className="inline-block bg-teal-500/20 border border-teal-400/30 text-teal-300 text-xs sm:text-sm font-bold px-4 py-1.5 rounded-full uppercase tracking-wider mb-6">
               {t.jornadaBadge}
             </span>
-            <h2 className="text-3xl sm:text-5xl font-black tracking-tight mb-6 leading-tight">
-              {t.jornadaTitulo}
+            <h2 className="text-3xl sm:text-5xl font-black tracking-tight mb-6 leading-tight text-white">
+              {t.jornadaTituloPrefijo}{" "}
+              <span
+                style={{
+                  fontFamily: "'Great Vibes', cursive",
+                  color: "#F2C14E"
+                }}
+                className="text-5xl sm:text-7xl font-normal px-2 inline-block align-middle"
+              >
+                {t.jornadaTituloCursiva}
+              </span>{" "}
+              {t.jornadaTituloSufijo}
             </h2>
             <p className="text-slate-300 text-base sm:text-lg mb-8 leading-relaxed font-light max-w-3xl mx-auto">
               {t.jornadaDesc}
