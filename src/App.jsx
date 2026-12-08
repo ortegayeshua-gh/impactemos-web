@@ -27,18 +27,6 @@ const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyrUJRtqUii7H
 // Clave de almacenamiento local para conservar menores ya apadrinados
 const STORAGE_KEY_APADRINADOS = "impactemosmx_menores_apadrinados_v1";
 
-// Rutas de subpáginas
-const ROUTE_HOME = "/";
-const ROUTE_RELLENO = "/rellenosanitario2026";
-const ROUTE_MEMORIAS = "/alberguelasmemorias2026";
-
-const normalizePath = (pathname) => {
-  const clean = (pathname || "/").toLowerCase().replace(/\/+$/, "");
-  if (clean === ROUTE_RELLENO) return ROUTE_RELLENO;
-  if (clean === ROUTE_MEMORIAS) return ROUTE_MEMORIAS;
-  return ROUTE_HOME;
-};
-
 // Fechas objetivo (Hora de Tijuana PST -08:00)
 const TARGET_DATE_RELLENO = new Date('2026-12-12T10:00:00-08:00').getTime();
 const TARGET_DATE_MEMORIAS = new Date('2026-12-20T12:00:00-08:00').getTime();
@@ -233,11 +221,10 @@ const translations = {
     navContacto: "Contacto",
     btnUnete: "Únete",
     btnDona: "Dona",
-    btnVolverInicio: "← Volver a Inicio",
-    verDetallesActividad: "Ver detalles de la actividad →",
+    verDetallesActividad: "Ver detalles →",
     proximasActividadesBadge: "Agenda Solidaria",
     proximasActividadesTitulo: "Próximas Actividades",
-    proximasActividadesSub: "Haz clic en el nombre de cualquier actividad para conocer todos los detalles, galería y formas de participar.",
+    proximasActividadesSub: "Presiona el nombre de cualquier actividad para abrir su ventana con toda la información.",
 
     heroTitulo: "Unidos por el cambio",
     heroSubtitulo: "Asociación civil enfocada en el desarrollo comunitario, asistencia social, protección ambiental, bienestar animal y participación cívica.",
@@ -304,7 +291,7 @@ const translations = {
     misionDesc: "Mejorar la vida de las personas que más lo necesitan mediante acciones reales de ayuda, educación, protección del medio ambiente y bienestar animal, uniendo a la comunidad para lograr un cambio positivo.",
     misionPie: "Plan Operativo",
     visionTitulo: "Nuestra Visión",
-    visionDesc: "Ser una organización que inspire confianza y logre un impacto real en México, promoviendo la solidaridad, la unión y la participación de todos para construir una mejor sociedad.",
+    visionDesc: "Ser una organización que inspire confianza y logre un impacto real en México, promoviendo la solidaridad, la unión y la participación de todos para construir a una mejor sociedad.",
     visionPie: "Baja California, México",
     liderazgoBadge: "Liderazgo",
     liderazgoTitulo: "Consejo Directivo y Socios Fundadores",
@@ -452,11 +439,10 @@ const translations = {
     navContacto: "Contact",
     btnUnete: "Join Us",
     btnDona: "Donate",
-    btnVolverInicio: "← Back to Home",
-    verDetallesActividad: "View activity details →",
+    verDetallesActividad: "View details →",
     proximasActividadesBadge: "Solidarity Schedule",
     proximasActividadesTitulo: "Upcoming Activities",
-    proximasActividadesSub: "Click the name of any activity to see full details, photo gallery, and ways to get involved.",
+    proximasActividadesSub: "Click the name of any activity to open its pop-up window with full details.",
 
     heroTitulo: "United for Change",
     heroSubtitulo: "Civil association focused on community development, social assistance, environmental protection, animal welfare, and civic participation.",
@@ -669,14 +655,14 @@ export default function App() {
   const [lang, setLang] = useState('es');
   const t = translations[lang];
 
-  // Ruta activa dentro de la misma pestaña
-  const [currentRoute, setCurrentRoute] = useState(() => normalizePath(window.location.pathname));
+  // Modal de actividad seleccionada ("relleno" | "memorias" | null)
+  const [actividadModal, setActividadModal] = useState(null);
 
   const [modalOpen, setModalOpen] = useState(false);
   const [modalTitle, setModalTitle] = useState('');
   const [activeTab, setActiveTab] = useState('todos');
 
-  // Nombres de niños/niñas ya registrados para apadrinar
+  // Nombres de niños/niñas ya registrados para apadrinar (oculta su botón automáticamente)
   const [menoresApadrinados, setMenoresApadrinados] = useState(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY_APADRINADOS);
@@ -700,43 +686,11 @@ export default function App() {
   const [timeLeftRelleno, setTimeLeftRelleno] = useState(() => calcularTiempoRestante(TARGET_DATE_RELLENO));
   const [timeLeftMemorias, setTimeLeftMemorias] = useState(() => calcularTiempoRestante(TARGET_DATE_MEMORIAS));
 
-  // Navegación SPA fluida en la misma pestaña
-  const navigateTo = (targetPath, sectionHash = "") => {
-    const normalized = normalizePath(targetPath);
-    const fullUrl = sectionHash ? `${normalized}${sectionHash}` : normalized;
-
-    if (window.location.pathname !== normalized || sectionHash) {
-      window.history.pushState({}, "", fullUrl);
-    }
-    setCurrentRoute(normalized);
-    setLightboxIndex(null);
-
-    if (sectionHash) {
-      setTimeout(() => {
-        const el = document.querySelector(sectionHash);
-        if (el) {
-          el.scrollIntoView({ behavior: "smooth" });
-        }
-      }, 60);
-    } else {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-  };
-
-  useEffect(() => {
-    const handlePopState = () => {
-      setCurrentRoute(normalizePath(window.location.pathname));
-      setLightboxIndex(null);
-    };
-    window.addEventListener("popstate", handlePopState);
-    return () => window.removeEventListener("popstate", handlePopState);
-  }, []);
-
   useEffect(() => {
     try {
       localStorage.setItem(STORAGE_KEY_APADRINADOS, JSON.stringify(menoresApadrinados));
     } catch {
-      // Ignorar errores de almacenamiento
+      // Ignorar errores de almacenamiento si el navegador restringe localStorage
     }
   }, [menoresApadrinados]);
 
@@ -962,6 +916,14 @@ export default function App() {
           setLightboxIndex(null);
           return;
         }
+        if (actividadModal !== null) {
+          setActividadModal(null);
+          return;
+        }
+        if (modalOpen) {
+          setModalOpen(false);
+          return;
+        }
       }
       if (lightboxIndex === null) return;
       if (e.key === 'ArrowRight') {
@@ -972,7 +934,7 @@ export default function App() {
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [lightboxIndex, registroModalOpen]);
+  }, [lightboxIndex, registroModalOpen, actividadModal, modalOpen]);
 
   const opcionesActividadActuales = lang === 'es' ? opcionesActividadEs : opcionesActividadEn;
   const esOpcionOtraSeleccionada = formData.actividad === "Otra" || formData.actividad === "Other";
@@ -981,25 +943,15 @@ export default function App() {
   );
   const menorSeleccionadoForm = menoresAlbergue.find((m) => m.nombre === formData.apadrinado);
 
-  const handleLinkClick = (e, path, hash = "") => {
-    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-    e.preventDefault();
-    navigateTo(path, hash);
-  };
-
   return (
     <div
       style={{ fontFamily: "'Montserrat', sans-serif" }}
-      className="min-h-screen flex flex-col bg-slate-50 text-slate-800 antialiased selection:bg-blue-600 selection:text-white scroll-smooth"
+      className="min-h-screen bg-slate-50 text-slate-800 antialiased selection:bg-blue-600 selection:text-white scroll-smooth"
     >
-      {/* 1. Barra de navegación fija (siempre visible en todas las vistas) */}
+      {/* 1. Barra de navegación fija */}
       <header className="bg-white/90 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-50 shadow-xs transition-all duration-300">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex justify-between items-center gap-2">
-          <a
-            href={ROUTE_HOME}
-            onClick={(e) => handleLinkClick(e, ROUTE_HOME, "#inicio")}
-            className="flex items-center space-x-3 cursor-pointer shrink-0"
-          >
+          <a href="#inicio" className="flex items-center space-x-3 cursor-pointer shrink-0">
             <img 
               src={logoPrincipal} 
               alt="Impactemos México A.C." 
@@ -1008,41 +960,11 @@ export default function App() {
             />
           </a>
           <nav className="hidden md:flex space-x-8 font-medium text-sm text-slate-600">
-            <a
-              href={`${ROUTE_HOME}#inicio`}
-              onClick={(e) => handleLinkClick(e, ROUTE_HOME, "#inicio")}
-              className="hover:text-blue-600 transition-colors duration-200"
-            >
-              {t.navInicio}
-            </a>
-            <a
-              href={`${ROUTE_HOME}#proxima-actividad`}
-              onClick={(e) => handleLinkClick(e, ROUTE_HOME, "#proxima-actividad")}
-              className="hover:text-blue-600 transition-colors duration-200"
-            >
-              {t.navProxima}
-            </a>
-            <a
-              href={`${ROUTE_HOME}#quienes-somos`}
-              onClick={(e) => handleLinkClick(e, ROUTE_HOME, "#quienes-somos")}
-              className="hover:text-blue-600 transition-colors duration-200"
-            >
-              {t.navQuienes}
-            </a>
-            <a
-              href={`${ROUTE_HOME}#ejes`}
-              onClick={(e) => handleLinkClick(e, ROUTE_HOME, "#ejes")}
-              className="hover:text-blue-600 transition-colors duration-200"
-            >
-              {t.navEjes}
-            </a>
-            <a
-              href={`${ROUTE_HOME}#contacto`}
-              onClick={(e) => handleLinkClick(e, ROUTE_HOME, "#contacto")}
-              className="hover:text-blue-600 transition-colors duration-200"
-            >
-              {t.navContacto}
-            </a>
+            <a href="#inicio" className="hover:text-blue-600 transition-colors duration-200">{t.navInicio}</a>
+            <a href="#proxima-actividad" className="hover:text-blue-600 transition-colors duration-200">{t.navProxima}</a>
+            <a href="#quienes-somos" className="hover:text-blue-600 transition-colors duration-200">{t.navQuienes}</a>
+            <a href="#ejes" className="hover:text-blue-600 transition-colors duration-200">{t.navEjes}</a>
+            <a href="#contacto" className="hover:text-blue-600 transition-colors duration-200">{t.navContacto}</a>
           </nav>
           <div className="flex items-center space-x-2 sm:space-x-3">
             {/* Botón interruptor ES / EN */}
@@ -1066,8 +988,7 @@ export default function App() {
               {t.btnUnete}
             </button>
             <a 
-              href={`${ROUTE_HOME}#otras-formas-de-ayudar`}
-              onClick={(e) => handleLinkClick(e, ROUTE_HOME, "#otras-formas-de-ayudar")}
+              href="#otras-formas-de-ayudar"
               className="bg-teal-600 hover:bg-teal-700 text-white px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-semibold shadow-md shadow-teal-500/25 transition-all duration-300 active:scale-95 text-center"
             >
               {t.btnDona}
@@ -1076,879 +997,877 @@ export default function App() {
         </div>
       </header>
 
-      {/* CONTENIDO PRINCIPAL CAMBIANTE SEGÚN LA RUTA */}
-      <main className="flex-1">
-        {/* ================= VISTA 1: PÁGINA PRINCIPAL (/) ================= */}
-        {currentRoute === ROUTE_HOME && (
-          <>
-            {/* Sección Hero */}
-            <section id="inicio" className="relative overflow-hidden bg-slate-900 text-white py-24 sm:py-32 px-6 text-center">
-              <div className="absolute inset-0 opacity-15 bg-[radial-gradient(#3b82f6_1px,transparent_1px)] [background-size:16px_16px]"></div>
-              <div className="absolute -top-40 -right-40 w-96 h-96 bg-blue-600/20 rounded-full blur-3xl"></div>
-              <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-teal-500/15 rounded-full blur-3xl"></div>
+      {/* 2. Sección Hero */}
+      <section id="inicio" className="relative overflow-hidden bg-slate-900 text-white py-24 sm:py-32 px-6 text-center">
+        <div className="absolute inset-0 opacity-15 bg-[radial-gradient(#3b82f6_1px,transparent_1px)] [background-size:16px_16px]"></div>
+        <div className="absolute -top-40 -right-40 w-96 h-96 bg-blue-600/20 rounded-full blur-3xl"></div>
+        <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-teal-500/15 rounded-full blur-3xl"></div>
 
-              <div className="relative max-w-4xl mx-auto">
-                <h1 className="text-4xl sm:text-6xl font-black tracking-tight mb-6 leading-tight pt-2">
-                  <span className="bg-gradient-to-r from-blue-400 via-teal-300 to-lime-300 bg-clip-text text-transparent">{t.heroTitulo}</span>
-                </h1>
-                <p className="text-lg sm:text-xl text-slate-300 mb-10 max-w-2xl mx-auto leading-relaxed font-light">
-                  {t.heroSubtitulo}
-                </p>
-                <div className="flex flex-col sm:flex-row justify-center gap-4">
-                  <a 
-                    href="#proxima-actividad" 
-                    className="bg-teal-500 hover:bg-teal-600 text-slate-950 font-bold px-8 py-4 rounded-2xl shadow-xl shadow-teal-500/20 transition-all duration-300 hover:-translate-y-0.5"
-                  >
-                    {t.heroBtnActividad}
-                  </a>
-                  <a 
-                    href="#ejes" 
-                    className="bg-white/5 hover:bg-white/10 text-white font-semibold px-8 py-4 rounded-2xl border border-white/10 backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5"
-                  >
-                    {t.heroBtnEjes}
-                  </a>
-                </div>
-              </div>
-            </section>
+        <div className="relative max-w-4xl mx-auto">
+          <h1 className="text-4xl sm:text-6xl font-black tracking-tight mb-6 leading-tight pt-2">
+            <span className="bg-gradient-to-r from-blue-400 via-teal-300 to-lime-300 bg-clip-text text-transparent">{t.heroTitulo}</span>
+          </h1>
+          <p className="text-lg sm:text-xl text-slate-300 mb-10 max-w-2xl mx-auto leading-relaxed font-light">
+            {t.heroSubtitulo}
+          </p>
+          <div className="flex flex-col sm:flex-row justify-center gap-4">
+            <a 
+              href="#proxima-actividad" 
+              className="bg-teal-500 hover:bg-teal-600 text-slate-950 font-bold px-8 py-4 rounded-2xl shadow-xl shadow-teal-500/20 transition-all duration-300 hover:-translate-y-0.5"
+            >
+              {t.heroBtnActividad}
+            </a>
+            <a 
+              href="#ejes" 
+              className="bg-white/5 hover:bg-white/10 text-white font-semibold px-8 py-4 rounded-2xl border border-white/10 backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5"
+            >
+              {t.heroBtnEjes}
+            </a>
+          </div>
+        </div>
+      </section>
 
-            {/* CUADROS RESUMEN DE PRÓXIMAS ACTIVIDADES */}
-            <section id="proxima-actividad" className="py-20 px-6 max-w-7xl mx-auto">
-              <div className="text-center max-w-3xl mx-auto mb-12">
-                <span className="text-teal-600 font-bold text-sm tracking-widest uppercase bg-teal-50 px-3.5 py-1 rounded-full">
-                  {t.proximasActividadesBadge}
-                </span>
-                <h2 className="text-3xl sm:text-5xl font-black text-slate-900 mt-3 mb-3 tracking-tight">
-                  {t.proximasActividadesTitulo}
-                </h2>
-                <p className="text-slate-600 text-base sm:text-lg">
-                  {t.proximasActividadesSub}
-                </p>
-              </div>
+      {/* 3. CUADROS RESUMEN DE ACTIVIDADES (Al presionar el nombre se abre su ventana modal con X) */}
+      <section id="proxima-actividad" className="py-20 px-6 max-w-7xl mx-auto">
+        <div className="text-center max-w-3xl mx-auto mb-12">
+          <span className="text-teal-600 font-bold text-sm tracking-widest uppercase bg-teal-50 px-3.5 py-1 rounded-full">
+            {t.proximasActividadesBadge}
+          </span>
+          <h2 className="text-3xl sm:text-5xl font-black text-slate-900 mt-3 mb-3 tracking-tight">
+            {t.proximasActividadesTitulo}
+          </h2>
+          <p className="text-slate-600 text-base sm:text-lg">
+            {t.proximasActividadesSub}
+          </p>
+        </div>
 
-              <div className="grid lg:grid-cols-2 gap-8 items-stretch">
-                {/* Tarjeta Resumen 1: Relleno Sanitario */}
-                <div className="bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 text-white rounded-3xl p-7 sm:p-9 shadow-2xl relative overflow-hidden border border-teal-400/25 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1">
-                  <div className="absolute -top-24 -right-24 w-72 h-72 bg-teal-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div className="grid lg:grid-cols-2 gap-8 items-stretch">
+          {/* Cuadro 1: Relleno Sanitario */}
+          <div className="bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 text-white rounded-3xl p-7 sm:p-9 shadow-2xl relative overflow-hidden border border-teal-400/25 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1">
+            <div className="absolute -top-24 -right-24 w-72 h-72 bg-teal-500/10 rounded-full blur-3xl pointer-events-none"></div>
 
-                  <div className="relative z-10 text-center">
-                    <span className="inline-block bg-teal-500/20 border border-teal-400/30 text-teal-300 text-xs font-bold px-4 py-1.5 rounded-full uppercase tracking-wider mb-5">
-                      📅 {t.jornadaBadge}
-                    </span>
+            <div className="relative z-10 text-center">
+              <span className="inline-block bg-teal-500/20 border border-teal-400/30 text-teal-300 text-xs font-bold px-4 py-1.5 rounded-full uppercase tracking-wider mb-5">
+                📅 {t.jornadaBadge}
+              </span>
 
-                    <h3 className="text-2xl sm:text-3xl font-black tracking-tight mb-6 leading-snug">
-                      <a
-                        href={ROUTE_RELLENO}
-                        onClick={(e) => handleLinkClick(e, ROUTE_RELLENO)}
-                        className="text-white hover:text-teal-300 transition-colors underline decoration-teal-400/50 underline-offset-4 cursor-pointer"
-                      >
-                        {t.jornadaTituloPrefijo}{" "}
-                        <span
-                          style={{
-                            fontFamily: "'Great Vibes', cursive",
-                            color: "#F2C14E"
-                          }}
-                          className="text-4xl sm:text-5xl font-normal px-1.5 inline-block align-middle"
-                        >
-                          {t.jornadaTituloCursiva}
-                        </span>{" "}
-                        {t.jornadaTituloSufijo}
-                      </a>
-                    </h3>
-                  </div>
-
-                  {/* Mini Cuenta Regresiva Relleno Sanitario */}
-                  <div className="relative z-10 bg-white/5 backdrop-blur-md border border-teal-400/25 rounded-2xl p-5 text-center">
-                    {timeLeftRelleno.finalizado ? (
-                      <p className="text-base sm:text-lg font-black text-teal-300">
-                        {t.jornadaFinalizado}
-                      </p>
-                    ) : (
-                      <>
-                        <p className="text-xs font-bold text-teal-300 uppercase tracking-widest mb-3">
-                          {t.faltanLabel}
-                        </p>
-                        <div className="grid grid-cols-4 gap-2.5 sm:gap-3">
-                          <div className="bg-slate-950/60 border border-white/10 rounded-xl py-2.5 px-1 flex flex-col items-center">
-                            <span className="text-xl sm:text-2xl font-black text-white tabular-nums">
-                              {String(timeLeftRelleno.dias).padStart(2, '0')}
-                            </span>
-                            <span className="text-[10px] font-semibold text-teal-300 uppercase tracking-wider mt-0.5">
-                              {t.diasLabel}
-                            </span>
-                          </div>
-                          <div className="bg-slate-950/60 border border-white/10 rounded-xl py-2.5 px-1 flex flex-col items-center">
-                            <span className="text-xl sm:text-2xl font-black text-white tabular-nums">
-                              {String(timeLeftRelleno.horas).padStart(2, '0')}
-                            </span>
-                            <span className="text-[10px] font-semibold text-teal-300 uppercase tracking-wider mt-0.5">
-                              {t.horasLabel}
-                            </span>
-                          </div>
-                          <div className="bg-slate-950/60 border border-white/10 rounded-xl py-2.5 px-1 flex flex-col items-center">
-                            <span className="text-xl sm:text-2xl font-black text-white tabular-nums">
-                              {String(timeLeftRelleno.minutos).padStart(2, '0')}
-                            </span>
-                            <span className="text-[10px] font-semibold text-teal-300 uppercase tracking-wider mt-0.5">
-                              {t.minutosLabel}
-                            </span>
-                          </div>
-                          <div className="bg-slate-950/60 border border-white/10 rounded-xl py-2.5 px-1 flex flex-col items-center">
-                            <span className="text-xl sm:text-2xl font-black text-teal-400 tabular-nums">
-                              {String(timeLeftRelleno.segundos).padStart(2, '0')}
-                            </span>
-                            <span className="text-[10px] font-semibold text-teal-300 uppercase tracking-wider mt-0.5">
-                              {t.segundosLabel}
-                            </span>
-                          </div>
-                        </div>
-                      </>
-                    )}
-
-                    <div className="mt-5">
-                      <a
-                        href={ROUTE_RELLENO}
-                        onClick={(e) => handleLinkClick(e, ROUTE_RELLENO)}
-                        className="inline-flex items-center justify-center bg-teal-500 hover:bg-teal-400 text-slate-950 font-extrabold text-xs sm:text-sm px-5 py-2.5 rounded-xl shadow-md transition-colors cursor-pointer"
-                      >
-                        {t.verDetallesActividad}
-                      </a>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Tarjeta Resumen 2: Albergue Las Memorias */}
-                <div
-                  style={{
-                    background: "linear-gradient(135deg, #0B1131 0%, #141E52 50%, #1C276F 100%)"
-                  }}
-                  className="text-white rounded-3xl p-7 sm:p-9 shadow-2xl relative overflow-hidden border border-[#F2C14E]/35 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1"
+              <h3 className="text-2xl sm:text-3xl font-black tracking-tight mb-6 leading-snug">
+                <button
+                  type="button"
+                  onClick={() => setActividadModal("relleno")}
+                  className="text-white hover:text-teal-300 transition-colors underline decoration-teal-400/50 underline-offset-4 cursor-pointer"
                 >
-                  <div
-                    style={{ backgroundColor: "rgba(242, 193, 78, 0.14)" }}
-                    className="absolute -top-24 -right-24 w-72 h-72 rounded-full blur-3xl pointer-events-none"
-                  ></div>
-
-                  <div className="relative z-10 text-center">
-                    <span
-                      style={{
-                        backgroundColor: "rgba(242, 193, 78, 0.14)",
-                        borderColor: "rgba(242, 193, 78, 0.45)",
-                        color: "#F2C14E"
-                      }}
-                      className="inline-block border text-xs font-extrabold px-4 py-1.5 rounded-full uppercase tracking-wider mb-5"
-                    >
-                      📅 {t.memoriasFechaBadge}
-                    </span>
-
-                    <h3 className="text-2xl sm:text-3xl font-black tracking-tight mb-6 leading-snug">
-                      <a
-                        href={ROUTE_MEMORIAS}
-                        onClick={(e) => handleLinkClick(e, ROUTE_MEMORIAS)}
-                        className="text-white hover:text-[#F2C14E] transition-colors underline decoration-[#F2C14E]/50 underline-offset-4 cursor-pointer"
-                      >
-                        {t.memoriasTituloPrefijo}{" "}
-                        <span
-                          style={{
-                            fontFamily: "'Great Vibes', cursive",
-                            color: "#F2C14E"
-                          }}
-                          className="text-4xl sm:text-5xl font-normal px-1.5 inline-block align-middle"
-                        >
-                          {t.memoriasTituloCursiva}
-                        </span>{" "}
-                        {t.memoriasTituloSufijo}
-                      </a>
-                    </h3>
-                  </div>
-
-                  {/* Mini Cuenta Regresiva Albergue Las Memorias */}
-                  <div
-                    style={{ borderColor: "rgba(242, 193, 78, 0.35)" }}
-                    className="relative z-10 bg-white/5 backdrop-blur-md border rounded-2xl p-5 text-center"
-                  >
-                    {timeLeftMemorias.finalizado ? (
-                      <p style={{ color: "#F2C14E" }} className="text-base sm:text-lg font-black">
-                        {t.memoriasFinalizado}
-                      </p>
-                    ) : (
-                      <>
-                        <p style={{ color: "#F2C14E" }} className="text-xs font-extrabold uppercase tracking-widest mb-3">
-                          {t.faltanLabel}
-                        </p>
-                        <div className="grid grid-cols-4 gap-2.5 sm:gap-3">
-                          <div className="bg-[#0B1131]/80 border border-white/10 rounded-xl py-2.5 px-1 flex flex-col items-center">
-                            <span className="text-xl sm:text-2xl font-black text-white tabular-nums">
-                              {String(timeLeftMemorias.dias).padStart(2, '0')}
-                            </span>
-                            <span style={{ color: "#A8F0EA" }} className="text-[10px] font-bold uppercase tracking-wider mt-0.5">
-                              {t.diasLabel}
-                            </span>
-                          </div>
-                          <div className="bg-[#0B1131]/80 border border-white/10 rounded-xl py-2.5 px-1 flex flex-col items-center">
-                            <span className="text-xl sm:text-2xl font-black text-white tabular-nums">
-                              {String(timeLeftMemorias.horas).padStart(2, '0')}
-                            </span>
-                            <span style={{ color: "#A8F0EA" }} className="text-[10px] font-bold uppercase tracking-wider mt-0.5">
-                              {t.horasLabel}
-                            </span>
-                          </div>
-                          <div className="bg-[#0B1131]/80 border border-white/10 rounded-xl py-2.5 px-1 flex flex-col items-center">
-                            <span className="text-xl sm:text-2xl font-black text-white tabular-nums">
-                              {String(timeLeftMemorias.minutos).padStart(2, '0')}
-                            </span>
-                            <span style={{ color: "#A8F0EA" }} className="text-[10px] font-bold uppercase tracking-wider mt-0.5">
-                              {t.minutosLabel}
-                            </span>
-                          </div>
-                          <div className="bg-[#0B1131]/80 border border-white/10 rounded-xl py-2.5 px-1 flex flex-col items-center">
-                            <span style={{ color: "#F2C14E" }} className="text-xl sm:text-2xl font-black tabular-nums">
-                              {String(timeLeftMemorias.segundos).padStart(2, '0')}
-                            </span>
-                            <span style={{ color: "#A8F0EA" }} className="text-[10px] font-bold uppercase tracking-wider mt-0.5">
-                              {t.segundosLabel}
-                            </span>
-                          </div>
-                        </div>
-                      </>
-                    )}
-
-                    <div className="mt-5">
-                      <a
-                        href={ROUTE_MEMORIAS}
-                        onClick={(e) => handleLinkClick(e, ROUTE_MEMORIAS)}
-                        style={{ backgroundColor: "#F2C14E", color: "#0B1131" }}
-                        className="inline-flex items-center justify-center hover:opacity-95 font-black text-xs sm:text-sm px-5 py-2.5 rounded-xl shadow-md transition-opacity cursor-pointer"
-                      >
-                        {t.verDetallesActividad}
-                      </a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </section>
-
-            {/* Sección de 'Quiénes Somos' + Socios Fundadores */}
-            <section id="quienes-somos" className="py-20 px-6 max-w-7xl mx-auto">
-              <div className="text-center max-w-3xl mx-auto mb-16">
-                <span className="text-blue-600 font-bold text-sm tracking-widest uppercase bg-blue-50 px-3.5 py-1 rounded-full">{t.quienesBadge}</span>
-                <h2 className="text-3xl sm:text-4xl font-black text-slate-900 mt-3 mb-4 tracking-tight">{t.quienesTitulo}</h2>
-                <p className="text-slate-600 text-lg leading-relaxed">
-                  {t.quienesDesc}
-                </p>
-              </div>
-
-              <div className="grid md:grid-cols-2 gap-8 items-stretch mb-24">
-                <div className="bg-white p-8 sm:p-10 rounded-3xl shadow-xl shadow-slate-200/50 border border-slate-100 flex flex-col justify-between hover:shadow-2xl transition-shadow duration-300">
-                  <div>
-                    <div className="w-14 h-14 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center text-2xl mb-6 shadow-xs">
-                      🎯
-                    </div>
-                    <h3 className="text-2xl font-bold text-slate-900 mb-3">{t.misionTitulo}</h3>
-                    <p className="text-slate-600 leading-relaxed">
-                      {t.misionDesc}
-                    </p>
-                  </div>
-                  <div className="mt-8 pt-6 border-t border-slate-100 text-xs font-semibold text-blue-600">
-                    Impactemos México A.C. • {t.misionPie}
-                  </div>
-                </div>
-
-                <div className="bg-gradient-to-br from-slate-900 to-blue-950 text-white p-8 sm:p-10 rounded-3xl shadow-xl flex flex-col justify-between hover:shadow-2xl transition-shadow duration-300">
-                  <div>
-                    <div className="w-14 h-14 rounded-2xl bg-white/10 text-teal-400 flex items-center justify-center text-2xl mb-6 backdrop-blur-md shadow-xs">
-                      🔭
-                    </div>
-                    <h3 className="text-2xl font-bold mb-3">{t.visionTitulo}</h3>
-                    <p className="text-slate-300 leading-relaxed font-light">
-                      {t.visionDesc}
-                    </p>
-                  </div>
-                  <div className="mt-8 pt-6 border-t border-white/10 text-xs text-teal-300 font-medium">
-                    {t.visionPie}
-                  </div>
-                </div>
-              </div>
-
-              {/* Socios Fundadores */}
-              <div className="mt-16">
-                <div className="text-center mb-20">
-                  <span className="text-teal-600 font-bold text-sm tracking-widest uppercase bg-teal-50 px-3.5 py-1 rounded-full">{t.liderazgoBadge}</span>
-                  <h3 className="text-3xl sm:text-4xl font-black text-slate-900 mt-3 tracking-tight">{t.liderazgoTitulo}</h3>
-                  <p className="text-slate-500 text-sm mt-2">{t.liderazgoSub}</p>
-                </div>
-
-                <div className="grid md:grid-cols-2 gap-12 pt-10">
-                  <div className="bg-white rounded-3xl shadow-xl border border-slate-100 p-8 pt-20 relative text-center flex flex-col justify-between hover:shadow-2xl transition-all duration-300">
-                    <div className="absolute -top-14 left-1/2 transform -translate-x-1/2 w-32 h-32 sm:w-36 sm:h-36 rounded-full p-1 bg-white shadow-2xl">
-                      <img 
-                        src={fotoYeshua} 
-                        alt="Yeshua Guillermo Ortega Durán" 
-                        className="w-full h-full rounded-full object-cover object-top border-4 border-blue-600/30 shadow-inner"
-                        loading="lazy"
-                      />
-                    </div>
-                    <div>
-                      <h4 className="text-2xl font-black text-slate-900 mb-1">Yeshua Guillermo Ortega Durán</h4>
-                      <p className="text-sm font-bold text-blue-600 uppercase tracking-wider mb-4">{t.cargoPresidente}</p>
-                      <p className="text-slate-600 text-sm leading-relaxed mb-8">
-                        {t.bioPresidente}
-                      </p>
-                    </div>
-                    <div>
-                      <a 
-                        href="https://linktr.ee/ortegayeshua" 
-                        target="_blank" 
-                        rel="noopener noreferrer"
-                        className="inline-block w-full bg-slate-900 hover:bg-blue-600 text-white text-sm font-semibold py-3.5 rounded-2xl shadow-md transition-all duration-300"
-                      >
-                        {t.btnPerfilOficial}
-                      </a>
-                    </div>
-                  </div>
-
-                  <div className="bg-white rounded-3xl shadow-xl border border-slate-100 p-8 pt-20 relative text-center flex flex-col justify-between hover:shadow-2xl transition-all duration-300">
-                    <div className="absolute -top-14 left-1/2 transform -translate-x-1/2 w-32 h-32 sm:w-36 sm:h-36 rounded-full p-1 bg-white shadow-2xl">
-                      <img 
-                        src={fotoKevin} 
-                        alt="Kevin Alexander Flores Parra" 
-                        className="w-full h-full rounded-full object-cover object-top border-4 border-teal-500/30 shadow-inner"
-                        loading="lazy"
-                      />
-                    </div>
-                    <div>
-                      <h4 className="text-2xl font-black text-slate-900 mb-1">Kevin Alexander Flores Parra</h4>
-                      <p className="text-sm font-bold text-teal-600 uppercase tracking-wider mb-4">{t.cargoSecretario}</p>
-                      <p className="text-slate-600 text-sm leading-relaxed mb-8">
-                        {t.bioSecretario}
-                      </p>
-                    </div>
-                    <div>
-                      <a 
-                        href="https://www.instagram.com/kevinparra.mx/" 
-                        target="_blank" 
-                        rel="noopener noreferrer"
-                        className="inline-block w-full bg-slate-900 hover:bg-teal-600 text-white text-sm font-semibold py-3.5 rounded-2xl shadow-md transition-all duration-300"
-                      >
-                        {t.btnInstagramOficial}
-                      </a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </section>
-
-            {/* Sección de 'Nuestros Cuatro Ejes Operativos' */}
-            <section id="ejes" className="py-20 bg-slate-100/70 px-6 border-y border-slate-200/60">
-              <div className="max-w-7xl mx-auto">
-                <div className="text-center max-w-3xl mx-auto mb-16">
-                  <span className="text-blue-600 font-bold text-sm tracking-widest uppercase bg-blue-50 px-3.5 py-1 rounded-full">{t.ejesBadge}</span>
-                  <h2 className="text-3xl sm:text-4xl font-black text-slate-900 mt-3 mb-4 tracking-tight">{t.ejesTitulo}</h2>
-                  <p className="text-slate-600 text-lg">
-                    {t.ejesSub}
-                  </p>
-
-                  <div className="flex flex-wrap justify-center gap-2 mt-8">
-                    <button 
-                      onClick={() => setActiveTab('todos')} 
-                      className={`px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 ${activeTab === 'todos' ? 'bg-slate-900 text-white shadow-md' : 'bg-white text-slate-600 hover:bg-slate-200'}`}
-                    >
-                      {t.tabTodos}
-                    </button>
-                    <button 
-                      onClick={() => setActiveTab('eje1')} 
-                      className={`px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 ${activeTab === 'eje1' ? 'bg-teal-400 text-slate-900 shadow-md' : 'bg-white text-slate-600 hover:bg-slate-200'}`}
-                    >
-                      1. Juntos Somos Más
-                    </button>
-                    <button 
-                      onClick={() => setActiveTab('eje2')} 
-                      className={`px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 ${activeTab === 'eje2' ? 'bg-lime-500 text-slate-900 shadow-md' : 'bg-white text-slate-600 hover:bg-slate-200'}`}
-                    >
-                      2. EcoImpacto México
-                    </button>
-                    <button 
-                      onClick={() => setActiveTab('eje3')} 
-                      className={`px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 ${activeTab === 'eje3' ? 'bg-orange-500 text-white shadow-md' : 'bg-white text-slate-600 hover:bg-slate-200'}`}
-                    >
-                      3. Zoolidario México
-                    </button>
-                    <button 
-                      onClick={() => setActiveTab('eje4')} 
-                      className={`px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 ${activeTab === 'eje4' ? 'bg-blue-600 text-white shadow-md' : 'bg-white text-slate-600 hover:bg-slate-200'}`}
-                    >
-                      4. Red de Líderes
-                    </button>
-                  </div>
-                </div>
-
-                {activeTab === 'todos' && (
-                  <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-                    <div className="group bg-white rounded-3xl p-8 shadow-xl shadow-slate-200/50 border-t-8 border-teal-400 flex flex-col justify-between transform transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl">
-                      <div>
-                        <div className="h-28 w-full flex items-center justify-center mb-6 p-2 bg-slate-50 rounded-2xl group-hover:bg-teal-50/40 transition-colors duration-300">
-                          <img src={logoEje1} alt="Juntos Somos Más" className="max-h-20 w-auto object-contain group-hover:scale-105 transition-transform duration-300" loading="lazy" />
-                        </div>
-                        <span className="text-xs font-black uppercase tracking-widest text-teal-700 bg-teal-50 px-3.5 py-1 rounded-full mb-3 inline-block">{t.eje1Badge}</span>
-                        <h3 className="text-xl font-bold text-slate-900 mb-1">Juntos Somos Más</h3>
-                        <p className="text-xs font-semibold text-teal-600 mb-4">{t.eje1Sub}</p>
-                        <p className="text-slate-600 text-sm mb-6 leading-relaxed">
-                          {t.eje1Desc}
-                        </p>
-                      </div>
-                      <button onClick={() => handleOpenModal('Juntos Somos Más')} className="w-full bg-teal-50 hover:bg-teal-100 text-teal-800 font-semibold py-3 rounded-xl text-sm transition-colors duration-200">
-                        {t.verActividades}
-                      </button>
-                    </div>
-
-                    <div className="group bg-white rounded-3xl p-8 shadow-xl shadow-slate-200/50 border-t-8 border-lime-500 flex flex-col justify-between transform transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl">
-                      <div>
-                        <div className="h-28 w-full flex items-center justify-center mb-6 p-2 bg-slate-50 rounded-2xl group-hover:bg-lime-50/40 transition-colors duration-300">
-                          <img src={logoEje2} alt="EcoImpacto México" className="max-h-20 w-auto object-contain group-hover:scale-105 transition-transform duration-300" loading="lazy" />
-                        </div>
-                        <span className="text-xs font-black uppercase tracking-widest text-lime-700 bg-lime-50 px-3.5 py-1 rounded-full mb-3 inline-block">{t.eje2Badge}</span>
-                        <h3 className="text-xl font-bold text-slate-900 mb-1">EcoImpacto México</h3>
-                        <p className="text-xs font-semibold text-lime-600 mb-4">{t.eje2Sub}</p>
-                        <p className="text-slate-600 text-sm mb-6 leading-relaxed">
-                          {t.eje2Desc}
-                        </p>
-                      </div>
-                      <button onClick={() => handleOpenModal('EcoImpacto México')} className="w-full bg-lime-50 hover:bg-lime-100 text-lime-800 font-semibold py-3 rounded-xl text-sm transition-colors duration-200">
-                        {t.verActividades}
-                      </button>
-                    </div>
-
-                    <div className="group bg-white rounded-3xl p-8 shadow-xl shadow-slate-200/50 border-t-8 border-orange-500 flex flex-col justify-between transform transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl">
-                      <div>
-                        <div className="h-28 w-full flex items-center justify-center mb-6 p-2 bg-slate-50 rounded-2xl group-hover:bg-orange-50/40 transition-colors duration-300">
-                          <img src={logoEje3} alt="Zoolidario México" className="max-h-20 w-auto object-contain group-hover:scale-105 transition-transform duration-300" loading="lazy" />
-                        </div>
-                        <span className="text-xs font-black uppercase tracking-widest text-orange-700 bg-orange-50 px-3.5 py-1 rounded-full mb-3 inline-block">{t.eje3Badge}</span>
-                        <h3 className="text-xl font-bold text-slate-900 mb-1">Zoolidario México</h3>
-                        <p className="text-xs font-semibold text-orange-600 mb-4">{t.eje3Sub}</p>
-                        <p className="text-slate-600 text-sm mb-6 leading-relaxed">
-                          {t.eje3Desc}
-                        </p>
-                      </div>
-                      <button onClick={() => handleOpenModal('Zoolidario México')} className="w-full bg-orange-50 hover:bg-orange-100 text-orange-800 font-semibold py-3 rounded-xl text-sm transition-colors duration-200">
-                        {t.verActividades}
-                      </button>
-                    </div>
-
-                    <div className="group bg-white rounded-3xl p-8 shadow-xl shadow-slate-200/50 border-t-8 border-blue-600 flex flex-col justify-between transform transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl">
-                      <div>
-                        <div className="h-28 w-full flex items-center justify-center mb-6 p-2 bg-slate-50 rounded-2xl group-hover:bg-blue-50/40 transition-colors duration-300">
-                          <img src={logoEje4} alt="Red de Líderes" className="max-h-20 w-auto object-contain group-hover:scale-105 transition-transform duration-300" loading="lazy" />
-                        </div>
-                        <span className="text-xs font-black uppercase tracking-widest text-blue-700 bg-blue-50 px-3.5 py-1 rounded-full mb-3 inline-block">{t.eje4Badge}</span>
-                        <h3 className="text-xl font-bold text-slate-900 mb-1">Red de Líderes</h3>
-                        <p className="text-xs font-semibold text-blue-600 mb-4">{t.eje4Sub}</p>
-                        <p className="text-slate-600 text-sm mb-6 leading-relaxed">
-                          {t.eje4Desc}
-                        </p>
-                      </div>
-                      <button onClick={() => handleOpenModal('Red de Líderes')} className="w-full bg-blue-50 hover:bg-blue-100 text-blue-800 font-semibold py-3 rounded-xl text-sm transition-colors duration-200">
-                        {t.verActividades}
-                      </button>
-                    </div>
-                  </div>
-                )}
-
-                {activeTab === 'eje1' && (
-                  <div className="grid lg:grid-cols-3 gap-8 items-start">
-                    <div className="bg-white rounded-3xl p-8 shadow-xl border-t-8 border-teal-400 flex flex-col justify-between">
-                      <div>
-                        <div className="h-28 w-full flex items-center justify-center mb-6 p-2 bg-slate-50 rounded-2xl">
-                          <img src={logoEje1} alt="Juntos Somos Más" className="max-h-20 w-auto object-contain" loading="lazy" />
-                        </div>
-                        <span className="text-xs font-black uppercase tracking-widest text-teal-700 bg-teal-50 px-3.5 py-1 rounded-full mb-3 inline-block">{t.eje1Badge}</span>
-                        <h3 className="text-2xl font-bold text-slate-900 mb-1">Juntos Somos Más</h3>
-                        <p className="text-xs font-semibold text-teal-600 mb-4">{t.eje1Sub}</p>
-                        <p className="text-slate-600 text-sm mb-6 leading-relaxed">
-                          {t.eje1Desc}
-                        </p>
-                      </div>
-                      <button onClick={() => handleOpenModal('Juntos Somos Más')} className="w-full bg-teal-50 hover:bg-teal-100 text-teal-800 font-semibold py-3 rounded-xl text-sm transition-colors duration-200">
-                        {t.verActividades}
-                      </button>
-                    </div>
-                    <div className="lg:col-span-2 grid sm:grid-cols-3 gap-4">
-                      <div className="bg-white p-6 rounded-3xl shadow-xl border border-teal-100 flex flex-col justify-between text-center">
-                        <div>
-                          <h4 className="font-black text-slate-900 mb-2">Instagram</h4>
-                          <p className="text-xs text-slate-600 italic mb-4">{t.frasesEje1.ig}</p>
-                        </div>
-                        <a href="https://www.instagram.com/juntossomosmasmexico" target="_blank" rel="noopener noreferrer" className="bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold py-2.5 px-4 rounded-xl transition-colors">{t.visitarPerfil}</a>
-                      </div>
-                      <div className="bg-white p-6 rounded-3xl shadow-xl border border-teal-100 flex flex-col justify-between text-center">
-                        <div>
-                          <h4 className="font-black text-slate-900 mb-2">TikTok</h4>
-                          <p className="text-xs text-slate-600 italic mb-4">{t.frasesEje1.tt}</p>
-                        </div>
-                        <a href="https://www.tiktok.com/@juntossomosmasmexico" target="_blank" rel="noopener noreferrer" className="bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold py-2.5 px-4 rounded-xl transition-colors">{t.visitarPerfil}</a>
-                      </div>
-                      <div className="bg-white p-6 rounded-3xl shadow-xl border border-teal-100 flex flex-col justify-between text-center">
-                        <div>
-                          <h4 className="font-black text-slate-900 mb-2">Facebook</h4>
-                          <p className="text-xs text-slate-600 italic mb-4">{t.frasesEje1.fb}</p>
-                        </div>
-                        <a href="https://www.facebook.com/JuntosSomosMasMexico" target="_blank" rel="noopener noreferrer" className="bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold py-2.5 px-4 rounded-xl transition-colors">{t.visitarPerfil}</a>
-                      </div>
-                    </div>
-                  </div>
-                )}
-
-                {activeTab === 'eje2' && (
-                  <div className="grid lg:grid-cols-3 gap-8 items-start">
-                    <div className="bg-white rounded-3xl p-8 shadow-xl border-t-8 border-lime-500 flex flex-col justify-between">
-                      <div>
-                        <div className="h-28 w-full flex items-center justify-center mb-6 p-2 bg-slate-50 rounded-2xl">
-                          <img src={logoEje2} alt="EcoImpacto México" className="max-h-20 w-auto object-contain" loading="lazy" />
-                        </div>
-                        <span className="text-xs font-black uppercase tracking-widest text-lime-700 bg-lime-50 px-3.5 py-1 rounded-full mb-3 inline-block">{t.eje2Badge}</span>
-                        <h3 className="text-2xl font-bold text-slate-900 mb-1">EcoImpacto México</h3>
-                        <p className="text-xs font-semibold text-lime-600 mb-4">{t.eje2Sub}</p>
-                        <p className="text-slate-600 text-sm mb-6 leading-relaxed">
-                          {t.eje2Desc}
-                        </p>
-                      </div>
-                      <button onClick={() => handleOpenModal('EcoImpacto México')} className="w-full bg-lime-50 hover:bg-lime-100 text-lime-800 font-semibold py-3 rounded-xl text-sm transition-colors duration-200">
-                        {t.verActividades}
-                      </button>
-                    </div>
-                    <div className="lg:col-span-2 grid sm:grid-cols-3 gap-4">
-                      <div className="bg-white p-6 rounded-3xl shadow-xl border border-lime-100 flex flex-col justify-between text-center">
-                        <div>
-                          <h4 className="font-black text-slate-900 mb-2">Instagram</h4>
-                          <p className="text-xs text-slate-600 italic mb-4">{t.frasesEje2.ig}</p>
-                        </div>
-                        <a href="https://www.instagram.com/ecoimpacto.mx" target="_blank" rel="noopener noreferrer" className="bg-lime-600 hover:bg-lime-700 text-white text-xs font-bold py-2.5 px-4 rounded-xl transition-colors">{t.visitarPerfil}</a>
-                      </div>
-                      <div className="bg-white p-6 rounded-3xl shadow-xl border border-lime-100 flex flex-col justify-between text-center">
-                        <div>
-                          <h4 className="font-black text-slate-900 mb-2">TikTok</h4>
-                          <p className="text-xs text-slate-600 italic mb-4">{t.frasesEje2.tt}</p>
-                        </div>
-                        <a href="https://www.tiktok.com/@ecoimpactomx" target="_blank" rel="noopener noreferrer" className="bg-lime-600 hover:bg-lime-700 text-white text-xs font-bold py-2.5 px-4 rounded-xl transition-colors">{t.visitarPerfil}</a>
-                      </div>
-                      <div className="bg-white p-6 rounded-3xl shadow-xl border border-lime-100 flex flex-col justify-between text-center">
-                        <div>
-                          <h4 className="font-black text-slate-900 mb-2">Facebook</h4>
-                          <p className="text-xs text-slate-600 italic mb-4">{t.frasesEje2.fb}</p>
-                        </div>
-                        <a href="https://www.facebook.com/ecoimpacto.mx" target="_blank" rel="noopener noreferrer" className="bg-lime-600 hover:bg-lime-700 text-white text-xs font-bold py-2.5 px-4 rounded-xl transition-colors">{t.visitarPerfil}</a>
-                      </div>
-                    </div>
-                  </div>
-                )}
-
-                {activeTab === 'eje3' && (
-                  <div className="grid lg:grid-cols-3 gap-8 items-start">
-                    <div className="bg-white rounded-3xl p-8 shadow-xl border-t-8 border-orange-500 flex flex-col justify-between">
-                      <div>
-                        <div className="h-28 w-full flex items-center justify-center mb-6 p-2 bg-slate-50 rounded-2xl">
-                          <img src={logoEje3} alt="Zoolidario México" className="max-h-20 w-auto object-contain" loading="lazy" />
-                        </div>
-                        <span className="text-xs font-black uppercase tracking-widest text-orange-700 bg-orange-50 px-3.5 py-1 rounded-full mb-3 inline-block">{t.eje3Badge}</span>
-                        <h3 className="text-2xl font-bold text-slate-900 mb-1">Zoolidario México</h3>
-                        <p className="text-xs font-semibold text-orange-600 mb-4">{t.eje3Sub}</p>
-                        <p className="text-slate-600 text-sm mb-6 leading-relaxed">
-                          {t.eje3Desc}
-                        </p>
-                      </div>
-                      <button onClick={() => handleOpenModal('Zoolidario México')} className="w-full bg-orange-50 hover:bg-orange-100 text-orange-800 font-semibold py-3 rounded-xl text-sm transition-colors duration-200">
-                        {t.verActividades}
-                      </button>
-                    </div>
-                    <div className="lg:col-span-2 grid sm:grid-cols-3 gap-4">
-                      <div className="bg-white p-6 rounded-3xl shadow-xl border border-orange-100 flex flex-col justify-between text-center">
-                        <div>
-                          <h4 className="font-black text-slate-900 mb-2">Instagram</h4>
-                          <p className="text-xs text-slate-600 italic mb-4">{t.frasesEje3.ig}</p>
-                        </div>
-                        <a href="https://www.instagram.com/zoolidariomx" target="_blank" rel="noopener noreferrer" className="bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold py-2.5 px-4 rounded-xl transition-colors">{t.visitarPerfil}</a>
-                      </div>
-                      <div className="bg-white p-6 rounded-3xl shadow-xl border border-orange-100 flex flex-col justify-between text-center">
-                        <div>
-                          <h4 className="font-black text-slate-900 mb-2">TikTok</h4>
-                          <p className="text-xs text-slate-600 italic mb-4">{t.frasesEje3.tt}</p>
-                        </div>
-                        <a href="https://www.tiktok.com/@zoolidariomx" target="_blank" rel="noopener noreferrer" className="bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold py-2.5 px-4 rounded-xl transition-colors">{t.visitarPerfil}</a>
-                      </div>
-                      <div className="bg-white p-6 rounded-3xl shadow-xl border border-orange-100 flex flex-col justify-between text-center">
-                        <div>
-                          <h4 className="font-black text-slate-900 mb-2">Facebook</h4>
-                          <p className="text-xs text-slate-600 italic mb-4">{t.frasesEje3.fb}</p>
-                        </div>
-                        <a href="https://www.facebook.com/zoolidariomx" target="_blank" rel="noopener noreferrer" className="bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold py-2.5 px-4 rounded-xl transition-colors">{t.visitarPerfil}</a>
-                      </div>
-                    </div>
-                  </div>
-                )}
-
-                {activeTab === 'eje4' && (
-                  <div className="grid lg:grid-cols-3 gap-8 items-start">
-                    <div className="bg-white rounded-3xl p-8 shadow-xl border-t-8 border-blue-600 flex flex-col justify-between">
-                      <div>
-                        <div className="h-28 w-full flex items-center justify-center mb-6 p-2 bg-slate-50 rounded-2xl">
-                          <img src={logoEje4} alt="Red de Líderes" className="max-h-20 w-auto object-contain" loading="lazy" />
-                        </div>
-                        <span className="text-xs font-black uppercase tracking-widest text-blue-700 bg-blue-50 px-3.5 py-1 rounded-full mb-3 inline-block">{t.eje4Badge}</span>
-                        <h3 className="text-2xl font-bold text-slate-900 mb-1">Red de Líderes</h3>
-                        <p className="text-xs font-semibold text-blue-600 mb-4">{t.eje4Sub}</p>
-                        <p className="text-slate-600 text-sm mb-6 leading-relaxed">
-                          {t.eje4Desc}
-                        </p>
-                      </div>
-                      <button onClick={() => handleOpenModal('Red de Líderes')} className="w-full bg-blue-50 hover:bg-blue-100 text-blue-800 font-semibold py-3 rounded-xl text-sm transition-colors duration-200">
-                        {t.verActividades}
-                      </button>
-                    </div>
-                    <div className="lg:col-span-2 grid sm:grid-cols-3 gap-4">
-                      <div className="bg-white p-6 rounded-3xl shadow-xl border border-blue-100 flex flex-col justify-between text-center">
-                        <div>
-                          <h4 className="font-black text-slate-900 mb-2">Instagram</h4>
-                          <p className="text-xs text-slate-600 italic mb-4">{t.frasesEje4.ig}</p>
-                        </div>
-                        <a href="https://www.instagram.com/redlideresmexico" target="_blank" rel="noopener noreferrer" className="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold py-2.5 px-4 rounded-xl transition-colors">{t.visitarPerfil}</a>
-                      </div>
-                      <div className="bg-white p-6 rounded-3xl shadow-xl border border-blue-100 flex flex-col justify-between text-center">
-                        <div>
-                          <h4 className="font-black text-slate-900 mb-2">TikTok</h4>
-                          <p className="text-xs text-slate-600 italic mb-4">{t.frasesEje4.tt}</p>
-                        </div>
-                        <a href="https://www.tiktok.com/@redlideresmexico" target="_blank" rel="noopener noreferrer" className="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold py-2.5 px-4 rounded-xl transition-colors">{t.visitarPerfil}</a>
-                      </div>
-                      <div className="bg-white p-6 rounded-3xl shadow-xl border border-blue-100 flex flex-col justify-between text-center">
-                        <div>
-                          <h4 className="font-black text-slate-900 mb-2">Facebook</h4>
-                          <p className="text-xs text-slate-600 italic mb-4">{t.frasesEje4.fb}</p>
-                        </div>
-                        <a href="https://www.facebook.com/redlideresmexico" target="_blank" rel="noopener noreferrer" className="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold py-2.5 px-4 rounded-xl transition-colors">{t.visitarPerfil}</a>
-                      </div>
-                    </div>
-                  </div>
-                )}
-              </div>
-            </section>
-
-            {/* Sección de Contacto + Otras formas de ayudar */}
-            <section id="contacto" className="py-20 px-6 max-w-6xl mx-auto">
-              <div className="text-center max-w-3xl mx-auto mb-16">
-                <span className="text-blue-600 font-bold text-sm tracking-widest uppercase bg-blue-50 px-3.5 py-1 rounded-full">{t.contactoBadge}</span>
-                <h2 className="text-3xl sm:text-5xl font-black text-slate-900 mt-3 mb-4 tracking-tight">{t.contactoTitulo}</h2>
-                <p className="text-slate-600 text-lg leading-relaxed">
-                  {t.contactoDesc}
-                </p>
-              </div>
-
-              <div className="grid md:grid-cols-3 gap-8">
-                <div className="bg-white p-8 rounded-3xl shadow-xl border border-slate-100 text-center hover:-translate-y-1 transition-all duration-300">
-                  <div className="w-16 h-16 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center text-3xl mx-auto mb-6 shadow-xs">
-                    📍
-                  </div>
-                  <h4 className="text-xl font-bold text-slate-900 mb-2">{t.ubicacionTitulo}</h4>
-                  <p className="text-slate-600 text-sm leading-relaxed">
-                    {t.ubicacionTexto}
-                  </p>
-                </div>
-
-                <div className="bg-white p-8 rounded-3xl shadow-xl border border-slate-100 text-center hover:-translate-y-1 transition-all duration-300">
-                  <div className="w-16 h-16 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center text-3xl mx-auto mb-6 shadow-xs">
-                    ✉️
-                  </div>
-                  <h4 className="text-xl font-bold text-slate-900 mb-2">{t.correoTitulo}</h4>
-                  <p className="text-slate-600 text-sm mt-1">
-                    <a href="mailto:impactemosmx@gmail.com" className="text-blue-600 underline font-semibold hover:text-blue-700">impactemosmx@gmail.com</a>
-                  </p>
-                </div>
-
-                {/* Tarjeta de Redes Sociales */}
-                <div className="bg-white p-8 rounded-3xl shadow-xl border border-slate-100 text-center hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
-                  <div>
-                    <div className="w-16 h-16 rounded-2xl bg-pink-50 text-pink-600 flex items-center justify-center text-3xl mx-auto mb-4 shadow-xs">
-                      🌐
-                    </div>
-                    <h4 className="text-xl font-bold text-slate-900 mb-3">{t.redesTitulo}</h4>
-                    <p className="text-slate-500 text-xs mb-4">{t.redesSub}</p>
-                  </div>
-                  <div className="flex justify-center items-center gap-3">
-                    <a 
-                      href="https://www.instagram.com/impactemosmx" 
-                      target="_blank" 
-                      rel="noopener noreferrer"
-                      aria-label="Instagram"
-                      className="w-11 h-11 rounded-xl bg-gradient-to-tr from-amber-500 via-rose-500 to-purple-600 text-white flex items-center justify-center shadow-md hover:scale-110 transition-transform duration-200 text-lg font-bold"
-                    >
-                      IG
-                    </a>
-                    <a 
-                      href="https://www.facebook.com/impactemosmx" 
-                      target="_blank" 
-                      rel="noopener noreferrer"
-                      aria-label="Facebook"
-                      className="w-11 h-11 rounded-xl bg-blue-600 text-white flex items-center justify-center shadow-md hover:scale-110 transition-transform duration-200 text-lg font-bold"
-                    >
-                      FB
-                    </a>
-                    <a 
-                      href="https://www.tiktok.com/@impactemosmx" 
-                      target="_blank" 
-                      rel="noopener noreferrer"
-                      aria-label="TikTok"
-                      className="w-11 h-11 rounded-xl bg-slate-900 text-white flex items-center justify-center shadow-md hover:scale-110 transition-transform duration-200 text-sm font-black"
-                    >
-                      TT
-                    </a>
-                    <a 
-                      href="https://www.youtube.com/@impactemosmx" 
-                      target="_blank" 
-                      rel="noopener noreferrer"
-                      aria-label="YouTube"
-                      className="w-11 h-11 rounded-xl bg-red-600 text-white flex items-center justify-center shadow-md hover:scale-110 transition-transform duration-200 text-sm font-black"
-                    >
-                      YT
-                    </a>
-                  </div>
-                </div>
-              </div>
-
-              {/* Apartado: Otras formas de ayudar */}
-              <div id="otras-formas-de-ayudar" className="mt-16 bg-white rounded-3xl p-8 sm:p-10 shadow-xl border border-slate-200/80 scroll-mt-24">
-                <div className="text-center max-w-3xl mx-auto mb-10">
-                  <span className="text-teal-600 font-bold text-xs sm:text-sm tracking-widest uppercase bg-teal-50 px-3.5 py-1 rounded-full">
-                    {t.otrasFormasBadge}
-                  </span>
-                  <h3 className="text-2xl sm:text-4xl font-black text-slate-900 mt-3 mb-3 tracking-tight">
-                    {t.otrasFormasTitulo}
-                  </h3>
-                  <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-                    {t.otrasFormasDesc}
-                  </p>
-                  <div className="mt-4 inline-flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm font-semibold text-slate-700 bg-slate-50 px-5 py-2.5 rounded-2xl border border-slate-200/70">
-                    <span>{t.bancoLabel}: <strong className="text-slate-900">{t.bancoValor}</strong></span>
-                    <span>{t.beneficiarioLabel}: <strong className="text-slate-900">{t.beneficiarioValor}</strong></span>
-                  </div>
-                </div>
-
-                <div className="grid md:grid-cols-3 gap-6">
-                  <div className="bg-slate-50 rounded-2xl p-6 border border-slate-200/80 flex flex-col justify-between">
-                    <div>
-                      <div className="flex items-center justify-between mb-4">
-                        <h4 className="text-lg font-black text-slate-900">{t.pesosTitulo}</h4>
-                        <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-blue-100 text-blue-700">MXN</span>
-                      </div>
-                      <div className="space-y-3 text-sm">
-                        <div>
-                          <p className="text-xs font-semibold text-slate-500">{t.numCuentaLabel}</p>
-                          <p className="font-mono font-bold text-slate-900 text-base select-all">0128539812</p>
-                        </div>
-                        <div>
-                          <p className="text-xs font-semibold text-slate-500">{t.clabeLabel}</p>
-                          <p className="font-mono font-bold text-slate-900 text-sm sm:text-base select-all break-all">012028001285398124</p>
-                        </div>
-                      </div>
-                    </div>
-                    <div className="mt-5 pt-3 border-t border-slate-200 text-xs text-slate-500">
-                      {t.bancoValor} • {t.beneficiarioValor}
-                    </div>
-                  </div>
-
-                  <div className="bg-slate-50 rounded-2xl p-6 border border-slate-200/80 flex flex-col justify-between">
-                    <div>
-                      <div className="flex items-center justify-between mb-4">
-                        <h4 className="text-lg font-black text-slate-900">{t.dolaresTitulo}</h4>
-                        <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700">USD</span>
-                      </div>
-                      <div className="space-y-3 text-sm">
-                        <div>
-                          <p className="text-xs font-semibold text-slate-500">{t.numCuentaLabel}</p>
-                          <p className="font-mono font-bold text-slate-900 text-base select-all">0128539936</p>
-                        </div>
-                        <div>
-                          <p className="text-xs font-semibold text-slate-500">{t.clabeLabel}</p>
-                          <p className="font-mono font-bold text-slate-900 text-sm sm:text-base select-all break-all">012028001285399369</p>
-                        </div>
-                      </div>
-                    </div>
-                    <div className="mt-5 pt-3 border-t border-slate-200 text-xs text-slate-500">
-                      {t.bancoValor} • {t.beneficiarioValor}
-                    </div>
-                  </div>
-
-                  <div className="bg-gradient-to-br from-slate-900 to-blue-950 text-white rounded-2xl p-6 flex flex-col justify-between shadow-lg">
-                    <div>
-                      <div className="flex items-center justify-between mb-4">
-                        <h4 className="text-lg font-black">{t.paypalCardTitulo}</h4>
-                        <span className="text-xl">💳</span>
-                      </div>
-                      <p className="text-xs sm:text-sm text-slate-300 leading-relaxed mb-3">
-                        {t.paypalCardDesc}
-                      </p>
-                      <a
-                        href={paypalUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-xs font-mono text-teal-300 hover:underline break-all block"
-                      >
-                        {paypalUrl}
-                      </a>
-                    </div>
-                    <div className="mt-6">
-                      <a
-                        href={paypalUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="w-full inline-flex items-center justify-center bg-[#0070ba] hover:bg-[#005ea6] text-white font-bold text-sm py-3 px-5 rounded-xl shadow-md transition-colors"
-                      >
-                        {t.paypalCardBtn}
-                      </a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </section>
-          </>
-        )}
-
-        {/* ================= VISTA 2: SUBPÁGINA /rellenosanitario2026 ================= */}
-        {currentRoute === ROUTE_RELLENO && (
-          <section className="py-12 sm:py-16 px-6 max-w-7xl mx-auto">
-            <div className="mb-6">
-              <a
-                href={ROUTE_HOME}
-                onClick={(e) => handleLinkClick(e, ROUTE_HOME)}
-                className="inline-flex items-center bg-white hover:bg-slate-100 text-slate-800 font-bold text-sm px-5 py-2.5 rounded-full border border-slate-200 shadow-xs transition-colors cursor-pointer"
-              >
-                {t.btnVolverInicio}
-              </a>
-            </div>
-
-            <div className="bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 text-white rounded-3xl p-8 sm:p-14 shadow-2xl relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-96 h-96 bg-teal-500/10 rounded-full blur-3xl"></div>
-              
-              <div className="relative z-10 max-w-4xl mx-auto text-center">
-                <span className="inline-block bg-teal-500/20 border border-teal-400/30 text-teal-300 text-xs sm:text-sm font-bold px-4 py-1.5 rounded-full uppercase tracking-wider mb-6">
-                  {t.jornadaBadge}
-                </span>
-                <h1 className="text-3xl sm:text-5xl font-black tracking-tight mb-6 leading-tight text-white">
                   {t.jornadaTituloPrefijo}{" "}
                   <span
                     style={{
                       fontFamily: "'Great Vibes', cursive",
                       color: "#F2C14E"
                     }}
-                    className="text-5xl sm:text-7xl font-normal px-2 inline-block align-middle"
+                    className="text-4xl sm:text-5xl font-normal px-1.5 inline-block align-middle"
                   >
                     {t.jornadaTituloCursiva}
                   </span>{" "}
                   {t.jornadaTituloSufijo}
-                </h1>
+                </button>
+              </h3>
+            </div>
+
+            <div className="relative z-10 bg-white/5 backdrop-blur-md border border-teal-400/25 rounded-2xl p-5 text-center">
+              {timeLeftRelleno.finalizado ? (
+                <p className="text-base sm:text-lg font-black text-teal-300">
+                  {t.jornadaFinalizado}
+                </p>
+              ) : (
+                <>
+                  <p className="text-xs font-bold text-teal-300 uppercase tracking-widest mb-3">
+                    {t.faltanLabel}
+                  </p>
+                  <div className="grid grid-cols-4 gap-2.5 sm:gap-3">
+                    <div className="bg-slate-950/60 border border-white/10 rounded-xl py-2.5 px-1 flex flex-col items-center">
+                      <span className="text-xl sm:text-2xl font-black text-white tabular-nums">
+                        {String(timeLeftRelleno.dias).padStart(2, '0')}
+                      </span>
+                      <span className="text-[10px] font-semibold text-teal-300 uppercase tracking-wider mt-0.5">
+                        {t.diasLabel}
+                      </span>
+                    </div>
+                    <div className="bg-slate-950/60 border border-white/10 rounded-xl py-2.5 px-1 flex flex-col items-center">
+                      <span className="text-xl sm:text-2xl font-black text-white tabular-nums">
+                        {String(timeLeftRelleno.horas).padStart(2, '0')}
+                      </span>
+                      <span className="text-[10px] font-semibold text-teal-300 uppercase tracking-wider mt-0.5">
+                        {t.horasLabel}
+                      </span>
+                    </div>
+                    <div className="bg-slate-950/60 border border-white/10 rounded-xl py-2.5 px-1 flex flex-col items-center">
+                      <span className="text-xl sm:text-2xl font-black text-white tabular-nums">
+                        {String(timeLeftRelleno.minutos).padStart(2, '0')}
+                      </span>
+                      <span className="text-[10px] font-semibold text-teal-300 uppercase tracking-wider mt-0.5">
+                        {t.minutosLabel}
+                      </span>
+                    </div>
+                    <div className="bg-slate-950/60 border border-white/10 rounded-xl py-2.5 px-1 flex flex-col items-center">
+                      <span className="text-xl sm:text-2xl font-black text-teal-400 tabular-nums">
+                        {String(timeLeftRelleno.segundos).padStart(2, '0')}
+                      </span>
+                      <span className="text-[10px] font-semibold text-teal-300 uppercase tracking-wider mt-0.5">
+                        {t.segundosLabel}
+                      </span>
+                    </div>
+                  </div>
+                </>
+              )}
+
+              <div className="mt-5">
+                <button
+                  type="button"
+                  onClick={() => setActividadModal("relleno")}
+                  className="inline-flex items-center justify-center bg-teal-500 hover:bg-teal-400 text-slate-950 font-extrabold text-xs sm:text-sm px-5 py-2.5 rounded-xl shadow-md transition-colors cursor-pointer"
+                >
+                  {t.verDetallesActividad}
+                </button>
+              </div>
+            </div>
+          </div>
+
+          {/* Cuadro 2: Albergue Las Memorias */}
+          <div
+            style={{
+              background: "linear-gradient(135deg, #0B1131 0%, #141E52 50%, #1C276F 100%)"
+            }}
+            className="text-white rounded-3xl p-7 sm:p-9 shadow-2xl relative overflow-hidden border border-[#F2C14E]/35 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1"
+          >
+            <div
+              style={{ backgroundColor: "rgba(242, 193, 78, 0.14)" }}
+              className="absolute -top-24 -right-24 w-72 h-72 rounded-full blur-3xl pointer-events-none"
+            ></div>
+
+            <div className="relative z-10 text-center">
+              <span
+                style={{
+                  backgroundColor: "rgba(242, 193, 78, 0.14)",
+                  borderColor: "rgba(242, 193, 78, 0.45)",
+                  color: "#F2C14E"
+                }}
+                className="inline-block border text-xs font-extrabold px-4 py-1.5 rounded-full uppercase tracking-wider mb-5"
+              >
+                📅 {t.memoriasFechaBadge}
+              </span>
+
+              <h3 className="text-2xl sm:text-3xl font-black tracking-tight mb-6 leading-snug">
+                <button
+                  type="button"
+                  onClick={() => setActividadModal("memorias")}
+                  className="text-white hover:text-[#F2C14E] transition-colors underline decoration-[#F2C14E]/50 underline-offset-4 cursor-pointer"
+                >
+                  {t.memoriasTituloPrefijo}{" "}
+                  <span
+                    style={{
+                      fontFamily: "'Great Vibes', cursive",
+                      color: "#F2C14E"
+                    }}
+                    className="text-4xl sm:text-5xl font-normal px-1.5 inline-block align-middle"
+                  >
+                    {t.memoriasTituloCursiva}
+                  </span>{" "}
+                  {t.memoriasTituloSufijo}
+                </button>
+              </h3>
+            </div>
+
+            <div
+              style={{ borderColor: "rgba(242, 193, 78, 0.35)" }}
+              className="relative z-10 bg-white/5 backdrop-blur-md border rounded-2xl p-5 text-center"
+            >
+              {timeLeftMemorias.finalizado ? (
+                <p style={{ color: "#F2C14E" }} className="text-base sm:text-lg font-black">
+                  {t.memoriasFinalizado}
+                </p>
+              ) : (
+                <>
+                  <p style={{ color: "#F2C14E" }} className="text-xs font-extrabold uppercase tracking-widest mb-3">
+                    {t.faltanLabel}
+                  </p>
+                  <div className="grid grid-cols-4 gap-2.5 sm:gap-3">
+                    <div className="bg-[#0B1131]/80 border border-white/10 rounded-xl py-2.5 px-1 flex flex-col items-center">
+                      <span className="text-xl sm:text-2xl font-black text-white tabular-nums">
+                        {String(timeLeftMemorias.dias).padStart(2, '0')}
+                      </span>
+                      <span style={{ color: "#A8F0EA" }} className="text-[10px] font-bold uppercase tracking-wider mt-0.5">
+                        {t.diasLabel}
+                      </span>
+                    </div>
+                    <div className="bg-[#0B1131]/80 border border-white/10 rounded-xl py-2.5 px-1 flex flex-col items-center">
+                      <span className="text-xl sm:text-2xl font-black text-white tabular-nums">
+                        {String(timeLeftMemorias.horas).padStart(2, '0')}
+                      </span>
+                      <span style={{ color: "#A8F0EA" }} className="text-[10px] font-bold uppercase tracking-wider mt-0.5">
+                        {t.horasLabel}
+                      </span>
+                    </div>
+                    <div className="bg-[#0B1131]/80 border border-white/10 rounded-xl py-2.5 px-1 flex flex-col items-center">
+                      <span className="text-xl sm:text-2xl font-black text-white tabular-nums">
+                        {String(timeLeftMemorias.minutos).padStart(2, '0')}
+                      </span>
+                      <span style={{ color: "#A8F0EA" }} className="text-[10px] font-bold uppercase tracking-wider mt-0.5">
+                        {t.minutosLabel}
+                      </span>
+                    </div>
+                    <div className="bg-[#0B1131]/80 border border-white/10 rounded-xl py-2.5 px-1 flex flex-col items-center">
+                      <span style={{ color: "#F2C14E" }} className="text-xl sm:text-2xl font-black tabular-nums">
+                        {String(timeLeftMemorias.segundos).padStart(2, '0')}
+                      </span>
+                      <span style={{ color: "#A8F0EA" }} className="text-[10px] font-bold uppercase tracking-wider mt-0.5">
+                        {t.segundosLabel}
+                      </span>
+                    </div>
+                  </div>
+                </>
+              )}
+
+              <div className="mt-5">
+                <button
+                  type="button"
+                  onClick={() => setActividadModal("memorias")}
+                  style={{ backgroundColor: "#F2C14E", color: "#0B1131" }}
+                  className="inline-flex items-center justify-center hover:opacity-95 font-black text-xs sm:text-sm px-5 py-2.5 rounded-xl shadow-md transition-opacity cursor-pointer"
+                >
+                  {t.verDetallesActividad}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 4. Sección de 'Quiénes Somos' + Socios Fundadores */}
+      <section id="quienes-somos" className="py-20 px-6 max-w-7xl mx-auto">
+        <div className="text-center max-w-3xl mx-auto mb-16">
+          <span className="text-blue-600 font-bold text-sm tracking-widest uppercase bg-blue-50 px-3.5 py-1 rounded-full">{t.quienesBadge}</span>
+          <h2 className="text-3xl sm:text-4xl font-black text-slate-900 mt-3 mb-4 tracking-tight">{t.quienesTitulo}</h2>
+          <p className="text-slate-600 text-lg leading-relaxed">
+            {t.quienesDesc}
+          </p>
+        </div>
+
+        <div className="grid md:grid-cols-2 gap-8 items-stretch mb-24">
+          <div className="bg-white p-8 sm:p-10 rounded-3xl shadow-xl shadow-slate-200/50 border border-slate-100 flex flex-col justify-between hover:shadow-2xl transition-shadow duration-300">
+            <div>
+              <div className="w-14 h-14 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center text-2xl mb-6 shadow-xs">
+                🎯
+              </div>
+              <h3 className="text-2xl font-bold text-slate-900 mb-3">{t.misionTitulo}</h3>
+              <p className="text-slate-600 leading-relaxed">
+                {t.misionDesc}
+              </p>
+            </div>
+            <div className="mt-8 pt-6 border-t border-slate-100 text-xs font-semibold text-blue-600">
+              Impactemos México A.C. • {t.misionPie}
+            </div>
+          </div>
+
+          <div className="bg-gradient-to-br from-slate-900 to-blue-950 text-white p-8 sm:p-10 rounded-3xl shadow-xl flex flex-col justify-between hover:shadow-2xl transition-shadow duration-300">
+            <div>
+              <div className="w-14 h-14 rounded-2xl bg-white/10 text-teal-400 flex items-center justify-center text-2xl mb-6 backdrop-blur-md shadow-xs">
+                🔭
+              </div>
+              <h3 className="text-2xl font-bold mb-3">{t.visionTitulo}</h3>
+              <p className="text-slate-300 leading-relaxed font-light">
+                {t.visionDesc}
+              </p>
+            </div>
+            <div className="mt-8 pt-6 border-t border-white/10 text-xs text-teal-300 font-medium">
+              {t.visionPie}
+            </div>
+          </div>
+        </div>
+
+        {/* Socios Fundadores */}
+        <div className="mt-16">
+          <div className="text-center mb-20">
+            <span className="text-teal-600 font-bold text-sm tracking-widest uppercase bg-teal-50 px-3.5 py-1 rounded-full">{t.liderazgoBadge}</span>
+            <h3 className="text-3xl sm:text-4xl font-black text-slate-900 mt-3 tracking-tight">{t.liderazgoTitulo}</h3>
+            <p className="text-slate-500 text-sm mt-2">{t.liderazgoSub}</p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-12 pt-10">
+            <div className="bg-white rounded-3xl shadow-xl border border-slate-100 p-8 pt-20 relative text-center flex flex-col justify-between hover:shadow-2xl transition-all duration-300">
+              <div className="absolute -top-14 left-1/2 transform -translate-x-1/2 w-32 h-32 sm:w-36 sm:h-36 rounded-full p-1 bg-white shadow-2xl">
+                <img 
+                  src={fotoYeshua} 
+                  alt="Yeshua Guillermo Ortega Durán" 
+                  className="w-full h-full rounded-full object-cover object-top border-4 border-blue-600/30 shadow-inner"
+                  loading="lazy"
+                />
+              </div>
+              <div>
+                <h4 className="text-2xl font-black text-slate-900 mb-1">Yeshua Guillermo Ortega Durán</h4>
+                <p className="text-sm font-bold text-blue-600 uppercase tracking-wider mb-4">{t.cargoPresidente}</p>
+                <p className="text-slate-600 text-sm leading-relaxed mb-8">
+                  {t.bioPresidente}
+                </p>
+              </div>
+              <div>
+                <a 
+                  href="https://linktr.ee/ortegayeshua" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="inline-block w-full bg-slate-900 hover:bg-blue-600 text-white text-sm font-semibold py-3.5 rounded-2xl shadow-md transition-all duration-300"
+                >
+                  {t.btnPerfilOficial}
+                </a>
+              </div>
+            </div>
+
+            <div className="bg-white rounded-3xl shadow-xl border border-slate-100 p-8 pt-20 relative text-center flex flex-col justify-between hover:shadow-2xl transition-all duration-300">
+              <div className="absolute -top-14 left-1/2 transform -translate-x-1/2 w-32 h-32 sm:w-36 sm:h-36 rounded-full p-1 bg-white shadow-2xl">
+                <img 
+                  src={fotoKevin} 
+                  alt="Kevin Alexander Flores Parra" 
+                  className="w-full h-full rounded-full object-cover object-top border-4 border-teal-500/30 shadow-inner"
+                  loading="lazy"
+                />
+              </div>
+              <div>
+                <h4 className="text-2xl font-black text-slate-900 mb-1">Kevin Alexander Flores Parra</h4>
+                <p className="text-sm font-bold text-teal-600 uppercase tracking-wider mb-4">{t.cargoSecretario}</p>
+                <p className="text-slate-600 text-sm leading-relaxed mb-8">
+                  {t.bioSecretario}
+                </p>
+              </div>
+              <div>
+                <a 
+                  href="https://www.instagram.com/kevinparra.mx/" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="inline-block w-full bg-slate-900 hover:bg-teal-600 text-white text-sm font-semibold py-3.5 rounded-2xl shadow-md transition-all duration-300"
+                >
+                  {t.btnInstagramOficial}
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 5. Sección de 'Nuestros Cuatro Ejes Operativos' */}
+      <section id="ejes" className="py-20 bg-slate-100/70 px-6 border-y border-slate-200/60">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center max-w-3xl mx-auto mb-16">
+            <span className="text-blue-600 font-bold text-sm tracking-widest uppercase bg-blue-50 px-3.5 py-1 rounded-full">{t.ejesBadge}</span>
+            <h2 className="text-3xl sm:text-4xl font-black text-slate-900 mt-3 mb-4 tracking-tight">{t.ejesTitulo}</h2>
+            <p className="text-slate-600 text-lg">
+              {t.ejesSub}
+            </p>
+
+            <div className="flex flex-wrap justify-center gap-2 mt-8">
+              <button 
+                onClick={() => setActiveTab('todos')} 
+                className={`px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 ${activeTab === 'todos' ? 'bg-slate-900 text-white shadow-md' : 'bg-white text-slate-600 hover:bg-slate-200'}`}
+              >
+                {t.tabTodos}
+              </button>
+              <button 
+                onClick={() => setActiveTab('eje1')} 
+                className={`px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 ${activeTab === 'eje1' ? 'bg-teal-400 text-slate-900 shadow-md' : 'bg-white text-slate-600 hover:bg-slate-200'}`}
+              >
+                1. Juntos Somos Más
+              </button>
+              <button 
+                onClick={() => setActiveTab('eje2')} 
+                className={`px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 ${activeTab === 'eje2' ? 'bg-lime-500 text-slate-900 shadow-md' : 'bg-white text-slate-600 hover:bg-slate-200'}`}
+              >
+                2. EcoImpacto México
+              </button>
+              <button 
+                onClick={() => setActiveTab('eje3')} 
+                className={`px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 ${activeTab === 'eje3' ? 'bg-orange-500 text-white shadow-md' : 'bg-white text-slate-600 hover:bg-slate-200'}`}
+              >
+                3. Zoolidario México
+              </button>
+              <button 
+                onClick={() => setActiveTab('eje4')} 
+                className={`px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 ${activeTab === 'eje4' ? 'bg-blue-600 text-white shadow-md' : 'bg-white text-slate-600 hover:bg-slate-200'}`}
+              >
+                4. Red de Líderes
+              </button>
+            </div>
+          </div>
+
+          {activeTab === 'todos' && (
+            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+              <div className="group bg-white rounded-3xl p-8 shadow-xl shadow-slate-200/50 border-t-8 border-teal-400 flex flex-col justify-between transform transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl">
+                <div>
+                  <div className="h-28 w-full flex items-center justify-center mb-6 p-2 bg-slate-50 rounded-2xl group-hover:bg-teal-50/40 transition-colors duration-300">
+                    <img src={logoEje1} alt="Juntos Somos Más" className="max-h-20 w-auto object-contain group-hover:scale-105 transition-transform duration-300" loading="lazy" />
+                  </div>
+                  <span className="text-xs font-black uppercase tracking-widest text-teal-700 bg-teal-50 px-3.5 py-1 rounded-full mb-3 inline-block">{t.eje1Badge}</span>
+                  <h3 className="text-xl font-bold text-slate-900 mb-1">Juntos Somos Más</h3>
+                  <p className="text-xs font-semibold text-teal-600 mb-4">{t.eje1Sub}</p>
+                  <p className="text-slate-600 text-sm mb-6 leading-relaxed">
+                    {t.eje1Desc}
+                  </p>
+                </div>
+                <button onClick={() => handleOpenModal('Juntos Somos Más')} className="w-full bg-teal-50 hover:bg-teal-100 text-teal-800 font-semibold py-3 rounded-xl text-sm transition-colors duration-200">
+                  {t.verActividades}
+                </button>
+              </div>
+
+              <div className="group bg-white rounded-3xl p-8 shadow-xl shadow-slate-200/50 border-t-8 border-lime-500 flex flex-col justify-between transform transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl">
+                <div>
+                  <div className="h-28 w-full flex items-center justify-center mb-6 p-2 bg-slate-50 rounded-2xl group-hover:bg-lime-50/40 transition-colors duration-300">
+                    <img src={logoEje2} alt="EcoImpacto México" className="max-h-20 w-auto object-contain group-hover:scale-105 transition-transform duration-300" loading="lazy" />
+                  </div>
+                  <span className="text-xs font-black uppercase tracking-widest text-lime-700 bg-lime-50 px-3.5 py-1 rounded-full mb-3 inline-block">{t.eje2Badge}</span>
+                  <h3 className="text-xl font-bold text-slate-900 mb-1">EcoImpacto México</h3>
+                  <p className="text-xs font-semibold text-lime-600 mb-4">{t.eje2Sub}</p>
+                  <p className="text-slate-600 text-sm mb-6 leading-relaxed">
+                    {t.eje2Desc}
+                  </p>
+                </div>
+                <button onClick={() => handleOpenModal('EcoImpacto México')} className="w-full bg-lime-50 hover:bg-lime-100 text-lime-800 font-semibold py-3 rounded-xl text-sm transition-colors duration-200">
+                  {t.verActividades}
+                </button>
+              </div>
+
+              <div className="group bg-white rounded-3xl p-8 shadow-xl shadow-slate-200/50 border-t-8 border-orange-500 flex flex-col justify-between transform transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl">
+                <div>
+                  <div className="h-28 w-full flex items-center justify-center mb-6 p-2 bg-slate-50 rounded-2xl group-hover:bg-orange-50/40 transition-colors duration-300">
+                    <img src={logoEje3} alt="Zoolidario México" className="max-h-20 w-auto object-contain group-hover:scale-105 transition-transform duration-300" loading="lazy" />
+                  </div>
+                  <span className="text-xs font-black uppercase tracking-widest text-orange-700 bg-orange-50 px-3.5 py-1 rounded-full mb-3 inline-block">{t.eje3Badge}</span>
+                  <h3 className="text-xl font-bold text-slate-900 mb-1">Zoolidario México</h3>
+                  <p className="text-xs font-semibold text-orange-600 mb-4">{t.eje3Sub}</p>
+                  <p className="text-slate-600 text-sm mb-6 leading-relaxed">
+                    {t.eje3Desc}
+                  </p>
+                </div>
+                <button onClick={() => handleOpenModal('Zoolidario México')} className="w-full bg-orange-50 hover:bg-orange-100 text-orange-800 font-semibold py-3 rounded-xl text-sm transition-colors duration-200">
+                  {t.verActividades}
+                </button>
+              </div>
+
+              <div className="group bg-white rounded-3xl p-8 shadow-xl shadow-slate-200/50 border-t-8 border-blue-600 flex flex-col justify-between transform transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl">
+                <div>
+                  <div className="h-28 w-full flex items-center justify-center mb-6 p-2 bg-slate-50 rounded-2xl group-hover:bg-blue-50/40 transition-colors duration-300">
+                    <img src={logoEje4} alt="Red de Líderes" className="max-h-20 w-auto object-contain group-hover:scale-105 transition-transform duration-300" loading="lazy" />
+                  </div>
+                  <span className="text-xs font-black uppercase tracking-widest text-blue-700 bg-blue-50 px-3.5 py-1 rounded-full mb-3 inline-block">{t.eje4Badge}</span>
+                  <h3 className="text-xl font-bold text-slate-900 mb-1">Red de Líderes</h3>
+                  <p className="text-xs font-semibold text-blue-600 mb-4">{t.eje4Sub}</p>
+                  <p className="text-slate-600 text-sm mb-6 leading-relaxed">
+                    {t.eje4Desc}
+                  </p>
+                </div>
+                <button onClick={() => handleOpenModal('Red de Líderes')} className="w-full bg-blue-50 hover:bg-blue-100 text-blue-800 font-semibold py-3 rounded-xl text-sm transition-colors duration-200">
+                  {t.verActividades}
+                </button>
+              </div>
+            </div>
+          )}
+
+          {activeTab === 'eje1' && (
+            <div className="grid lg:grid-cols-3 gap-8 items-start">
+              <div className="bg-white rounded-3xl p-8 shadow-xl border-t-8 border-teal-400 flex flex-col justify-between">
+                <div>
+                  <div className="h-28 w-full flex items-center justify-center mb-6 p-2 bg-slate-50 rounded-2xl">
+                    <img src={logoEje1} alt="Juntos Somos Más" className="max-h-20 w-auto object-contain" loading="lazy" />
+                  </div>
+                  <span className="text-xs font-black uppercase tracking-widest text-teal-700 bg-teal-50 px-3.5 py-1 rounded-full mb-3 inline-block">{t.eje1Badge}</span>
+                  <h3 className="text-2xl font-bold text-slate-900 mb-1">Juntos Somos Más</h3>
+                  <p className="text-xs font-semibold text-teal-600 mb-4">{t.eje1Sub}</p>
+                  <p className="text-slate-600 text-sm mb-6 leading-relaxed">
+                    {t.eje1Desc}
+                  </p>
+                </div>
+                <button onClick={() => handleOpenModal('Juntos Somos Más')} className="w-full bg-teal-50 hover:bg-teal-100 text-teal-800 font-semibold py-3 rounded-xl text-sm transition-colors duration-200">
+                  {t.verActividades}
+                </button>
+              </div>
+              <div className="lg:col-span-2 grid sm:grid-cols-3 gap-4">
+                <div className="bg-white p-6 rounded-3xl shadow-xl border border-teal-100 flex flex-col justify-between text-center">
+                  <div>
+                    <h4 className="font-black text-slate-900 mb-2">Instagram</h4>
+                    <p className="text-xs text-slate-600 italic mb-4">{t.frasesEje1.ig}</p>
+                  </div>
+                  <a href="https://www.instagram.com/juntossomosmasmexico" target="_blank" rel="noopener noreferrer" className="bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold py-2.5 px-4 rounded-xl transition-colors">{t.visitarPerfil}</a>
+                </div>
+                <div className="bg-white p-6 rounded-3xl shadow-xl border border-teal-100 flex flex-col justify-between text-center">
+                  <div>
+                    <h4 className="font-black text-slate-900 mb-2">TikTok</h4>
+                    <p className="text-xs text-slate-600 italic mb-4">{t.frasesEje1.tt}</p>
+                  </div>
+                  <a href="https://www.tiktok.com/@juntossomosmasmexico" target="_blank" rel="noopener noreferrer" className="bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold py-2.5 px-4 rounded-xl transition-colors">{t.visitarPerfil}</a>
+                </div>
+                <div className="bg-white p-6 rounded-3xl shadow-xl border border-teal-100 flex flex-col justify-between text-center">
+                  <div>
+                    <h4 className="font-black text-slate-900 mb-2">Facebook</h4>
+                    <p className="text-xs text-slate-600 italic mb-4">{t.frasesEje1.fb}</p>
+                  </div>
+                  <a href="https://www.facebook.com/JuntosSomosMasMexico" target="_blank" rel="noopener noreferrer" className="bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold py-2.5 px-4 rounded-xl transition-colors">{t.visitarPerfil}</a>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {activeTab === 'eje2' && (
+            <div className="grid lg:grid-cols-3 gap-8 items-start">
+              <div className="bg-white rounded-3xl p-8 shadow-xl border-t-8 border-lime-500 flex flex-col justify-between">
+                <div>
+                  <div className="h-28 w-full flex items-center justify-center mb-6 p-2 bg-slate-50 rounded-2xl">
+                    <img src={logoEje2} alt="EcoImpacto México" className="max-h-20 w-auto object-contain" loading="lazy" />
+                  </div>
+                  <span className="text-xs font-black uppercase tracking-widest text-lime-700 bg-lime-50 px-3.5 py-1 rounded-full mb-3 inline-block">{t.eje2Badge}</span>
+                  <h3 className="text-2xl font-bold text-slate-900 mb-1">EcoImpacto México</h3>
+                  <p className="text-xs font-semibold text-lime-600 mb-4">{t.eje2Sub}</p>
+                  <p className="text-slate-600 text-sm mb-6 leading-relaxed">
+                    {t.eje2Desc}
+                  </p>
+                </div>
+                <button onClick={() => handleOpenModal('EcoImpacto México')} className="w-full bg-lime-50 hover:bg-lime-100 text-lime-800 font-semibold py-3 rounded-xl text-sm transition-colors duration-200">
+                  {t.verActividades}
+                </button>
+              </div>
+              <div className="lg:col-span-2 grid sm:grid-cols-3 gap-4">
+                <div className="bg-white p-6 rounded-3xl shadow-xl border border-lime-100 flex flex-col justify-between text-center">
+                  <div>
+                    <h4 className="font-black text-slate-900 mb-2">Instagram</h4>
+                    <p className="text-xs text-slate-600 italic mb-4">{t.frasesEje2.ig}</p>
+                  </div>
+                  <a href="https://www.instagram.com/ecoimpacto.mx" target="_blank" rel="noopener noreferrer" className="bg-lime-600 hover:bg-lime-700 text-white text-xs font-bold py-2.5 px-4 rounded-xl transition-colors">{t.visitarPerfil}</a>
+                </div>
+                <div className="bg-white p-6 rounded-3xl shadow-xl border border-lime-100 flex flex-col justify-between text-center">
+                  <div>
+                    <h4 className="font-black text-slate-900 mb-2">TikTok</h4>
+                    <p className="text-xs text-slate-600 italic mb-4">{t.frasesEje2.tt}</p>
+                  </div>
+                  <a href="https://www.tiktok.com/@ecoimpactomx" target="_blank" rel="noopener noreferrer" className="bg-lime-600 hover:bg-lime-700 text-white text-xs font-bold py-2.5 px-4 rounded-xl transition-colors">{t.visitarPerfil}</a>
+                </div>
+                <div className="bg-white p-6 rounded-3xl shadow-xl border border-lime-100 flex flex-col justify-between text-center">
+                  <div>
+                    <h4 className="font-black text-slate-900 mb-2">Facebook</h4>
+                    <p className="text-xs text-slate-600 italic mb-4">{t.frasesEje2.fb}</p>
+                  </div>
+                  <a href="https://www.facebook.com/ecoimpacto.mx" target="_blank" rel="noopener noreferrer" className="bg-lime-600 hover:bg-lime-700 text-white text-xs font-bold py-2.5 px-4 rounded-xl transition-colors">{t.visitarPerfil}</a>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {activeTab === 'eje3' && (
+            <div className="grid lg:grid-cols-3 gap-8 items-start">
+              <div className="bg-white rounded-3xl p-8 shadow-xl border-t-8 border-orange-500 flex flex-col justify-between">
+                <div>
+                  <div className="h-28 w-full flex items-center justify-center mb-6 p-2 bg-slate-50 rounded-2xl">
+                    <img src={logoEje3} alt="Zoolidario México" className="max-h-20 w-auto object-contain" loading="lazy" />
+                  </div>
+                  <span className="text-xs font-black uppercase tracking-widest text-orange-700 bg-orange-50 px-3.5 py-1 rounded-full mb-3 inline-block">{t.eje3Badge}</span>
+                  <h3 className="text-2xl font-bold text-slate-900 mb-1">Zoolidario México</h3>
+                  <p className="text-xs font-semibold text-orange-600 mb-4">{t.eje3Sub}</p>
+                  <p className="text-slate-600 text-sm mb-6 leading-relaxed">
+                    {t.eje3Desc}
+                  </p>
+                </div>
+                <button onClick={() => handleOpenModal('Zoolidario México')} className="w-full bg-orange-50 hover:bg-orange-100 text-orange-800 font-semibold py-3 rounded-xl text-sm transition-colors duration-200">
+                  {t.verActividades}
+                </button>
+              </div>
+              <div className="lg:col-span-2 grid sm:grid-cols-3 gap-4">
+                <div className="bg-white p-6 rounded-3xl shadow-xl border border-orange-100 flex flex-col justify-between text-center">
+                  <div>
+                    <h4 className="font-black text-slate-900 mb-2">Instagram</h4>
+                    <p className="text-xs text-slate-600 italic mb-4">{t.frasesEje3.ig}</p>
+                  </div>
+                  <a href="https://www.instagram.com/zoolidariomx" target="_blank" rel="noopener noreferrer" className="bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold py-2.5 px-4 rounded-xl transition-colors">{t.visitarPerfil}</a>
+                </div>
+                <div className="bg-white p-6 rounded-3xl shadow-xl border border-orange-100 flex flex-col justify-between text-center">
+                  <div>
+                    <h4 className="font-black text-slate-900 mb-2">TikTok</h4>
+                    <p className="text-xs text-slate-600 italic mb-4">{t.frasesEje3.tt}</p>
+                  </div>
+                  <a href="https://www.tiktok.com/@zoolidariomx" target="_blank" rel="noopener noreferrer" className="bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold py-2.5 px-4 rounded-xl transition-colors">{t.visitarPerfil}</a>
+                </div>
+                <div className="bg-white p-6 rounded-3xl shadow-xl border border-orange-100 flex flex-col justify-between text-center">
+                  <div>
+                    <h4 className="font-black text-slate-900 mb-2">Facebook</h4>
+                    <p className="text-xs text-slate-600 italic mb-4">{t.frasesEje3.fb}</p>
+                  </div>
+                  <a href="https://www.facebook.com/zoolidariomx" target="_blank" rel="noopener noreferrer" className="bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold py-2.5 px-4 rounded-xl transition-colors">{t.visitarPerfil}</a>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {activeTab === 'eje4' && (
+            <div className="grid lg:grid-cols-3 gap-8 items-start">
+              <div className="bg-white rounded-3xl p-8 shadow-xl border-t-8 border-blue-600 flex flex-col justify-between">
+                <div>
+                  <div className="h-28 w-full flex items-center justify-center mb-6 p-2 bg-slate-50 rounded-2xl">
+                    <img src={logoEje4} alt="Red de Líderes" className="max-h-20 w-auto object-contain" loading="lazy" />
+                  </div>
+                  <span className="text-xs font-black uppercase tracking-widest text-blue-700 bg-blue-50 px-3.5 py-1 rounded-full mb-3 inline-block">{t.eje4Badge}</span>
+                  <h3 className="text-2xl font-bold text-slate-900 mb-1">Red de Líderes</h3>
+                  <p className="text-xs font-semibold text-blue-600 mb-4">{t.eje4Sub}</p>
+                  <p className="text-slate-600 text-sm mb-6 leading-relaxed">
+                    {t.eje4Desc}
+                  </p>
+                </div>
+                <button onClick={() => handleOpenModal('Red de Líderes')} className="w-full bg-blue-50 hover:bg-blue-100 text-blue-800 font-semibold py-3 rounded-xl text-sm transition-colors duration-200">
+                  {t.verActividades}
+                </button>
+              </div>
+              <div className="lg:col-span-2 grid sm:grid-cols-3 gap-4">
+                <div className="bg-white p-6 rounded-3xl shadow-xl border border-blue-100 flex flex-col justify-between text-center">
+                  <div>
+                    <h4 className="font-black text-slate-900 mb-2">Instagram</h4>
+                    <p className="text-xs text-slate-600 italic mb-4">{t.frasesEje4.ig}</p>
+                  </div>
+                  <a href="https://www.instagram.com/redlideresmexico" target="_blank" rel="noopener noreferrer" className="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold py-2.5 px-4 rounded-xl transition-colors">{t.visitarPerfil}</a>
+                </div>
+                <div className="bg-white p-6 rounded-3xl shadow-xl border border-blue-100 flex flex-col justify-between text-center">
+                  <div>
+                    <h4 className="font-black text-slate-900 mb-2">TikTok</h4>
+                    <p className="text-xs text-slate-600 italic mb-4">{t.frasesEje4.tt}</p>
+                  </div>
+                  <a href="https://www.tiktok.com/@redlideresmexico" target="_blank" rel="noopener noreferrer" className="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold py-2.5 px-4 rounded-xl transition-colors">{t.visitarPerfil}</a>
+                </div>
+                <div className="bg-white p-6 rounded-3xl shadow-xl border border-blue-100 flex flex-col justify-between text-center">
+                  <div>
+                    <h4 className="font-black text-slate-900 mb-2">Facebook</h4>
+                    <p className="text-xs text-slate-600 italic mb-4">{t.frasesEje4.fb}</p>
+                  </div>
+                  <a href="https://www.facebook.com/redlideresmexico" target="_blank" rel="noopener noreferrer" className="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold py-2.5 px-4 rounded-xl transition-colors">{t.visitarPerfil}</a>
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* 6. Sección de Contacto */}
+      <section id="contacto" className="py-20 px-6 max-w-6xl mx-auto">
+        <div className="text-center max-w-3xl mx-auto mb-16">
+          <span className="text-blue-600 font-bold text-sm tracking-widest uppercase bg-blue-50 px-3.5 py-1 rounded-full">{t.contactoBadge}</span>
+          <h2 className="text-3xl sm:text-5xl font-black text-slate-900 mt-3 mb-4 tracking-tight">{t.contactoTitulo}</h2>
+          <p className="text-slate-600 text-lg leading-relaxed">
+            {t.contactoDesc}
+          </p>
+        </div>
+
+        <div className="grid md:grid-cols-3 gap-8">
+          <div className="bg-white p-8 rounded-3xl shadow-xl border border-slate-100 text-center hover:-translate-y-1 transition-all duration-300">
+            <div className="w-16 h-16 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center text-3xl mx-auto mb-6 shadow-xs">
+              📍
+            </div>
+            <h4 className="text-xl font-bold text-slate-900 mb-2">{t.ubicacionTitulo}</h4>
+            <p className="text-slate-600 text-sm leading-relaxed">
+              {t.ubicacionTexto}
+            </p>
+          </div>
+
+          <div className="bg-white p-8 rounded-3xl shadow-xl border border-slate-100 text-center hover:-translate-y-1 transition-all duration-300">
+            <div className="w-16 h-16 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center text-3xl mx-auto mb-6 shadow-xs">
+              ✉️
+            </div>
+            <h4 className="text-xl font-bold text-slate-900 mb-2">{t.correoTitulo}</h4>
+            <p className="text-slate-600 text-sm mt-1">
+              <a href="mailto:impactemosmx@gmail.com" className="text-blue-600 underline font-semibold hover:text-blue-700">impactemosmx@gmail.com</a>
+            </p>
+          </div>
+
+          {/* Tarjeta de Redes Sociales con Iconos / Botones Oficiales */}
+          <div className="bg-white p-8 rounded-3xl shadow-xl border border-slate-100 text-center hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+            <div>
+              <div className="w-16 h-16 rounded-2xl bg-pink-50 text-pink-600 flex items-center justify-center text-3xl mx-auto mb-4 shadow-xs">
+                🌐
+              </div>
+              <h4 className="text-xl font-bold text-slate-900 mb-3">{t.redesTitulo}</h4>
+              <p className="text-slate-500 text-xs mb-4">{t.redesSub}</p>
+            </div>
+            <div className="flex justify-center items-center gap-3">
+              <a 
+                href="https://www.instagram.com/impactemosmx" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+                className="w-11 h-11 rounded-xl bg-gradient-to-tr from-amber-500 via-rose-500 to-purple-600 text-white flex items-center justify-center shadow-md hover:scale-110 transition-transform duration-200 text-lg font-bold"
+              >
+                IG
+              </a>
+              <a 
+                href="https://www.facebook.com/impactemosmx" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                aria-label="Facebook"
+                className="w-11 h-11 rounded-xl bg-blue-600 text-white flex items-center justify-center shadow-md hover:scale-110 transition-transform duration-200 text-lg font-bold"
+              >
+                FB
+              </a>
+              <a 
+                href="https://www.tiktok.com/@impactemosmx" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                aria-label="TikTok"
+                className="w-11 h-11 rounded-xl bg-slate-900 text-white flex items-center justify-center shadow-md hover:scale-110 transition-transform duration-200 text-sm font-black"
+              >
+                TT
+              </a>
+              <a 
+                href="https://www.youtube.com/@impactemosmx" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                aria-label="YouTube"
+                className="w-11 h-11 rounded-xl bg-red-600 text-white flex items-center justify-center shadow-md hover:scale-110 transition-transform duration-200 text-sm font-black"
+              >
+                YT
+              </a>
+            </div>
+          </div>
+        </div>
+
+        {/* 7. Apartado: Otras formas de ayudar */}
+        <div id="otras-formas-de-ayudar" className="mt-16 bg-white rounded-3xl p-8 sm:p-10 shadow-xl border border-slate-200/80 scroll-mt-24">
+          <div className="text-center max-w-3xl mx-auto mb-10">
+            <span className="text-teal-600 font-bold text-xs sm:text-sm tracking-widest uppercase bg-teal-50 px-3.5 py-1 rounded-full">
+              {t.otrasFormasBadge}
+            </span>
+            <h3 className="text-2xl sm:text-4xl font-black text-slate-900 mt-3 mb-3 tracking-tight">
+              {t.otrasFormasTitulo}
+            </h3>
+            <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
+              {t.otrasFormasDesc}
+            </p>
+            <div className="mt-4 inline-flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm font-semibold text-slate-700 bg-slate-50 px-5 py-2.5 rounded-2xl border border-slate-200/70">
+              <span>{t.bancoLabel}: <strong className="text-slate-900">{t.bancoValor}</strong></span>
+              <span>{t.beneficiarioLabel}: <strong className="text-slate-900">{t.beneficiarioValor}</strong></span>
+            </div>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-6">
+            {/* Cuenta en Pesos Mexicanos */}
+            <div className="bg-slate-50 rounded-2xl p-6 border border-slate-200/80 flex flex-col justify-between">
+              <div>
+                <div className="flex items-center justify-between mb-4">
+                  <h4 className="text-lg font-black text-slate-900">{t.pesosTitulo}</h4>
+                  <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-blue-100 text-blue-700">MXN</span>
+                </div>
+                <div className="space-y-3 text-sm">
+                  <div>
+                    <p className="text-xs font-semibold text-slate-500">{t.numCuentaLabel}</p>
+                    <p className="font-mono font-bold text-slate-900 text-base select-all">0128539812</p>
+                  </div>
+                  <div>
+                    <p className="text-xs font-semibold text-slate-500">{t.clabeLabel}</p>
+                    <p className="font-mono font-bold text-slate-900 text-sm sm:text-base select-all break-all">012028001285398124</p>
+                  </div>
+                </div>
+              </div>
+              <div className="mt-5 pt-3 border-t border-slate-200 text-xs text-slate-500">
+                {t.bancoValor} • {t.beneficiarioValor}
+              </div>
+            </div>
+
+            {/* Cuenta en Dólares */}
+            <div className="bg-slate-50 rounded-2xl p-6 border border-slate-200/80 flex flex-col justify-between">
+              <div>
+                <div className="flex items-center justify-between mb-4">
+                  <h4 className="text-lg font-black text-slate-900">{t.dolaresTitulo}</h4>
+                  <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700">USD</span>
+                </div>
+                <div className="space-y-3 text-sm">
+                  <div>
+                    <p className="text-xs font-semibold text-slate-500">{t.numCuentaLabel}</p>
+                    <p className="font-mono font-bold text-slate-900 text-base select-all">0128539936</p>
+                  </div>
+                  <div>
+                    <p className="text-xs font-semibold text-slate-500">{t.clabeLabel}</p>
+                    <p className="font-mono font-bold text-slate-900 text-sm sm:text-base select-all break-all">012028001285399369</p>
+                  </div>
+                </div>
+              </div>
+              <div className="mt-5 pt-3 border-t border-slate-200 text-xs text-slate-500">
+                {t.bancoValor} • {t.beneficiarioValor}
+              </div>
+            </div>
+
+            {/* Opción PayPal */}
+            <div className="bg-gradient-to-br from-slate-900 to-blue-950 text-white rounded-2xl p-6 flex flex-col justify-between shadow-lg">
+              <div>
+                <div className="flex items-center justify-between mb-4">
+                  <h4 className="text-lg font-black">{t.paypalCardTitulo}</h4>
+                  <span className="text-xl">💳</span>
+                </div>
+                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed mb-3">
+                  {t.paypalCardDesc}
+                </p>
+                <a
+                  href={paypalUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-xs font-mono text-teal-300 hover:underline break-all block"
+                >
+                  {paypalUrl}
+                </a>
+              </div>
+              <div className="mt-6">
+                <a
+                  href={paypalUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full inline-flex items-center justify-center bg-[#0070ba] hover:bg-[#005ea6] text-white font-bold text-sm py-3 px-5 rounded-xl shadow-md transition-colors"
+                >
+                  {t.paypalCardBtn}
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* VENTANA MODAL DE ACTIVIDAD (Relleno Sanitario / Albergue Las Memorias) */}
+      {actividadModal && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-md p-3 sm:p-6 overflow-y-auto"
+          onClick={() => setActividadModal(null)}
+        >
+          {actividadModal === "relleno" && (
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 text-white rounded-3xl max-w-5xl w-full max-h-[92vh] overflow-y-auto p-6 sm:p-10 shadow-2xl relative border border-teal-400/30 my-auto"
+            >
+              <button
+                type="button"
+                aria-label="Cerrar"
+                onClick={() => setActividadModal(null)}
+                className="sticky top-0 float-right z-20 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center text-xl font-bold transition-colors cursor-pointer"
+              >
+                ✕
+              </button>
+
+              <div className="max-w-4xl mx-auto text-center">
+                <span className="inline-block bg-teal-500/20 border border-teal-400/30 text-teal-300 text-xs sm:text-sm font-bold px-4 py-1.5 rounded-full uppercase tracking-wider mb-5">
+                  {t.jornadaBadge}
+                </span>
+                <h2 className="text-3xl sm:text-5xl font-black tracking-tight mb-5 leading-tight text-white">
+                  {t.jornadaTituloPrefijo}{" "}
+                  <span
+                    style={{
+                      fontFamily: "'Great Vibes', cursive",
+                      color: "#F2C14E"
+                    }}
+                    className="text-5xl sm:text-6xl font-normal px-2 inline-block align-middle"
+                  >
+                    {t.jornadaTituloCursiva}
+                  </span>{" "}
+                  {t.jornadaTituloSufijo}
+                </h2>
                 <p className="text-slate-300 text-base sm:text-lg mb-8 leading-relaxed font-light max-w-3xl mx-auto">
                   {t.jornadaDesc}
                 </p>
 
-                {/* CUENTA REGRESIVA AUTOMATIZADA */}
-                <div className="bg-white/5 backdrop-blur-md border border-teal-400/25 rounded-2xl p-6 sm:p-8 max-w-2xl mx-auto mb-10 shadow-xl">
+                {/* Cuenta Regresiva */}
+                <div className="bg-white/5 backdrop-blur-md border border-teal-400/25 rounded-2xl p-6 max-w-2xl mx-auto mb-8 shadow-xl">
                   {timeLeftRelleno.finalizado ? (
                     <p className="text-xl sm:text-2xl font-black text-teal-300">
                       {t.jornadaFinalizado}
@@ -1958,33 +1877,33 @@ export default function App() {
                       <p className="text-xs sm:text-sm font-bold text-teal-300 uppercase tracking-widest mb-4">
                         {t.faltanLabel}
                       </p>
-                      <div className="grid grid-cols-4 gap-3 sm:gap-5 mb-5">
-                        <div className="bg-slate-950/60 border border-white/10 rounded-2xl py-3 sm:py-4 px-2 flex flex-col items-center justify-center shadow-inner">
-                          <span className="text-2xl sm:text-4xl font-black text-white tabular-nums">
+                      <div className="grid grid-cols-4 gap-3 sm:gap-5 mb-4">
+                        <div className="bg-slate-950/60 border border-white/10 rounded-2xl py-3 px-2 flex flex-col items-center">
+                          <span className="text-2xl sm:text-3xl font-black text-white tabular-nums">
                             {String(timeLeftRelleno.dias).padStart(2, '0')}
                           </span>
                           <span className="text-[10px] sm:text-xs font-semibold text-teal-300 uppercase tracking-wider mt-1">
                             {t.diasLabel}
                           </span>
                         </div>
-                        <div className="bg-slate-950/60 border border-white/10 rounded-2xl py-3 sm:py-4 px-2 flex flex-col items-center justify-center shadow-inner">
-                          <span className="text-2xl sm:text-4xl font-black text-white tabular-nums">
+                        <div className="bg-slate-950/60 border border-white/10 rounded-2xl py-3 px-2 flex flex-col items-center">
+                          <span className="text-2xl sm:text-3xl font-black text-white tabular-nums">
                             {String(timeLeftRelleno.horas).padStart(2, '0')}
                           </span>
                           <span className="text-[10px] sm:text-xs font-semibold text-teal-300 uppercase tracking-wider mt-1">
                             {t.horasLabel}
                           </span>
                         </div>
-                        <div className="bg-slate-950/60 border border-white/10 rounded-2xl py-3 sm:py-4 px-2 flex flex-col items-center justify-center shadow-inner">
-                          <span className="text-2xl sm:text-4xl font-black text-white tabular-nums">
+                        <div className="bg-slate-950/60 border border-white/10 rounded-2xl py-3 px-2 flex flex-col items-center">
+                          <span className="text-2xl sm:text-3xl font-black text-white tabular-nums">
                             {String(timeLeftRelleno.minutos).padStart(2, '0')}
                           </span>
                           <span className="text-[10px] sm:text-xs font-semibold text-teal-300 uppercase tracking-wider mt-1">
                             {t.minutosLabel}
                           </span>
                         </div>
-                        <div className="bg-slate-950/60 border border-white/10 rounded-2xl py-3 sm:py-4 px-2 flex flex-col items-center justify-center shadow-inner">
-                          <span className="text-2xl sm:text-4xl font-black text-teal-400 tabular-nums">
+                        <div className="bg-slate-950/60 border border-white/10 rounded-2xl py-3 px-2 flex flex-col items-center">
+                          <span className="text-2xl sm:text-3xl font-black text-teal-400 tabular-nums">
                             {String(timeLeftRelleno.segundos).padStart(2, '0')}
                           </span>
                           <span className="text-[10px] sm:text-xs font-semibold text-teal-300 uppercase tracking-wider mt-1">
@@ -1992,25 +1911,25 @@ export default function App() {
                           </span>
                         </div>
                       </div>
-                      <p className="text-sm sm:text-base font-medium text-slate-200">
+                      <p className="text-sm font-medium text-slate-200">
                         {t.cuentaPiePrefix} <span className="text-teal-300 font-bold">{t.cuentaPieResaltado}</span> {t.cuentaPieSuffix}
                       </p>
                     </>
                   )}
                 </div>
 
-                {/* Galería de Imágenes Grandes */}
-                <div className="mb-10 text-left">
+                {/* Galería de Imágenes */}
+                <div className="mb-8 text-left">
                   <p className="text-xs font-semibold text-teal-300 uppercase tracking-widest text-center mb-4">{t.galeriaAyuda}</p>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
                     {galeriaHistorias.map((item, idx) => (
                       <div 
                         key={idx} 
                         onClick={() => setLightboxIndex(idx)}
-                        className="group relative overflow-hidden rounded-2xl shadow-xl h-52 bg-slate-800 border-2 border-white/20 cursor-pointer transform transition-all duration-300 hover:-translate-y-1.5 hover:shadow-2xl hover:border-teal-400"
+                        className="group relative overflow-hidden rounded-2xl shadow-xl h-44 bg-slate-800 border-2 border-white/20 cursor-pointer transform transition-all duration-300 hover:-translate-y-1 hover:border-teal-400"
                       >
                         <img src={item.img} alt={item.titulo} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy" />
-                        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent flex items-end p-4">
+                        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent flex items-end p-3">
                           <span className="text-xs font-bold text-white group-hover:text-teal-300 transition-colors">{t.verHistoria}</span>
                         </div>
                       </div>
@@ -2018,10 +1937,10 @@ export default function App() {
                   </div>
                 </div>
 
-                {/* Listado de lo que se está recaudando */}
-                <div className="bg-white/10 backdrop-blur-md rounded-2xl p-6 sm:p-8 text-left max-w-2xl mx-auto mb-10 border border-white/10">
-                  <h3 className="text-xl font-bold text-teal-300 mb-6 text-center">{t.colectaTitulo}</h3>
-                  <ul className="grid sm:grid-cols-2 gap-4 text-sm text-slate-200">
+                {/* Colecta */}
+                <div className="bg-white/10 backdrop-blur-md rounded-2xl p-6 text-left max-w-2xl mx-auto mb-8 border border-white/10">
+                  <h3 className="text-lg font-bold text-teal-300 mb-4 text-center">{t.colectaTitulo}</h3>
+                  <ul className="grid sm:grid-cols-2 gap-3 text-sm text-slate-200">
                     <li className="flex items-start space-x-3">
                       <span className="text-xl">🥫</span>
                       <span><strong>{t.donarAlimentosLabel}</strong> {t.donarAlimentosDesc}</span>
@@ -2045,14 +1964,17 @@ export default function App() {
                 <div className="flex flex-wrap justify-center gap-4">
                   <button
                     type="button"
-                    onClick={() => openRegistroModal("Llevemos Esperanza al Relleno Sanitario de Tijuana (12 de Diciembre 2026)")}
+                    onClick={() => {
+                      setActividadModal(null);
+                      openRegistroModal("Llevemos Esperanza al Relleno Sanitario de Tijuana (12 de Diciembre 2026)");
+                    }}
                     className="bg-blue-600 hover:bg-blue-700 text-white font-bold px-6 py-3.5 rounded-2xl shadow-lg transition-all duration-300 text-sm flex items-center space-x-2 cursor-pointer"
                   >
                     <span>{t.btnVoluntario}</span>
                   </button>
                   <a 
-                    href={`${ROUTE_HOME}#otras-formas-de-ayudar`}
-                    onClick={(e) => handleLinkClick(e, ROUTE_HOME, "#otras-formas-de-ayudar")}
+                    href="#otras-formas-de-ayudar"
+                    onClick={() => setActividadModal(null)}
                     className="bg-[#0070ba] hover:bg-[#005ea6] text-white font-bold px-6 py-3.5 rounded-2xl shadow-lg shadow-[#0070ba]/30 transition-all duration-300 text-sm flex items-center space-x-2"
                   >
                     <span>{t.btnPaypal}</span>
@@ -2068,71 +1990,56 @@ export default function App() {
                 </div>
               </div>
             </div>
-          </section>
-        )}
+          )}
 
-        {/* ================= VISTA 3: SUBPÁGINA /alberguelasmemorias2026 ================= */}
-        {currentRoute === ROUTE_MEMORIAS && (
-          <section className="py-12 sm:py-16 px-6 max-w-7xl mx-auto">
-            <div className="mb-6">
-              <a
-                href={ROUTE_HOME}
-                onClick={(e) => handleLinkClick(e, ROUTE_HOME)}
-                className="inline-flex items-center bg-white hover:bg-slate-100 text-slate-800 font-bold text-sm px-5 py-2.5 rounded-full border border-slate-200 shadow-xs transition-colors cursor-pointer"
-              >
-                {t.btnVolverInicio}
-              </a>
-            </div>
-
+          {actividadModal === "memorias" && (
             <div
+              onClick={(e) => e.stopPropagation()}
               style={{
                 background: "linear-gradient(135deg, #0B1131 0%, #141E52 50%, #1C276F 100%)"
               }}
-              className="text-white rounded-3xl p-8 sm:p-14 shadow-2xl relative overflow-hidden border border-[#F2C14E]/30"
+              className="text-white rounded-3xl max-w-5xl w-full max-h-[92vh] overflow-y-auto p-6 sm:p-10 shadow-2xl relative border border-[#F2C14E]/35 my-auto"
             >
-              {/* Destellos decorativos dorados y aqua */}
-              <div
-                style={{ backgroundColor: "rgba(242, 193, 78, 0.14)" }}
-                className="absolute -top-24 -right-24 w-96 h-96 rounded-full blur-3xl pointer-events-none"
-              ></div>
-              <div
-                style={{ backgroundColor: "rgba(168, 240, 234, 0.10)" }}
-                className="absolute -bottom-24 -left-24 w-96 h-96 rounded-full blur-3xl pointer-events-none"
-              ></div>
+              <button
+                type="button"
+                aria-label="Cerrar"
+                onClick={() => setActividadModal(null)}
+                className="sticky top-0 float-right z-20 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center text-xl font-bold transition-colors cursor-pointer"
+              >
+                ✕
+              </button>
 
-              <div className="relative z-10 max-w-5xl mx-auto">
-                {/* Encabezado */}
-                <div className="text-center max-w-4xl mx-auto mb-10">
+              <div className="max-w-5xl mx-auto">
+                <div className="text-center max-w-4xl mx-auto mb-8">
                   <span
                     style={{
                       borderColor: "rgba(242, 193, 78, 0.5)",
                       backgroundColor: "rgba(242, 193, 78, 0.12)",
                       color: "#F2C14E"
                     }}
-                    className="inline-block border text-xs sm:text-sm font-extrabold px-4 py-1.5 rounded-full uppercase tracking-wider mb-5"
+                    className="inline-block border text-xs sm:text-sm font-extrabold px-4 py-1.5 rounded-full uppercase tracking-wider mb-4"
                   >
                     ✦ {t.memoriasTagSuperior} ✦
                   </span>
 
-                  <h1 className="text-3xl sm:text-5xl font-black tracking-tight leading-tight mb-3 text-white">
+                  <h2 className="text-3xl sm:text-5xl font-black tracking-tight leading-tight mb-3 text-white">
                     {t.memoriasTituloPrefijo}{" "}
                     <span
                       style={{
                         fontFamily: "'Great Vibes', cursive",
                         color: "#F2C14E"
                       }}
-                      className="text-5xl sm:text-7xl font-normal px-2 inline-block align-middle"
+                      className="text-5xl sm:text-6xl font-normal px-2 inline-block align-middle"
                     >
                       {t.memoriasTituloCursiva}
                     </span>{" "}
                     {t.memoriasTituloSufijo}
-                  </h1>
+                  </h2>
 
-                  <p className="text-base sm:text-lg text-white/90 font-medium mb-6">
+                  <p className="text-base sm:text-lg text-white/90 font-medium mb-5">
                     {t.memoriasSubtitulo}
                   </p>
 
-                  {/* Cuadrito de fecha y hora */}
                   <div
                     style={{
                       backgroundColor: "rgba(242, 193, 78, 0.14)",
@@ -2145,10 +2052,10 @@ export default function App() {
                   </div>
                 </div>
 
-                {/* Cuenta regresiva automatizada */}
+                {/* Cuenta Regresiva */}
                 <div
                   style={{ borderColor: "rgba(242, 193, 78, 0.35)" }}
-                  className="bg-white/5 backdrop-blur-md border rounded-2xl p-6 sm:p-8 max-w-2xl mx-auto mb-10 text-center shadow-xl"
+                  className="bg-white/5 backdrop-blur-md border rounded-2xl p-6 max-w-2xl mx-auto mb-8 text-center shadow-xl"
                 >
                   {timeLeftMemorias.finalizado ? (
                     <p style={{ color: "#F2C14E" }} className="text-xl sm:text-2xl font-black">
@@ -2159,33 +2066,33 @@ export default function App() {
                       <p style={{ color: "#F2C14E" }} className="text-xs sm:text-sm font-extrabold uppercase tracking-widest mb-4">
                         {t.faltanLabel}
                       </p>
-                      <div className="grid grid-cols-4 gap-3 sm:gap-5 mb-5">
-                        <div className="bg-[#0B1131]/80 border border-white/10 rounded-2xl py-3 sm:py-4 px-2 flex flex-col items-center justify-center shadow-inner">
-                          <span className="text-2xl sm:text-4xl font-black text-white tabular-nums">
+                      <div className="grid grid-cols-4 gap-3 sm:gap-5 mb-4">
+                        <div className="bg-[#0B1131]/80 border border-white/10 rounded-2xl py-3 px-2 flex flex-col items-center">
+                          <span className="text-2xl sm:text-3xl font-black text-white tabular-nums">
                             {String(timeLeftMemorias.dias).padStart(2, '0')}
                           </span>
                           <span style={{ color: "#A8F0EA" }} className="text-[10px] sm:text-xs font-bold uppercase tracking-wider mt-1">
                             {t.diasLabel}
                           </span>
                         </div>
-                        <div className="bg-[#0B1131]/80 border border-white/10 rounded-2xl py-3 sm:py-4 px-2 flex flex-col items-center justify-center shadow-inner">
-                          <span className="text-2xl sm:text-4xl font-black text-white tabular-nums">
+                        <div className="bg-[#0B1131]/80 border border-white/10 rounded-2xl py-3 px-2 flex flex-col items-center">
+                          <span className="text-2xl sm:text-3xl font-black text-white tabular-nums">
                             {String(timeLeftMemorias.horas).padStart(2, '0')}
                           </span>
                           <span style={{ color: "#A8F0EA" }} className="text-[10px] sm:text-xs font-bold uppercase tracking-wider mt-1">
                             {t.horasLabel}
                           </span>
                         </div>
-                        <div className="bg-[#0B1131]/80 border border-white/10 rounded-2xl py-3 sm:py-4 px-2 flex flex-col items-center justify-center shadow-inner">
-                          <span className="text-2xl sm:text-4xl font-black text-white tabular-nums">
+                        <div className="bg-[#0B1131]/80 border border-white/10 rounded-2xl py-3 px-2 flex flex-col items-center">
+                          <span className="text-2xl sm:text-3xl font-black text-white tabular-nums">
                             {String(timeLeftMemorias.minutos).padStart(2, '0')}
                           </span>
                           <span style={{ color: "#A8F0EA" }} className="text-[10px] sm:text-xs font-bold uppercase tracking-wider mt-1">
                             {t.minutosLabel}
                           </span>
                         </div>
-                        <div className="bg-[#0B1131]/80 border border-white/10 rounded-2xl py-3 sm:py-4 px-2 flex flex-col items-center justify-center shadow-inner">
-                          <span style={{ color: "#F2C14E" }} className="text-2xl sm:text-4xl font-black tabular-nums">
+                        <div className="bg-[#0B1131]/80 border border-white/10 rounded-2xl py-3 px-2 flex flex-col items-center">
+                          <span style={{ color: "#F2C14E" }} className="text-2xl sm:text-3xl font-black tabular-nums">
                             {String(timeLeftMemorias.segundos).padStart(2, '0')}
                           </span>
                           <span style={{ color: "#A8F0EA" }} className="text-[10px] sm:text-xs font-bold uppercase tracking-wider mt-1">
@@ -2193,7 +2100,7 @@ export default function App() {
                           </span>
                         </div>
                       </div>
-                      <p className="text-sm sm:text-base font-medium text-white/90">
+                      <p className="text-sm font-medium text-white/90">
                         {t.memoriasCuentaPiePrefix}{" "}
                         <span style={{ color: "#F2C14E" }} className="font-bold">
                           {t.memoriasCuentaPieResaltado}
@@ -2205,10 +2112,10 @@ export default function App() {
                 </div>
 
                 {/* Botones de acción */}
-                <div className="mb-10 flex flex-wrap justify-center gap-4">
+                <div className="mb-8 flex flex-wrap justify-center gap-4">
                   <a
-                    href={`${ROUTE_HOME}#otras-formas-de-ayudar`}
-                    onClick={(e) => handleLinkClick(e, ROUTE_HOME, "#otras-formas-de-ayudar")}
+                    href="#otras-formas-de-ayudar"
+                    onClick={() => setActividadModal(null)}
                     style={{ backgroundColor: "#F2C14E", color: "#0B1131" }}
                     className="hover:opacity-95 font-black px-6 py-3.5 rounded-2xl shadow-lg transition-all duration-300 text-sm flex items-center space-x-2"
                   >
@@ -2216,7 +2123,10 @@ export default function App() {
                   </a>
                   <button
                     type="button"
-                    onClick={() => openRegistroModal("Voluntariado general / Próximas actividades", "Interesado(a) en sumarme como voluntario(a) a ¡Llevemos Alegría al Albergue Las Memorias! (20 de diciembre de 2026).")}
+                    onClick={() => {
+                      setActividadModal(null);
+                      openRegistroModal("Voluntariado general / Próximas actividades", "Interesado(a) en sumarme como voluntario(a) a ¡Llevemos Alegría al Albergue Las Memorias! (20 de diciembre de 2026).");
+                    }}
                     style={{ backgroundColor: "#A8F0EA", color: "#0B1131" }}
                     className="hover:opacity-95 font-black px-6 py-3.5 rounded-2xl shadow-lg transition-all duration-300 text-sm flex items-center space-x-2 cursor-pointer"
                   >
@@ -2224,15 +2134,16 @@ export default function App() {
                   </button>
                   <button
                     type="button"
-                    onClick={() =>
+                    onClick={() => {
+                      setActividadModal(null);
                       openRegistroModal(
                         lang === 'es'
                           ? "Ser madrina o padrino en el Albergue Las Memorias"
                           : "Become a godmother or godfather at Albergue Las Memorias",
                         "",
                         ""
-                      )
-                    }
+                      );
+                    }}
                     style={{ backgroundColor: "#FF9E94", color: "#0B1131" }}
                     className="hover:opacity-95 font-black px-6 py-3.5 rounded-2xl shadow-lg transition-all duration-300 text-sm flex items-center space-x-2 cursor-pointer"
                   >
@@ -2240,15 +2151,15 @@ export default function App() {
                   </button>
                 </div>
 
-                {/* Apadrinamiento — Madrinas y Padrinos */}
+                {/* Apadrinamiento */}
                 <div
                   style={{ borderColor: "rgba(242, 193, 78, 0.35)" }}
-                  className="bg-[#0B1131]/65 backdrop-blur-md border rounded-2xl p-6 sm:p-8 mb-10 text-center"
+                  className="bg-[#0B1131]/65 backdrop-blur-md border rounded-2xl p-6 mb-8 text-center"
                 >
-                  <h3 style={{ color: "#F2C14E" }} className="text-2xl sm:text-3xl font-black mb-3">
+                  <h3 style={{ color: "#F2C14E" }} className="text-2xl font-black mb-2">
                     {t.apadrinamientoTitulo}
                   </h3>
-                  <p className="text-white/90 text-sm sm:text-base leading-relaxed max-w-3xl mx-auto">
+                  <p className="text-white/90 text-sm leading-relaxed max-w-3xl mx-auto">
                     {t.apadrinamientoDesc}
                   </p>
                 </div>
@@ -2256,7 +2167,7 @@ export default function App() {
                 {/* Relación de niños y niñas */}
                 <div>
                   <div className="text-center mb-6">
-                    <h3 className="text-2xl sm:text-3xl font-black text-white">
+                    <h3 className="text-2xl font-black text-white">
                       {t.relacionTitulo}
                     </h3>
                     <p style={{ color: "#A8F0EA" }} className="text-xs sm:text-sm font-semibold mt-1">
@@ -2312,15 +2223,16 @@ export default function App() {
                             <div className="mt-4 pt-3 border-t border-white/10 flex justify-end">
                               <button
                                 type="button"
-                                onClick={() =>
+                                onClick={() => {
+                                  setActividadModal(null);
                                   openRegistroModal(
                                     lang === 'es'
                                       ? "Ser madrina o padrino en el Albergue Las Memorias"
                                       : "Become a godmother or godfather at Albergue Las Memorias",
                                     "",
                                     menor.nombre
-                                  )
-                                }
+                                  );
+                                }}
                                 style={{
                                   borderColor: chipBg,
                                   color: chipBg
@@ -2338,11 +2250,11 @@ export default function App() {
                 </div>
               </div>
             </div>
-          </section>
-        )}
-      </main>
+          )}
+        </div>
+      )}
 
-      {/* Footer (siempre igual en todas las vistas) */}
+      {/* Footer */}
       <footer className="bg-slate-900 text-white py-12 px-6 border-t border-slate-800">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center text-center md:text-left gap-6">
           <div>
@@ -2800,21 +2712,21 @@ export default function App() {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-md p-4 animate-fade-in">
           <button 
             onClick={() => setLightboxIndex(null)}
-            className="absolute top-6 right-6 text-white bg-white/10 hover:bg-white/20 p-3 rounded-full text-xl z-50 transition-colors"
+            className="absolute top-6 right-6 text-white bg-white/10 hover:bg-white/20 p-3 rounded-full text-xl z-50 transition-colors cursor-pointer"
           >
             ✕
           </button>
 
           <button 
             onClick={prevImage}
-            className="absolute left-4 sm:left-8 text-white bg-white/10 hover:bg-white/20 p-4 rounded-full text-2xl z-50 transition-colors"
+            className="absolute left-4 sm:left-8 text-white bg-white/10 hover:bg-white/20 p-4 rounded-full text-2xl z-50 transition-colors cursor-pointer"
           >
             ❮
           </button>
 
           <button 
             onClick={nextImage}
-            className="absolute right-4 sm:right-8 text-white bg-white/10 hover:bg-white/20 p-4 rounded-full text-2xl z-50 transition-colors"
+            className="absolute right-4 sm:right-8 text-white bg-white/10 hover:bg-white/20 p-4 rounded-full text-2xl z-50 transition-colors cursor-pointer"
           >
             ❯
           </button>
@@ -2862,7 +2774,7 @@ export default function App() {
             </p>
             <button 
               onClick={() => setModalOpen(false)}
-              className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-xl transition duration-200"
+              className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-xl transition duration-200 cursor-pointer"
             >
               {t.modalGeneralBtn}
             </button>
