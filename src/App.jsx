@@ -1019,6 +1019,106 @@ export default function App() {
         </div>
       </section>
 
+      {/* 4. Apartado: Otras formas de ayudar */}
+      <section id="otras-formas-de-ayudar" className="py-10 px-6 max-w-6xl mx-auto scroll-mt-24">
+        <div className="bg-white rounded-3xl p-8 sm:p-10 shadow-xl border border-slate-200/80">
+          <div className="text-center max-w-3xl mx-auto mb-10">
+            <span className="text-teal-600 font-bold text-xs sm:text-sm tracking-widest uppercase bg-teal-50 px-3.5 py-1 rounded-full">
+              {t.otrasFormasBadge}
+            </span>
+            <h3 className="text-2xl sm:text-4xl font-black text-slate-900 mt-3 mb-3 tracking-tight">
+              {t.otrasFormasTitulo}
+            </h3>
+            <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
+              {t.otrasFormasDesc}
+            </p>
+            <div className="mt-4 inline-flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm font-semibold text-slate-700 bg-slate-50 px-5 py-2.5 rounded-2xl border border-slate-200/70">
+              <span>{t.bancoLabel}: <strong className="text-slate-900">{t.bancoValor}</strong></span>
+              <span>{t.beneficiarioLabel}: <strong className="text-slate-900">{t.beneficiarioValor}</strong></span>
+            </div>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-6">
+            {/* Cuenta en Pesos Mexicanos */}
+            <div className="bg-slate-50 rounded-2xl p-6 border border-slate-200/80 flex flex-col justify-between">
+              <div>
+                <div className="flex items-center justify-between mb-4">
+                  <h4 className="text-lg font-black text-slate-900">{t.pesosTitulo}</h4>
+                  <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-blue-100 text-blue-700">MXN</span>
+                </div>
+                <div className="space-y-3 text-sm">
+                  <div>
+                    <p className="text-xs font-semibold text-slate-500">{t.numCuentaLabel}</p>
+                    <p className="font-mono font-bold text-slate-900 text-base select-all">0128539812</p>
+                  </div>
+                  <div>
+                    <p className="text-xs font-semibold text-slate-500">{t.clabeLabel}</p>
+                    <p className="font-mono font-bold text-slate-900 text-sm sm:text-base select-all break-all">012028001285398124</p>
+                  </div>
+                </div>
+              </div>
+              <div className="mt-5 pt-3 border-t border-slate-200 text-xs text-slate-500">
+                {t.bancoValor} • {t.beneficiarioValor}
+              </div>
+            </div>
+
+            {/* Cuenta en Dólares */}
+            <div className="bg-slate-50 rounded-2xl p-6 border border-slate-200/80 flex flex-col justify-between">
+              <div>
+                <div className="flex items-center justify-between mb-4">
+                  <h4 className="text-lg font-black text-slate-900">{t.dolaresTitulo}</h4>
+                  <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700">USD</span>
+                </div>
+                <div className="space-y-3 text-sm">
+                  <div>
+                    <p className="text-xs font-semibold text-slate-500">{t.numCuentaLabel}</p>
+                    <p className="font-mono font-bold text-slate-900 text-base select-all">0128539936</p>
+                  </div>
+                  <div>
+                    <p className="text-xs font-semibold text-slate-500">{t.clabeLabel}</p>
+                    <p className="font-mono font-bold text-slate-900 text-sm sm:text-base select-all break-all">012028001285399369</p>
+                  </div>
+                </div>
+              </div>
+              <div className="mt-5 pt-3 border-t border-slate-200 text-xs text-slate-500">
+                {t.bancoValor} • {t.beneficiarioValor}
+              </div>
+            </div>
+
+            {/* Opción PayPal */}
+            <div className="bg-gradient-to-br from-slate-900 to-blue-950 text-white rounded-2xl p-6 flex flex-col justify-between shadow-lg">
+              <div>
+                <div className="flex items-center justify-between mb-4">
+                  <h4 className="text-lg font-black">{t.paypalCardTitulo}</h4>
+                  <span className="text-xl">💳</span>
+                </div>
+                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed mb-3">
+                  {t.paypalCardDesc}
+                </p>
+                <a
+                  href={paypalUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-xs font-mono text-teal-300 hover:underline break-all block"
+                >
+                  {paypalUrl}
+                </a>
+              </div>
+              <div className="mt-6">
+                <a
+                  href={paypalUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full inline-flex items-center justify-center bg-[#0070ba] hover:bg-[#005ea6] text-white font-bold text-sm py-3 px-5 rounded-xl shadow-md transition-colors"
+                >
+                  {t.paypalCardBtn}
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* VENTANA MODAL: Detalles de Albergue Las Memorias */}
       {actividadModal === 'memorias' && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-md p-3 sm:p-6 overflow-y-auto">
@@ -1280,7 +1380,7 @@ export default function App() {
         </div>
       )}
 
-      {/* 4. Sección de 'Quiénes Somos' + Socios Fundadores */}
+      {/* 5. Sección de 'Quiénes Somos' + Socios Fundadores */}
       <section id="quienes-somos" className="py-20 px-6 max-w-7xl mx-auto">
         <div className="text-center max-w-3xl mx-auto mb-16">
           <span className="text-blue-600 font-bold text-sm tracking-widest uppercase bg-blue-50 px-3.5 py-1 rounded-full">{t.quienesBadge}</span>
@@ -1390,7 +1490,7 @@ export default function App() {
         </div>
       </section>
 
-      {/* 5. Sección de 'Nuestros Cuatro Ejes Operativos' */}
+      {/* 6. Sección de 'Nuestros Cuatro Ejes Operativos' */}
       <section id="ejes" className="py-20 bg-slate-100/70 px-6 border-y border-slate-200/60">
         <div className="max-w-7xl mx-auto">
           <div className="text-center max-w-3xl mx-auto mb-16">
@@ -1684,7 +1784,7 @@ export default function App() {
         </div>
       </section>
 
-      {/* 6. Sección de Contacto */}
+      {/* 7. Sección de Contacto */}
       <section id="contacto" className="py-20 px-6 max-w-6xl mx-auto">
         <div className="text-center max-w-3xl mx-auto mb-16">
           <span className="text-blue-600 font-bold text-sm tracking-widest uppercase bg-blue-50 px-3.5 py-1 rounded-full">{t.contactoBadge}</span>
@@ -1761,104 +1861,6 @@ export default function App() {
               >
                 YT
               </a>
-            </div>
-          </div>
-        </div>
-
-        {/* 7. Apartado: Otras formas de ayudar */}
-        <div id="otras-formas-de-ayudar" className="mt-16 bg-white rounded-3xl p-8 sm:p-10 shadow-xl border border-slate-200/80 scroll-mt-24">
-          <div className="text-center max-w-3xl mx-auto mb-10">
-            <span className="text-teal-600 font-bold text-xs sm:text-sm tracking-widest uppercase bg-teal-50 px-3.5 py-1 rounded-full">
-              {t.otrasFormasBadge}
-            </span>
-            <h3 className="text-2xl sm:text-4xl font-black text-slate-900 mt-3 mb-3 tracking-tight">
-              {t.otrasFormasTitulo}
-            </h3>
-            <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-              {t.otrasFormasDesc}
-            </p>
-            <div className="mt-4 inline-flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm font-semibold text-slate-700 bg-slate-50 px-5 py-2.5 rounded-2xl border border-slate-200/70">
-              <span>{t.bancoLabel}: <strong className="text-slate-900">{t.bancoValor}</strong></span>
-              <span>{t.beneficiarioLabel}: <strong className="text-slate-900">{t.beneficiarioValor}</strong></span>
-            </div>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-6">
-            {/* Cuenta en Pesos Mexicanos */}
-            <div className="bg-slate-50 rounded-2xl p-6 border border-slate-200/80 flex flex-col justify-between">
-              <div>
-                <div className="flex items-center justify-between mb-4">
-                  <h4 className="text-lg font-black text-slate-900">{t.pesosTitulo}</h4>
-                  <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-blue-100 text-blue-700">MXN</span>
-                </div>
-                <div className="space-y-3 text-sm">
-                  <div>
-                    <p className="text-xs font-semibold text-slate-500">{t.numCuentaLabel}</p>
-                    <p className="font-mono font-bold text-slate-900 text-base select-all">0128539812</p>
-                  </div>
-                  <div>
-                    <p className="text-xs font-semibold text-slate-500">{t.clabeLabel}</p>
-                    <p className="font-mono font-bold text-slate-900 text-sm sm:text-base select-all break-all">012028001285398124</p>
-                  </div>
-                </div>
-              </div>
-              <div className="mt-5 pt-3 border-t border-slate-200 text-xs text-slate-500">
-                {t.bancoValor} • {t.beneficiarioValor}
-              </div>
-            </div>
-
-            {/* Cuenta en Dólares */}
-            <div className="bg-slate-50 rounded-2xl p-6 border border-slate-200/80 flex flex-col justify-between">
-              <div>
-                <div className="flex items-center justify-between mb-4">
-                  <h4 className="text-lg font-black text-slate-900">{t.dolaresTitulo}</h4>
-                  <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700">USD</span>
-                </div>
-                <div className="space-y-3 text-sm">
-                  <div>
-                    <p className="text-xs font-semibold text-slate-500">{t.numCuentaLabel}</p>
-                    <p className="font-mono font-bold text-slate-900 text-base select-all">0128539936</p>
-                  </div>
-                  <div>
-                    <p className="text-xs font-semibold text-slate-500">{t.clabeLabel}</p>
-                    <p className="font-mono font-bold text-slate-900 text-sm sm:text-base select-all break-all">012028001285399369</p>
-                  </div>
-                </div>
-              </div>
-              <div className="mt-5 pt-3 border-t border-slate-200 text-xs text-slate-500">
-                {t.bancoValor} • {t.beneficiarioValor}
-              </div>
-            </div>
-
-            {/* Opción PayPal */}
-            <div className="bg-gradient-to-br from-slate-900 to-blue-950 text-white rounded-2xl p-6 flex flex-col justify-between shadow-lg">
-              <div>
-                <div className="flex items-center justify-between mb-4">
-                  <h4 className="text-lg font-black">{t.paypalCardTitulo}</h4>
-                  <span className="text-xl">💳</span>
-                </div>
-                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed mb-3">
-                  {t.paypalCardDesc}
-                </p>
-                <a
-                  href={paypalUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-xs font-mono text-teal-300 hover:underline break-all block"
-                >
-                  {paypalUrl}
-                </a>
-              </div>
-              <div className="mt-6">
-                <a
-                  href={paypalUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center bg-[#0070ba] hover:bg-[#005ea6] text-white font-bold text-sm py-3 px-5 rounded-xl shadow-md transition-colors"
-                >
-                  {t.paypalCardBtn}
-                </a>
-              </div>
             </div>
           </div>
         </div>
