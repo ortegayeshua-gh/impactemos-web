@@ -68,30 +68,36 @@ const redesFundadores = {
   ]
 };
 
-function RedSocialIcono({ red }) {
+function RedSocialIcono({ red, className = "w-4 h-4" }) {
   switch (red) {
     case "Facebook":
       return (
-        <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current shrink-0" aria-hidden="true">
+        <svg viewBox="0 0 24 24" className={`${className} fill-current shrink-0`} aria-hidden="true">
           <path d="M13.5 22v-8.2h2.7l.4-3.2h-3.1V8.6c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v2.4H8v3.2h2.7V22h2.8z" />
         </svg>
       );
     case "Instagram":
       return (
-        <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current shrink-0" aria-hidden="true">
+        <svg viewBox="0 0 24 24" className={`${className} fill-current shrink-0`} aria-hidden="true">
           <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25zM12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z" />
         </svg>
       );
     case "TikTok":
       return (
-        <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current shrink-0" aria-hidden="true">
+        <svg viewBox="0 0 24 24" className={`${className} fill-current shrink-0`} aria-hidden="true">
           <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z" />
+        </svg>
+      );
+    case "YouTube":
+      return (
+        <svg viewBox="0 0 24 24" className={`${className} fill-current shrink-0`} aria-hidden="true">
+          <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z" />
         </svg>
       );
     case "WhatsApp":
     default:
       return (
-        <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current shrink-0" aria-hidden="true">
+        <svg viewBox="0 0 24 24" className={`${className} fill-current shrink-0`} aria-hidden="true">
           <path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.96L0 24l6.3-1.65a11.86 11.86 0 0 0 5.76 1.47h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.46-8.44zm-8.45 18.34h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.84 9.84 0 0 1-1.51-5.25c0-5.44 4.43-9.87 9.88-9.87 2.64 0 5.12 1.03 6.98 2.9a9.82 9.82 0 0 1 2.89 6.98c0 5.45-4.43 9.87-9.86 9.87zm5.41-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.89.12.58-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z" />
         </svg>
       );
@@ -1514,21 +1520,22 @@ export default function App() {
               <div>
                 <h4 className="text-2xl font-black text-slate-900 mb-1">Yeshua Guillermo Ortega Durán</h4>
                 <p className="text-sm font-bold text-blue-600 uppercase tracking-wider mb-4">{t.cargoPresidente}</p>
-                <p className="text-slate-600 text-sm leading-relaxed mb-8">
+                <p className="text-slate-600 text-sm leading-relaxed mb-6">
                   {t.bioPresidente}
                 </p>
               </div>
-              <div className="grid grid-cols-2 gap-2.5">
+              <div className="flex justify-center items-center gap-2.5">
                 {redesFundadores.yeshua.map((item) => (
                   <a
                     key={item.red}
                     href={item.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`inline-flex items-center justify-center gap-2 border text-xs sm:text-sm font-bold py-2.5 px-3.5 rounded-xl transition-all duration-200 ${item.estilo}`}
+                    aria-label={`${item.red} - Yeshua Guillermo Ortega Durán`}
+                    title={item.red}
+                    className={`w-10 h-10 inline-flex items-center justify-center border rounded-xl transition-all duration-200 hover:scale-105 ${item.estilo}`}
                   >
-                    <RedSocialIcono red={item.red} />
-                    <span>{item.red}</span>
+                    <RedSocialIcono red={item.red} className="w-4 h-4" />
                   </a>
                 ))}
               </div>
@@ -1546,21 +1553,22 @@ export default function App() {
               <div>
                 <h4 className="text-2xl font-black text-slate-900 mb-1">Kevin Alexander Flores Parra</h4>
                 <p className="text-sm font-bold text-teal-600 uppercase tracking-wider mb-4">{t.cargoSecretario}</p>
-                <p className="text-slate-600 text-sm leading-relaxed mb-8">
+                <p className="text-slate-600 text-sm leading-relaxed mb-6">
                   {t.bioSecretario}
                 </p>
               </div>
-              <div className="grid grid-cols-2 gap-2.5">
+              <div className="flex justify-center items-center gap-2.5">
                 {redesFundadores.kevin.map((item) => (
                   <a
                     key={item.red}
                     href={item.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`inline-flex items-center justify-center gap-2 border text-xs sm:text-sm font-bold py-2.5 px-3.5 rounded-xl transition-all duration-200 ${item.estilo}`}
+                    aria-label={`${item.red} - Kevin Alexander Flores Parra`}
+                    title={item.red}
+                    className={`w-10 h-10 inline-flex items-center justify-center border rounded-xl transition-all duration-200 hover:scale-105 ${item.estilo}`}
                   >
-                    <RedSocialIcono red={item.red} />
-                    <span>{item.red}</span>
+                    <RedSocialIcono red={item.red} className="w-4 h-4" />
                   </a>
                 ))}
               </div>
@@ -1894,7 +1902,7 @@ export default function App() {
             </p>
           </div>
 
-          {/* Tarjeta de Redes Sociales con Iconos / Botones Oficiales */}
+          {/* Tarjeta de Redes Sociales con Iconos de cada red */}
           <div className="bg-white p-8 rounded-3xl shadow-xl border border-slate-100 text-center hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
             <div>
               <div className="w-16 h-16 rounded-2xl bg-pink-50 text-pink-600 flex items-center justify-center text-3xl mx-auto mb-4 shadow-xs">
@@ -1909,36 +1917,40 @@ export default function App() {
                 target="_blank" 
                 rel="noopener noreferrer"
                 aria-label="Instagram"
-                className="w-11 h-11 rounded-xl bg-gradient-to-tr from-amber-500 via-rose-500 to-purple-600 text-white flex items-center justify-center shadow-md hover:scale-110 transition-transform duration-200 text-lg font-bold"
+                title="Instagram"
+                className="w-11 h-11 rounded-xl bg-gradient-to-tr from-amber-500 via-rose-500 to-purple-600 text-white flex items-center justify-center shadow-md hover:scale-110 transition-transform duration-200"
               >
-                IG
+                <RedSocialIcono red="Instagram" className="w-5 h-5" />
               </a>
               <a 
                 href="https://www.facebook.com/impactemosmx" 
                 target="_blank" 
                 rel="noopener noreferrer"
                 aria-label="Facebook"
-                className="w-11 h-11 rounded-xl bg-blue-600 text-white flex items-center justify-center shadow-md hover:scale-110 transition-transform duration-200 text-lg font-bold"
+                title="Facebook"
+                className="w-11 h-11 rounded-xl bg-blue-600 text-white flex items-center justify-center shadow-md hover:scale-110 transition-transform duration-200"
               >
-                FB
+                <RedSocialIcono red="Facebook" className="w-5 h-5" />
               </a>
               <a 
                 href="https://www.tiktok.com/@impactemosmx" 
                 target="_blank" 
                 rel="noopener noreferrer"
                 aria-label="TikTok"
-                className="w-11 h-11 rounded-xl bg-slate-900 text-white flex items-center justify-center shadow-md hover:scale-110 transition-transform duration-200 text-sm font-black"
+                title="TikTok"
+                className="w-11 h-11 rounded-xl bg-slate-900 text-white flex items-center justify-center shadow-md hover:scale-110 transition-transform duration-200"
               >
-                TT
+                <RedSocialIcono red="TikTok" className="w-5 h-5" />
               </a>
               <a 
                 href="https://www.youtube.com/@impactemosmx" 
                 target="_blank" 
                 rel="noopener noreferrer"
                 aria-label="YouTube"
-                className="w-11 h-11 rounded-xl bg-red-600 text-white flex items-center justify-center shadow-md hover:scale-110 transition-transform duration-200 text-sm font-black"
+                title="YouTube"
+                className="w-11 h-11 rounded-xl bg-red-600 text-white flex items-center justify-center shadow-md hover:scale-110 transition-transform duration-200"
               >
-                YT
+                <RedSocialIcono red="YouTube" className="w-5 h-5" />
               </a>
             </div>
           </div>
