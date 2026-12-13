@@ -8,13 +8,6 @@ import logoCorazon from './assets/corazon.png';
 import fotoYeshua from './assets/yeshua.png';
 import fotoKevin from './assets/kevin.png';
 
-// Importación de las 5 imágenes
-import imgRelleno1 from './assets/RellenoSanitario2026-1.avif';
-import imgRelleno2 from './assets/RellenoSanitario2026-2.avif';
-import imgRelleno3 from './assets/RellenoSanitario2026-3.avif';
-import imgRelleno4 from './assets/RellenoSanitario2026-4.avif';
-import imgRelleno5 from './assets/RellenoSanitario2026-5.avif';
-
 // Enlace oficial de WhatsApp con mensaje predeterminado
 const whatsappUrl = "https://api.whatsapp.com/send?phone=+526644910531&text=Hola%20Kevin,%20quiero%20sumarme%20a%20la%20siguiente%20actividad.%20%F0%9F%92%99%20%C2%BFComo%20puedo%20ayudar%3F%20%E2%9C%A8";
 
@@ -27,8 +20,7 @@ const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyrUJRtqUii7H
 // Clave de almacenamiento local para conservar menores ya apadrinados
 const STORAGE_KEY_APADRINADOS = "impactemosmx_menores_apadrinados_v1";
 
-// Fechas objetivo (Hora de Tijuana PST -08:00)
-const TARGET_DATE_RELLENO = new Date('2026-12-12T10:00:00-08:00').getTime();
+// Fecha objetivo (Hora de Tijuana PST -08:00)
 const TARGET_DATE_MEMORIAS = new Date('2026-12-20T12:00:00-08:00').getTime();
 
 // Relación de los 21 niños y niñas del Albergue Las Memorias
@@ -56,42 +48,7 @@ const menoresAlbergue = [
   { nombre: "Celeste Cuadros", tipo: "NIÑA", edadEs: "10 años", edadEn: "10 years old", ropaEs: "S", ropaEn: "S", calzadoEs: "5 mexicano", calzadoEn: "5 MX" }
 ];
 
-// Historias emotivas asociadas a cada fotografía
-const galeriaHistorias = [
-  {
-    img: imgRelleno1,
-    titulo: "El brillo de una sonrisa",
-    historiaEs: "A pesar de las dificultades cotidianas en el entorno del basurero municipal, la niñez guarda una ilusión inquebrantable. Cada pequeña visita y cada detalle logran encender sonrisas genuinas que nos recuerdan la importancia de estar presentes.",
-    historiaEn: "Despite everyday hardships around the municipal dump, children hold onto an unbreakable hope. Every small visit and every gesture sparks genuine smiles that remind us of the importance of showing up."
-  },
-  {
-    img: imgRelleno2,
-    titulo: "Fuerza y amor maternal",
-    historiaEs: "Madres valientes que todos los días sostienen a sus familias con el corazón por delante. Su esfuerzo diario es un testimonio de amor incondicional y de la lucha constante por un futuro mejor para sus hijos.",
-    historiaEn: "Brave mothers who support their families every single day leading with their hearts. Their daily effort is a testament to unconditional love and a constant struggle for a better future for their children."
-  },
-  {
-    img: imgRelleno3,
-    titulo: "Comunidad unida por la esperanza",
-    historiaEs: "Cuando nos unimos como sociedad, rompemos barreras y llevamos calor humano a donde más se necesita. Esta jornada representa un puente de solidaridad y apoyo mutuo para toda la comunidad.",
-    historiaEn: "When we come together as a society, we break barriers and bring human warmth where it is needed most. This outreach day represents a bridge of solidarity and mutual support for the entire community."
-  },
-  {
-    img: imgRelleno4,
-    titulo: "Pequeños pasos, grandes sueños",
-    historiaEs: "Niñas y niños con aspiraciones infinitas que merecen oportunidades, educación y momentos de sano esparcimiento. Apoyarlos hoy es sembrar la semilla de un mañana lleno de posibilidades.",
-    historiaEn: "Children with boundless aspirations who deserve opportunities, education, and moments of healthy recreation. Supporting them today plants the seed for a tomorrow full of possibilities."
-  },
-  {
-    img: imgRelleno5,
-    titulo: "Guardianes fieles en la adversidad",
-    historiaEs: "En medio del entorno difícil del relleno sanitario, los perritos de la zona sobreviven compartiendo la misma vulnerabilidad. A través de Zoolidario México, les llevamos alimento, cuidado y esperanza, reconociendo su lealtad incondicional y dándoles una voz de protección.",
-    historiaEn: "Amidst the difficult environment of the landfill, local dogs survive sharing the same vulnerability. Through Zoolidario México, we bring them food, care, and hope, honoring their unconditional loyalty and giving them a voice of protection."
-  }
-];
-
 const opcionesActividadEs = [
-  "Llevemos Esperanza al Relleno Sanitario de Tijuana (12 de Diciembre 2026)",
   "Ser madrina o padrino en el Albergue Las Memorias",
   "Voluntariado general / Próximas actividades",
   "Juntos Somos Más",
@@ -102,7 +59,6 @@ const opcionesActividadEs = [
 ];
 
 const opcionesActividadEn = [
-  "Llevemos Esperanza al Relleno Sanitario de Tijuana (12 de Diciembre 2026)",
   "Become a godmother or godfather at Albergue Las Memorias",
   "General volunteering / Upcoming activities",
   "Juntos Somos Más",
@@ -229,37 +185,14 @@ const translations = {
     // Encabezado de Próximas Actividades en pantalla principal
     proximasBadge: "Agenda Solidaria",
     proximasTitulo: "Próximas Actividades",
-    proximasSub: "Presiona sobre el nombre de cualquier actividad para abrir su ventana con todos los detalles, galería y registro.",
+    proximasSub: "Presiona sobre el nombre de la actividad para abrir su ventana con todos los detalles y registro.",
     abrirVentanaLabel: "Abrir detalles de la actividad",
 
-    jornadaBadge: "Sábado 12 de Diciembre de 2026 • 10:00 AM",
-    jornadaTituloPrefijo: "Llevemos",
-    jornadaTituloCursiva: "Esperanza",
-    jornadaTituloSufijo: "al Relleno Sanitario de Tijuana",
-    jornadaDesc: "Hay familias, niñas, niños y perritos viviendo en situación vulnerable en el basurero municipal de Tijuana que necesitan de nuestro apoyo. Súmate con tu donativo en especie, aportación económica o participando como voluntario.",
-    jornadaFinalizado: "🌟 ¡Hoy es el gran día! Unidos estamos haciendo el cambio en el relleno sanitario.",
     faltanLabel: "⏳ Faltan:",
     diasLabel: "Días",
     horasLabel: "Horas",
     minutosLabel: "Minutos",
     segundosLabel: "Segundos",
-    cuentaPiePrefix: "...para que",
-    cuentaPieResaltado: "unidos hagamos el cambio",
-    cuentaPieSuffix: "en el relleno sanitario 💙",
-    galeriaAyuda: "Haz clic en cualquier imagen para conocer su historia y verla en grande",
-    verHistoria: "🔍 Ver historia",
-    colectaTitulo: "📦 ¿Qué puedes donar para esta colecta?",
-    donarAlimentosLabel: "Alimentos:",
-    donarAlimentosDesc: "No perecederos y agua embotellada.",
-    donarRopaLabel: "Ropa y abrigo:",
-    donarRopaDesc: "Ropa en buen estado, cobijas y calzado.",
-    donarJuguetesLabel: "Juguetes:",
-    donarJuguetesDesc: "Nuevos o en buen estado para la niñez.",
-    donarAnimalLabel: "Bienestar animal:",
-    donarAnimalDesc: "Alimento para perritos y artículos de higiene.",
-    btnVoluntario: "📝 Regístrate como Voluntario",
-    btnPaypal: "💳 Dona a través de PayPal",
-    btnKevin: "💬 Mensaje a Kevin (Donación en Especie)",
 
     // Sección Albergue Las Memorias
     memoriasTagSuperior: "Actividad Solidaria • Apadrinamiento",
@@ -293,7 +226,7 @@ const translations = {
     misionDesc: "Mejorar la vida de las personas que más lo necesitan mediante acciones reales de ayuda, educación, protección del medio ambiente y bienestar animal, uniendo a la comunidad para lograr un cambio positivo.",
     misionPie: "Plan Operativo",
     visionTitulo: "Nuestra Visión",
-    visionDesc: "Ser una organización que inspire confianza y logre un impacto real en México, promoviendo la solidaridad, la unión y la participación de todos para construir a una mejor sociedad.",
+    visionDesc: "Ser una organización que inspire confianza y logre un impacto real en México, promoviendo la solidaridad, la unión y la participación de todos para construir una mejor sociedad.",
     visionPie: "Baja California, México",
     liderazgoBadge: "Liderazgo",
     liderazgoTitulo: "Consejo Directivo y Socios Fundadores",
@@ -427,9 +360,6 @@ const translations = {
     btnCancelar: "Cancelar",
     btnEnviando: "Enviando registro...",
     btnEnviarRegistro: "✅ Enviar mi registro",
-    lightboxBadge: "Historia de Vida • Relleno Sanitario",
-    lightboxContador: (actual, total) => `Imagen ${actual} de ${total}`,
-    lightboxApoyar: "💬 Apoyar esta causa",
     modalGeneralDesc: "Gracias por tu interés en Impactemos México A.C. Nos pondremos en contacto contigo muy pronto.",
     modalGeneralBtn: "Entendido"
   },
@@ -449,37 +379,14 @@ const translations = {
     // Encabezado de Próximas Actividades en pantalla principal
     proximasBadge: "Outreach Schedule",
     proximasTitulo: "Upcoming Activities",
-    proximasSub: "Click on any activity name to open its window with full details, gallery, and registration.",
+    proximasSub: "Click on the activity name to open its window with full details and registration.",
     abrirVentanaLabel: "Open activity details window",
 
-    jornadaBadge: "Saturday, December 12, 2026 • 10:00 AM",
-    jornadaTituloPrefijo: "Llevemos",
-    jornadaTituloCursiva: "Esperanza",
-    jornadaTituloSufijo: "al Relleno Sanitario de Tijuana",
-    jornadaDesc: "There are families, children, and dogs living in vulnerable conditions at Tijuana's municipal dump who need our support. Join us with an in-kind donation, financial contribution, or by volunteering.",
-    jornadaFinalizado: "🌟 Today is the big day! Together we are making a difference at the landfill.",
     faltanLabel: "⏳ Time remaining:",
     diasLabel: "Days",
     horasLabel: "Hours",
     minutosLabel: "Minutes",
     segundosLabel: "Seconds",
-    cuentaPiePrefix: "...until we",
-    cuentaPieResaltado: "make the change together",
-    cuentaPieSuffix: "at the landfill 💙",
-    galeriaAyuda: "Click any photo to read its story and view it larger",
-    verHistoria: "🔍 View story",
-    colectaTitulo: "📦 What can you donate for this drive?",
-    donarAlimentosLabel: "Food:",
-    donarAlimentosDesc: "Non-perishable items and bottled water.",
-    donarRopaLabel: "Clothing & warmth:",
-    donarRopaDesc: "Gently used clothes, blankets, and footwear.",
-    donarJuguetesLabel: "Toys:",
-    donarJuguetesDesc: "New or gently used toys for children.",
-    donarAnimalLabel: "Animal welfare:",
-    donarAnimalDesc: "Dog food and hygiene supplies.",
-    btnVoluntario: "📝 Register as a Volunteer",
-    btnPaypal: "💳 Donate via PayPal",
-    btnKevin: "💬 Message Kevin (In-Kind Donation)",
 
     // Sección Albergue Las Memorias
     memoriasTagSuperior: "Solidarity Event • Sponsorship",
@@ -647,9 +554,6 @@ const translations = {
     btnCancelar: "Cancel",
     btnEnviando: "Sending registration...",
     btnEnviarRegistro: "✅ Submit my registration",
-    lightboxBadge: "Life Story • Landfill Outreach",
-    lightboxContador: (actual, total) => `Photo ${actual} of ${total}`,
-    lightboxApoyar: "💬 Support this cause",
     modalGeneralDesc: "Thank you for your interest in Impactemos México A.C. We will get in touch with you very soon.",
     modalGeneralBtn: "Got it"
   }
@@ -663,7 +567,7 @@ export default function App() {
   const [modalTitle, setModalTitle] = useState('');
   const [activeTab, setActiveTab] = useState('todos');
 
-  // Ventana modal de actividad seleccionada ('relleno' | 'memorias' | null)
+  // Ventana modal de actividad seleccionada ('memorias' | null)
   const [actividadModal, setActividadModal] = useState(null);
 
   // Nombres de niños/niñas ya registrados para apadrinar (oculta su botón automáticamente)
@@ -676,9 +580,6 @@ export default function App() {
     }
   });
 
-  // Estado para la galería interactiva en pantalla completa (Lightbox)
-  const [lightboxIndex, setLightboxIndex] = useState(null);
-
   // Estados para el modal de formulario de registro / voluntariado
   const [registroModalOpen, setRegistroModalOpen] = useState(false);
   const [formData, setFormData] = useState(initialFormState);
@@ -686,8 +587,7 @@ export default function App() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitSuccess, setSubmitSuccess] = useState(false);
 
-  // Cuentas regresivas automatizadas
-  const [timeLeftRelleno, setTimeLeftRelleno] = useState(() => calcularTiempoRestante(TARGET_DATE_RELLENO));
+  // Cuenta regresiva automatizada
   const [timeLeftMemorias, setTimeLeftMemorias] = useState(() => calcularTiempoRestante(TARGET_DATE_MEMORIAS));
 
   useEffect(() => {
@@ -700,7 +600,6 @@ export default function App() {
 
   useEffect(() => {
     const timer = setInterval(() => {
-      setTimeLeftRelleno(calcularTiempoRestante(TARGET_DATE_RELLENO));
       setTimeLeftMemorias(calcularTiempoRestante(TARGET_DATE_MEMORIAS));
     }, 1000);
 
@@ -902,24 +801,12 @@ export default function App() {
     }
   };
 
-  const nextImage = () => {
-    setLightboxIndex((prev) => (prev + 1) % galeriaHistorias.length);
-  };
-
-  const prevImage = () => {
-    setLightboxIndex((prev) => (prev - 1 + galeriaHistorias.length) % galeriaHistorias.length);
-  };
-
-  // Funcionalidad de teclado (Flechas izq/der y tecla ESC)
+  // Funcionalidad de teclado (tecla ESC)
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') {
         if (registroModalOpen) {
           closeRegistroModal();
-          return;
-        }
-        if (lightboxIndex !== null) {
-          setLightboxIndex(null);
           return;
         }
         if (actividadModal !== null) {
@@ -931,16 +818,10 @@ export default function App() {
           return;
         }
       }
-      if (lightboxIndex === null) return;
-      if (e.key === 'ArrowRight') {
-        nextImage();
-      } else if (e.key === 'ArrowLeft') {
-        prevImage();
-      }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [lightboxIndex, registroModalOpen, actividadModal, modalOpen]);
+  }, [registroModalOpen, actividadModal, modalOpen]);
 
   const opcionesActividadActuales = lang === 'es' ? opcionesActividadEs : opcionesActividadEn;
   const esOpcionOtraSeleccionada = formData.actividad === "Otra" || formData.actividad === "Other";
@@ -1033,7 +914,7 @@ export default function App() {
         </div>
       </section>
 
-      {/* 3. SECCIÓN PRINCIPAL: Próximas Actividades (Solo cuadros compactos; al presionar el nombre se abre su ventana modal) */}
+      {/* 3. SECCIÓN PRINCIPAL: Próximas Actividades */}
       <section id="proxima-actividad" className="py-20 px-6 max-w-7xl mx-auto">
         <div className="text-center max-w-3xl mx-auto mb-12">
           <span className="text-teal-600 font-bold text-sm tracking-widest uppercase bg-teal-50 px-3.5 py-1 rounded-full">
@@ -1047,84 +928,8 @@ export default function App() {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-8">
-          {/* Cuadro 1: Relleno Sanitario */}
-          <div className="bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 text-white rounded-3xl p-8 sm:p-10 shadow-2xl border border-teal-400/25 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1">
-            <div>
-              <span className="inline-block bg-teal-500/20 border border-teal-400/30 text-teal-300 text-xs font-bold px-3.5 py-1 rounded-full uppercase tracking-wider mb-5">
-                {t.jornadaBadge}
-              </span>
-
-              <button
-                type="button"
-                onClick={() => setActividadModal('relleno')}
-                aria-label={t.abrirVentanaLabel}
-                className="text-left group cursor-pointer block w-full"
-              >
-                <h3 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight text-white group-hover:text-teal-300 transition-colors underline decoration-teal-400/40 underline-offset-4">
-                  {t.jornadaTituloPrefijo}{" "}
-                  <span
-                    style={{
-                      fontFamily: "'Great Vibes', cursive",
-                      color: "#F2C14E"
-                    }}
-                    className="text-4xl sm:text-6xl font-normal px-1.5 inline-block align-middle"
-                  >
-                    {t.jornadaTituloCursiva}
-                  </span>{" "}
-                  {t.jornadaTituloSufijo}
-                </h3>
-              </button>
-            </div>
-
-            <div className="mt-8 pt-6 border-t border-white/10">
-              {timeLeftRelleno.finalizado ? (
-                <p className="text-base font-black text-teal-300">{t.jornadaFinalizado}</p>
-              ) : (
-                <>
-                  <p className="text-xs font-bold text-teal-300 uppercase tracking-widest mb-3">
-                    {t.faltanLabel}
-                  </p>
-                  <div className="grid grid-cols-4 gap-2.5">
-                    <div className="bg-slate-950/60 border border-white/10 rounded-xl py-2.5 px-2 text-center">
-                      <span className="text-xl sm:text-2xl font-black text-white tabular-nums block">
-                        {String(timeLeftRelleno.dias).padStart(2, '0')}
-                      </span>
-                      <span className="text-[10px] font-semibold text-teal-300 uppercase tracking-wider">
-                        {t.diasLabel}
-                      </span>
-                    </div>
-                    <div className="bg-slate-950/60 border border-white/10 rounded-xl py-2.5 px-2 text-center">
-                      <span className="text-xl sm:text-2xl font-black text-white tabular-nums block">
-                        {String(timeLeftRelleno.horas).padStart(2, '0')}
-                      </span>
-                      <span className="text-[10px] font-semibold text-teal-300 uppercase tracking-wider">
-                        {t.horasLabel}
-                      </span>
-                    </div>
-                    <div className="bg-slate-950/60 border border-white/10 rounded-xl py-2.5 px-2 text-center">
-                      <span className="text-xl sm:text-2xl font-black text-white tabular-nums block">
-                        {String(timeLeftRelleno.minutos).padStart(2, '0')}
-                      </span>
-                      <span className="text-[10px] font-semibold text-teal-300 uppercase tracking-wider">
-                        {t.minutosLabel}
-                      </span>
-                    </div>
-                    <div className="bg-slate-950/60 border border-white/10 rounded-xl py-2.5 px-2 text-center">
-                      <span className="text-xl sm:text-2xl font-black text-teal-400 tabular-nums block">
-                        {String(timeLeftRelleno.segundos).padStart(2, '0')}
-                      </span>
-                      <span className="text-[10px] font-semibold text-teal-300 uppercase tracking-wider">
-                        {t.segundosLabel}
-                      </span>
-                    </div>
-                  </div>
-                </>
-              )}
-            </div>
-          </div>
-
-          {/* Cuadro 2: Albergue Las Memorias */}
+        <div className="max-w-3xl mx-auto">
+          {/* Cuadro: Albergue Las Memorias */}
           <div
             style={{
               background: "linear-gradient(135deg, #0B1131 0%, #141E52 50%, #1C276F 100%)"
@@ -1213,171 +1018,6 @@ export default function App() {
           </div>
         </div>
       </section>
-
-      {/* VENTANA MODAL: Detalles de Relleno Sanitario */}
-      {actividadModal === 'relleno' && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-md p-3 sm:p-6 overflow-y-auto">
-          <div className="bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 text-white rounded-3xl max-w-5xl w-full max-h-[92vh] flex flex-col shadow-2xl border border-teal-400/30 overflow-hidden my-auto">
-            <div className="px-6 sm:px-8 py-5 flex items-start justify-between gap-4 border-b border-white/10 bg-slate-950/40">
-              <div>
-                <span className="inline-block bg-teal-500/20 border border-teal-400/30 text-teal-300 text-xs font-bold px-3.5 py-1 rounded-full uppercase tracking-wider mb-2">
-                  {t.jornadaBadge}
-                </span>
-                <h3 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight text-white">
-                  {t.jornadaTituloPrefijo}{" "}
-                  <span
-                    style={{
-                      fontFamily: "'Great Vibes', cursive",
-                      color: "#F2C14E"
-                    }}
-                    className="text-4xl sm:text-6xl font-normal px-1.5 inline-block align-middle"
-                  >
-                    {t.jornadaTituloCursiva}
-                  </span>{" "}
-                  {t.jornadaTituloSufijo}
-                </h3>
-              </div>
-              <button
-                type="button"
-                onClick={() => setActividadModal(null)}
-                aria-label="Cerrar ventana"
-                className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center text-lg font-bold transition-colors shrink-0 cursor-pointer"
-              >
-                ✕
-              </button>
-            </div>
-
-            <div className="p-6 sm:p-8 overflow-y-auto space-y-8 text-center">
-              <p className="text-slate-300 text-base sm:text-lg leading-relaxed font-light max-w-3xl mx-auto">
-                {t.jornadaDesc}
-              </p>
-
-              {/* Cuenta regresiva */}
-              <div className="bg-white/5 backdrop-blur-md border border-teal-400/25 rounded-2xl p-6 max-w-2xl mx-auto shadow-xl">
-                {timeLeftRelleno.finalizado ? (
-                  <p className="text-xl sm:text-2xl font-black text-teal-300">
-                    {t.jornadaFinalizado}
-                  </p>
-                ) : (
-                  <>
-                    <p className="text-xs sm:text-sm font-bold text-teal-300 uppercase tracking-widest mb-4">
-                      {t.faltanLabel}
-                    </p>
-                    <div className="grid grid-cols-4 gap-3 sm:gap-5 mb-4">
-                      <div className="bg-slate-950/60 border border-white/10 rounded-2xl py-3 px-2 flex flex-col items-center justify-center">
-                        <span className="text-2xl sm:text-3xl font-black text-white tabular-nums">
-                          {String(timeLeftRelleno.dias).padStart(2, '0')}
-                        </span>
-                        <span className="text-[10px] sm:text-xs font-semibold text-teal-300 uppercase tracking-wider mt-1">
-                          {t.diasLabel}
-                        </span>
-                      </div>
-                      <div className="bg-slate-950/60 border border-white/10 rounded-2xl py-3 px-2 flex flex-col items-center justify-center">
-                        <span className="text-2xl sm:text-3xl font-black text-white tabular-nums">
-                          {String(timeLeftRelleno.horas).padStart(2, '0')}
-                        </span>
-                        <span className="text-[10px] sm:text-xs font-semibold text-teal-300 uppercase tracking-wider mt-1">
-                          {t.horasLabel}
-                        </span>
-                      </div>
-                      <div className="bg-slate-950/60 border border-white/10 rounded-2xl py-3 px-2 flex flex-col items-center justify-center">
-                        <span className="text-2xl sm:text-3xl font-black text-white tabular-nums">
-                          {String(timeLeftRelleno.minutos).padStart(2, '0')}
-                        </span>
-                        <span className="text-[10px] sm:text-xs font-semibold text-teal-300 uppercase tracking-wider mt-1">
-                          {t.minutosLabel}
-                        </span>
-                      </div>
-                      <div className="bg-slate-950/60 border border-white/10 rounded-2xl py-3 px-2 flex flex-col items-center justify-center">
-                        <span className="text-2xl sm:text-3xl font-black text-teal-400 tabular-nums">
-                          {String(timeLeftRelleno.segundos).padStart(2, '0')}
-                        </span>
-                        <span className="text-[10px] sm:text-xs font-semibold text-teal-300 uppercase tracking-wider mt-1">
-                          {t.segundosLabel}
-                        </span>
-                      </div>
-                    </div>
-                    <p className="text-sm font-medium text-slate-200">
-                      {t.cuentaPiePrefix} <span className="text-teal-300 font-bold">{t.cuentaPieResaltado}</span> {t.cuentaPieSuffix}
-                    </p>
-                  </>
-                )}
-              </div>
-
-              {/* Galería de Imágenes Grandes */}
-              <div className="text-left">
-                <p className="text-xs font-semibold text-teal-300 uppercase tracking-widest text-center mb-4">{t.galeriaAyuda}</p>
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-                  {galeriaHistorias.map((item, idx) => (
-                    <div 
-                      key={idx} 
-                      onClick={() => setLightboxIndex(idx)}
-                      className="group relative overflow-hidden rounded-2xl shadow-xl h-44 bg-slate-800 border-2 border-white/20 cursor-pointer transform transition-all duration-300 hover:-translate-y-1 hover:border-teal-400"
-                    >
-                      <img src={item.img} alt={item.titulo} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy" />
-                      <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent flex items-end p-3">
-                        <span className="text-xs font-bold text-white group-hover:text-teal-300 transition-colors">{t.verHistoria}</span>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Listado de colecta */}
-              <div className="bg-white/10 backdrop-blur-md rounded-2xl p-6 text-left max-w-2xl mx-auto border border-white/10">
-                <h4 className="text-xl font-bold text-teal-300 mb-5 text-center">{t.colectaTitulo}</h4>
-                <ul className="grid sm:grid-cols-2 gap-4 text-sm text-slate-200">
-                  <li className="flex items-start space-x-3">
-                    <span className="text-xl">🥫</span>
-                    <span><strong>{t.donarAlimentosLabel}</strong> {t.donarAlimentosDesc}</span>
-                  </li>
-                  <li className="flex items-start space-x-3">
-                    <span className="text-xl">🧥</span>
-                    <span><strong>{t.donarRopaLabel}</strong> {t.donarRopaDesc}</span>
-                  </li>
-                  <li className="flex items-start space-x-3">
-                    <span className="text-xl">🧸</span>
-                    <span><strong>{t.donarJuguetesLabel}</strong> {t.donarJuguetesDesc}</span>
-                  </li>
-                  <li className="flex items-start space-x-3">
-                    <span className="text-xl">🐶</span>
-                    <span><strong>{t.donarAnimalLabel}</strong> {t.donarAnimalDesc}</span>
-                  </li>
-                </ul>
-              </div>
-
-              {/* Botones de Acción */}
-              <div className="flex flex-wrap justify-center gap-4 pt-2">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setActividadModal(null);
-                    openRegistroModal("Llevemos Esperanza al Relleno Sanitario de Tijuana (12 de Diciembre 2026)");
-                  }}
-                  className="bg-blue-600 hover:bg-blue-700 text-white font-bold px-6 py-3.5 rounded-2xl shadow-lg transition-all duration-300 text-sm flex items-center space-x-2 cursor-pointer"
-                >
-                  <span>{t.btnVoluntario}</span>
-                </button>
-                <a 
-                  href="#otras-formas-de-ayudar"
-                  onClick={() => setActividadModal(null)}
-                  className="bg-[#0070ba] hover:bg-[#005ea6] text-white font-bold px-6 py-3.5 rounded-2xl shadow-lg shadow-[#0070ba]/30 transition-all duration-300 text-sm flex items-center space-x-2"
-                >
-                  <span>{t.btnPaypal}</span>
-                </a>
-                <a 
-                  href={whatsappUrl} 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-6 py-3.5 rounded-2xl shadow-lg transition-all duration-300 text-sm flex items-center space-x-2"
-                >
-                  <span>{t.btnKevin}</span>
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
 
       {/* VENTANA MODAL: Detalles de Albergue Las Memorias */}
       {actividadModal === 'memorias' && (
@@ -2674,64 +2314,6 @@ export default function App() {
                   </div>
                 </form>
               )}
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* MODAL LIGHTBOX DE GALERÍA */}
-      {lightboxIndex !== null && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-md p-4 animate-fade-in">
-          {/* Botón Cerrar (X) */}
-          <button 
-            onClick={() => setLightboxIndex(null)}
-            className="absolute top-6 right-6 text-white bg-white/10 hover:bg-white/20 p-3 rounded-full text-xl z-50 transition-colors"
-          >
-            ✕
-          </button>
-
-          {/* Botón Anterior */}
-          <button 
-            onClick={prevImage}
-            className="absolute left-4 sm:left-8 text-white bg-white/10 hover:bg-white/20 p-4 rounded-full text-2xl z-50 transition-colors"
-          >
-            ❮
-          </button>
-
-          {/* Botón Siguiente */}
-          <button 
-            onClick={nextImage}
-            className="absolute right-4 sm:right-8 text-white bg-white/10 hover:bg-white/20 p-4 rounded-full text-2xl z-50 transition-colors"
-          >
-            ❯
-          </button>
-
-          {/* Contenedor Grande y Ajustado */}
-          <div className="bg-slate-900 border border-white/10 rounded-3xl max-w-6xl w-full max-h-[92vh] overflow-hidden grid md:grid-cols-2 shadow-2xl text-white">
-            <div className="h-80 md:h-[650px] bg-black flex items-center justify-center p-4">
-              <img 
-                src={galeriaHistorias[lightboxIndex].img} 
-                alt={galeriaHistorias[lightboxIndex].titulo} 
-                className="w-full h-full object-cover rounded-2xl shadow-inner"
-              />
-            </div>
-            <div className="p-8 sm:p-12 flex flex-col justify-center">
-              <span className="text-teal-400 text-xs font-bold uppercase tracking-widest mb-3">{t.lightboxBadge}</span>
-              <h3 className="text-3xl sm:text-4xl font-black mb-6">{galeriaHistorias[lightboxIndex].titulo}</h3>
-              <p className="text-slate-300 text-base sm:text-lg leading-relaxed font-light mb-8">
-                "{lang === 'es' ? galeriaHistorias[lightboxIndex].historiaEs : galeriaHistorias[lightboxIndex].historiaEn}"
-              </p>
-              <div className="pt-6 border-t border-white/10 flex items-center justify-between">
-                <span className="text-xs text-slate-400">{t.lightboxContador(lightboxIndex + 1, galeriaHistorias.length)}</span>
-                <a 
-                  href={whatsappUrl} 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="bg-teal-500 hover:bg-teal-600 text-slate-950 font-bold text-sm px-5 py-3 rounded-xl transition-colors shadow-lg"
-                >
-                  {t.lightboxApoyar}
-                </a>
-              </div>
             </div>
           </div>
         </div>
