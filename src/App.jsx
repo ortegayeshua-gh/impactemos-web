@@ -8,9 +8,6 @@ import logoCorazon from './assets/corazon.png';
 import fotoYeshua from './assets/yeshua.png';
 import fotoKevin from './assets/kevin.png';
 
-// Enlace oficial de WhatsApp con mensaje predeterminado
-const whatsappUrl = "https://api.whatsapp.com/send?phone=+526644910531&text=Hola%20Kevin,%20quiero%20sumarme%20a%20la%20siguiente%20actividad.%20%F0%9F%92%99%20%C2%BFComo%20puedo%20ayudar%3F%20%E2%9C%A8";
-
 // Enlace oficial de PayPal
 const paypalUrl = "https://www.paypal.com/paypalme/impactemosmx";
 
@@ -22,6 +19,84 @@ const STORAGE_KEY_APADRINADOS = "impactemosmx_menores_apadrinados_v1";
 
 // Fecha objetivo (Hora de Tijuana PST -08:00)
 const TARGET_DATE_MEMORIAS = new Date('2026-12-20T12:00:00-08:00').getTime();
+
+// Enlaces oficiales de redes sociales y WhatsApp de los socios fundadores
+const redesFundadores = {
+  yeshua: [
+    {
+      red: "Facebook",
+      url: "https://www.facebook.com/OrtegaYeshua",
+      estilo: "bg-blue-50 hover:bg-blue-600 text-blue-700 hover:text-white border-blue-200 hover:border-blue-600"
+    },
+    {
+      red: "Instagram",
+      url: "https://www.instagram.com/ortegayeshua",
+      estilo: "bg-pink-50 hover:bg-gradient-to-tr hover:from-amber-500 hover:via-rose-500 hover:to-purple-600 text-pink-700 hover:text-white border-pink-200 hover:border-transparent"
+    },
+    {
+      red: "TikTok",
+      url: "https://www.tiktok.com/@ortegayeshua",
+      estilo: "bg-slate-100 hover:bg-slate-900 text-slate-800 hover:text-white border-slate-200 hover:border-slate-900"
+    },
+    {
+      red: "WhatsApp",
+      url: "https://api.whatsapp.com/send?phone=526644444456",
+      estilo: "bg-emerald-50 hover:bg-emerald-600 text-emerald-700 hover:text-white border-emerald-200 hover:border-emerald-600"
+    }
+  ],
+  kevin: [
+    {
+      red: "Facebook",
+      url: "https://www.facebook.com/Kevinfloresparra.mx",
+      estilo: "bg-blue-50 hover:bg-blue-600 text-blue-700 hover:text-white border-blue-200 hover:border-blue-600"
+    },
+    {
+      red: "Instagram",
+      url: "https://www.instagram.com/kevinparra.mx/",
+      estilo: "bg-pink-50 hover:bg-gradient-to-tr hover:from-amber-500 hover:via-rose-500 hover:to-purple-600 text-pink-700 hover:text-white border-pink-200 hover:border-transparent"
+    },
+    {
+      red: "TikTok",
+      url: "https://www.tiktok.com/@kevin_parra_",
+      estilo: "bg-slate-100 hover:bg-slate-900 text-slate-800 hover:text-white border-slate-200 hover:border-slate-900"
+    },
+    {
+      red: "WhatsApp",
+      url: "https://api.whatsapp.com/send?phone=526644910531",
+      estilo: "bg-emerald-50 hover:bg-emerald-600 text-emerald-700 hover:text-white border-emerald-200 hover:border-emerald-600"
+    }
+  ]
+};
+
+function RedSocialIcono({ red }) {
+  switch (red) {
+    case "Facebook":
+      return (
+        <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current shrink-0" aria-hidden="true">
+          <path d="M13.5 22v-8.2h2.7l.4-3.2h-3.1V8.6c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v2.4H8v3.2h2.7V22h2.8z" />
+        </svg>
+      );
+    case "Instagram":
+      return (
+        <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current shrink-0" aria-hidden="true">
+          <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25zM12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z" />
+        </svg>
+      );
+    case "TikTok":
+      return (
+        <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current shrink-0" aria-hidden="true">
+          <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z" />
+        </svg>
+      );
+    case "WhatsApp":
+    default:
+      return (
+        <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current shrink-0" aria-hidden="true">
+          <path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.96L0 24l6.3-1.65a11.86 11.86 0 0 0 5.76 1.47h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.46-8.44zm-8.45 18.34h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.84 9.84 0 0 1-1.51-5.25c0-5.44 4.43-9.87 9.88-9.87 2.64 0 5.12 1.03 6.98 2.9a9.82 9.82 0 0 1 2.89 6.98c0 5.45-4.43 9.87-9.86 9.87zm5.41-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.89.12.58-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z" />
+        </svg>
+      );
+  }
+}
 
 // Relación de los 21 niños y niñas del Albergue Las Memorias
 const menoresAlbergue = [
@@ -233,10 +308,8 @@ const translations = {
     liderazgoSub: "Impulsando la evolución social en Baja California.",
     cargoPresidente: "Presidente del Consejo Directivo",
     bioPresidente: "Liderazgo social enfocado en la estrategia digital, vinculación comunitaria y gestión de proyectos para el desarrollo de Baja California.",
-    btnPerfilOficial: "Ver Perfil y Redes Oficiales",
     cargoSecretario: "Secretario y Tesorero",
     bioSecretario: "Co-fundador comprometido con la asistencia social, la estructuración administrativa y operativa de iniciativas comunitarias.",
-    btnInstagramOficial: "Visitar Instagram Oficial",
     ejesBadge: "Ejes Especializados",
     ejesTitulo: "Nuestros Cuatro Ejes Operativos",
     ejesSub: "Cada programa cuenta con su propia identidad gráfica y enfoque especializado de intervención.",
@@ -427,10 +500,8 @@ const translations = {
     liderazgoSub: "Driving social progress in Baja California.",
     cargoPresidente: "President of the Board of Directors",
     bioPresidente: "Social leadership focused on digital strategy, community outreach, and project management for the development of Baja California.",
-    btnPerfilOficial: "View Profile & Official Links",
     cargoSecretario: "Secretary and Treasurer",
     bioSecretario: "Co-founder committed to social assistance, as well as administrative and operational structuring of community initiatives.",
-    btnInstagramOficial: "Visit Official Instagram",
     ejesBadge: "Specialized Pillars",
     ejesTitulo: "Our Four Operational Pillars",
     ejesSub: "Each program has its own visual identity and specialized approach to community action.",
@@ -1447,15 +1518,19 @@ export default function App() {
                   {t.bioPresidente}
                 </p>
               </div>
-              <div>
-                <a 
-                  href="https://linktr.ee/ortegayeshua" 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="inline-block w-full bg-slate-900 hover:bg-blue-600 text-white text-sm font-semibold py-3.5 rounded-2xl shadow-md transition-all duration-300"
-                >
-                  {t.btnPerfilOficial}
-                </a>
+              <div className="grid grid-cols-2 gap-2.5">
+                {redesFundadores.yeshua.map((item) => (
+                  <a
+                    key={item.red}
+                    href={item.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`inline-flex items-center justify-center gap-2 border text-xs sm:text-sm font-bold py-2.5 px-3.5 rounded-xl transition-all duration-200 ${item.estilo}`}
+                  >
+                    <RedSocialIcono red={item.red} />
+                    <span>{item.red}</span>
+                  </a>
+                ))}
               </div>
             </div>
 
@@ -1475,15 +1550,19 @@ export default function App() {
                   {t.bioSecretario}
                 </p>
               </div>
-              <div>
-                <a 
-                  href="https://www.instagram.com/kevinparra.mx/" 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="inline-block w-full bg-slate-900 hover:bg-teal-600 text-white text-sm font-semibold py-3.5 rounded-2xl shadow-md transition-all duration-300"
-                >
-                  {t.btnInstagramOficial}
-                </a>
+              <div className="grid grid-cols-2 gap-2.5">
+                {redesFundadores.kevin.map((item) => (
+                  <a
+                    key={item.red}
+                    href={item.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`inline-flex items-center justify-center gap-2 border text-xs sm:text-sm font-bold py-2.5 px-3.5 rounded-xl transition-all duration-200 ${item.estilo}`}
+                  >
+                    <RedSocialIcono red={item.red} />
+                    <span>{item.red}</span>
+                  </a>
+                ))}
               </div>
             </div>
           </div>
