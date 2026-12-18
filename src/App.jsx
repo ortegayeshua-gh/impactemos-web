@@ -284,7 +284,7 @@ const initialFormState = {
 const translations = {
   es: {
     navInicio: "Inicio",
-    navProxima: "Nuevas Acciones",
+    navProxima: "Acciones con impacto",
     navQuienes: "Quiénes Somos",
     navEjes: "Cuatro Ejes",
     navContacto: "Contacto",
@@ -292,13 +292,13 @@ const translations = {
     btnDona: "Dona",
     heroTitulo: "Unidos por el cambio",
     heroSubtitulo: "Asociación civil enfocada en el desarrollo comunitario, asistencia social, protección ambiental, bienestar animal y participación cívica.",
-    heroBtnActividad: "🌟 Ver Nuevas Acciones",
+    heroBtnActividad: "🌟 Ver Acciones con impacto",
     heroBtnEjes: "Conoce nuestros 4 ejes",
 
 
-    // Encabezado de Nuevas Acciones en pantalla principal
+    // Encabezado de Acciones con impacto en pantalla principal
     proximasBadge: "Agenda Solidaria",
-    proximasTitulo: "Nuevas Acciones",
+    proximasTitulo: "Acciones con impacto",
     proximasSub: "Conoce nuestras próximas jornadas comunitarias y mantente atento a nuestras convocatorias.",
     proximasVacioTitulo: "Muy pronto anunciaremos nuestra próxima actividad.",
     proximasVacioSub: "Síguenos en redes sociales para enterarte.",
@@ -306,6 +306,11 @@ const translations = {
     actRellenoTitulo: "Visita al relleno sanitario",
     actRellenoFecha: "12 de diciembre de 2026",
     actRellenoDesc: "Llevamos apoyos, alimentos y compañía a las familias que viven y trabajan en la zona del relleno sanitario de Tijuana, junto a organizaciones aliadas y voluntariado de la comunidad.",
+    actRellenoFrase: "Detrás de cada apoyo hay una familia que merece ser vista con dignidad: fuimos a acompañar, a escuchar y a sumar.",
+    actRellenoVerMas: "Ver más fotos",
+    galeriaCerrar: "Cerrar galería",
+    galeriaAnterior: "Foto anterior",
+    galeriaSiguiente: "Foto siguiente",
     actProximaBadge: "Próxima actividad",
     actAlbergueTitulo: "Convivio en el Albergue Las Memorias",
     actAlbergueFecha: "Domingo 20 de diciembre de 2026",
@@ -347,6 +352,10 @@ const translations = {
     eje4Sub: "Liderazgo Juvenil y Participación Cívica",
     eje4Desc: "Talleres de formación cívica, capacitación tecnológica y digital, foros ciudadanos y proyectos comunitarios juveniles.",
     verActividades: "Ver Actividades",
+    ctaEje1: "Quiero ayudar",
+    ctaEje2: "Quiero sumarme",
+    ctaEje3: "Quiero apoyar",
+    ctaEje4: "Quiero unirme",
     visitarPerfil: "Visitar perfil",
     frasesEje1: {
       ig: '"Suma esperanza con nosotros y mejora vidas."',
@@ -392,7 +401,7 @@ const translations = {
     paypalCardTitulo: "Donación en línea con PayPal",
     paypalCardDesc: "Aporta de forma rápida y segura desde cualquier lugar a través de nuestro enlace oficial:",
     paypalCardBtn: "Ir a PayPal",
-    btnCopiar: "📋 Copiar",
+    btnCopiar: "Copiar",
     txtCopiado: "¡Copiado!",
     speiIntegro: "Si transfieres por SPEI a nuestra CLABE, tu donativo llega íntegro: sin comisiones ni intermediarios.",
     montosTitulo: "Elige un monto y hazlo realidad",
@@ -478,7 +487,7 @@ const translations = {
   },
   en: {
     navInicio: "Home",
-    navProxima: "New Actions",
+    navProxima: "Actions with Impact",
     navQuienes: "About Us",
     navEjes: "Four Pillars",
     navContacto: "Contact",
@@ -486,13 +495,13 @@ const translations = {
     btnDona: "Donate",
     heroTitulo: "United for Change",
     heroSubtitulo: "Civil association focused on community development, social assistance, environmental protection, animal welfare, and civic participation.",
-    heroBtnActividad: "🌟 View New Actions",
+    heroBtnActividad: "🌟 View Actions with Impact",
     heroBtnEjes: "Explore our 4 pillars",
 
 
-    // Encabezado de Nuevas Acciones en pantalla principal
+    // Encabezado de Acciones con impacto en pantalla principal
     proximasBadge: "Outreach Schedule",
-    proximasTitulo: "New Actions",
+    proximasTitulo: "Actions with Impact",
     proximasSub: "Learn about our upcoming community drives and stay tuned for our calls to action.",
     proximasVacioTitulo: "We will announce our next activity very soon.",
     proximasVacioSub: "Follow us on social media to stay updated.",
@@ -500,6 +509,11 @@ const translations = {
     actRellenoTitulo: "Visit to the sanitary landfill community",
     actRellenoFecha: "December 12, 2026",
     actRellenoDesc: "We brought supplies, food, and companionship to the families who live and work around Tijuana's sanitary landfill, together with allied organizations and community volunteers.",
+    actRellenoFrase: "Behind every act of support there is a family that deserves to be seen with dignity: we went to accompany, to listen, and to lend a hand.",
+    actRellenoVerMas: "See more photos",
+    galeriaCerrar: "Close gallery",
+    galeriaAnterior: "Previous photo",
+    galeriaSiguiente: "Next photo",
     actProximaBadge: "Upcoming activity",
     actAlbergueTitulo: "Gathering at Albergue Las Memorias",
     actAlbergueFecha: "Sunday, December 20, 2026",
@@ -541,6 +555,10 @@ const translations = {
     eje4Sub: "Youth Leadership and Civic Participation",
     eje4Desc: "Civic training workshops, tech and digital skills training, citizen forums, and youth community projects.",
     verActividades: "View Activities",
+    ctaEje1: "I want to help",
+    ctaEje2: "I want to join",
+    ctaEje3: "I want to support",
+    ctaEje4: "I want to be part of it",
     visitarPerfil: "Visit profile",
     frasesEje1: {
       ig: '"Add hope with us and improve lives."',
@@ -586,7 +604,7 @@ const translations = {
     paypalCardTitulo: "Online donation with PayPal",
     paypalCardDesc: "Contribute quickly and securely from anywhere using our official link:",
     paypalCardBtn: "Go to PayPal",
-    btnCopiar: "📋 Copy",
+    btnCopiar: "Copy",
     txtCopiado: "Copied!",
     speiIntegro: "If you transfer via SPEI to our CLABE account, your donation arrives in full: no fees or intermediaries.",
     montosTitulo: "Choose an amount and make it happen",
@@ -681,7 +699,7 @@ export default function App() {
   const [modalOpen, setModalOpen] = useState(false);
   const [modalTitle, setModalTitle] = useState('');
   const [privacidadOpen, setPrivacidadOpen] = useState(false);
-  const [activeTab, setActiveTab] = useState('todos');
+  const [galeriaFoto, setGaleriaFoto] = useState(null);
   const [copiado, setCopiado] = useState('');
 
 
@@ -908,6 +926,10 @@ export default function App() {
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') {
+        if (galeriaFoto !== null) {
+          setGaleriaFoto(null);
+          return;
+        }
         if (registroModalOpen) {
           closeRegistroModal();
           return;
@@ -924,7 +946,15 @@ export default function App() {
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [registroModalOpen, privacidadOpen, modalOpen]);
+  }, [registroModalOpen, privacidadOpen, modalOpen, galeriaFoto]);
+
+
+  const fotosRelleno = [fotoRelleno1, fotoRelleno2, fotoRelleno3, fotoRelleno4];
+  const cerrarGaleria = () => setGaleriaFoto(null);
+  const fotoAnterior = () =>
+    setGaleriaFoto((actual) => (actual === null ? actual : (actual + fotosRelleno.length - 1) % fotosRelleno.length));
+  const fotoSiguiente = () =>
+    setGaleriaFoto((actual) => (actual === null ? actual : (actual + 1) % fotosRelleno.length));
 
 
   const montosDestino = [
@@ -1030,7 +1060,7 @@ export default function App() {
       </section>
 
 
-      {/* 3. SECCIÓN PRINCIPAL: Nuevas Acciones */}
+      {/* 3. SECCIÓN PRINCIPAL: Acciones con impacto */}
       <section id="proxima-actividad" className="py-24 px-6 max-w-7xl mx-auto">
         <div className="text-center max-w-3xl mx-auto mb-12">
           <span className="text-teal-600 font-bold text-sm tracking-widest uppercase bg-teal-50 px-3.5 py-1 rounded-full">
@@ -1049,30 +1079,38 @@ export default function App() {
           {/* Actividad realizada: Visita al relleno sanitario — 12 de diciembre de 2026 */}
           <article className="bg-white rounded-3xl overflow-hidden shadow-xl shadow-slate-200/60 border border-slate-200/80 flex flex-col hover:shadow-2xl transition-shadow duration-300">
             <div className="grid grid-cols-2 gap-1.5 p-1.5 pb-0">
-              <img
-                src={fotoRelleno1}
-                alt="Visita al relleno sanitario de Tijuana"
-                className="col-span-2 h-52 sm:h-60 w-full object-cover rounded-t-2xl"
-                loading="lazy"
-              />
-              <img
-                src={fotoRelleno2}
-                alt="Entrega de apoyos en el relleno sanitario"
-                className="h-28 sm:h-32 w-full object-cover"
-                loading="lazy"
-              />
-              <img
-                src={fotoRelleno3}
-                alt="Voluntariado de Impactemos México en el relleno sanitario"
-                className="h-28 sm:h-32 w-full object-cover"
-                loading="lazy"
-              />
-              <img
-                src={fotoRelleno4}
-                alt="Familias de la zona del relleno sanitario"
-                className="col-span-2 h-28 sm:h-36 w-full object-cover"
-                loading="lazy"
-              />
+              <button type="button" onClick={() => setGaleriaFoto(0)} className="col-span-2 block w-full cursor-pointer" aria-label={t.actRellenoTitulo}>
+                <img
+                  src={fotoRelleno1}
+                  alt="Visita al relleno sanitario de Tijuana"
+                  className="h-52 sm:h-60 w-full object-cover rounded-t-2xl hover:opacity-95 transition-opacity duration-200"
+                  loading="lazy"
+                />
+              </button>
+              <button type="button" onClick={() => setGaleriaFoto(1)} className="block w-full cursor-pointer" aria-label={t.actRellenoTitulo}>
+                <img
+                  src={fotoRelleno2}
+                  alt="Entrega de apoyos en el relleno sanitario"
+                  className="h-28 sm:h-32 w-full object-cover hover:opacity-95 transition-opacity duration-200"
+                  loading="lazy"
+                />
+              </button>
+              <button type="button" onClick={() => setGaleriaFoto(2)} className="block w-full cursor-pointer" aria-label={t.actRellenoTitulo}>
+                <img
+                  src={fotoRelleno3}
+                  alt="Voluntariado de Impactemos México en el relleno sanitario"
+                  className="h-28 sm:h-32 w-full object-cover hover:opacity-95 transition-opacity duration-200"
+                  loading="lazy"
+                />
+              </button>
+              <button type="button" onClick={() => setGaleriaFoto(3)} className="col-span-2 block w-full cursor-pointer" aria-label={t.actRellenoTitulo}>
+                <img
+                  src={fotoRelleno4}
+                  alt="Familias de la zona del relleno sanitario"
+                  className="h-28 sm:h-36 w-full object-cover hover:opacity-95 transition-opacity duration-200"
+                  loading="lazy"
+                />
+              </button>
             </div>
             <div className="p-7 sm:p-8 flex flex-col grow">
               <div className="flex flex-wrap items-center gap-2 mb-3">
@@ -1083,6 +1121,19 @@ export default function App() {
               <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
                 {t.actRellenoDesc}
               </p>
+              <div className="mt-6">
+                <a
+                  href="https://photos.app.goo.gl/Fq2UauyuYmNfucTy6"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm px-6 py-3 rounded-xl shadow-md transition-all duration-200 hover:-translate-y-0.5"
+                >
+                  📸 {t.actRellenoVerMas}
+                  <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
+                    <path d="M7 17L17 7M9 7h8v8" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </a>
+              </div>
             </div>
           </article>
 
@@ -1090,9 +1141,6 @@ export default function App() {
           {/* Próxima actividad: Albergue Las Memorias — 20 de diciembre de 2026 */}
           <article className="bg-gradient-to-br from-[#0066FF] via-blue-800 to-blue-950 text-white rounded-3xl p-8 sm:p-10 shadow-xl shadow-blue-900/30 border border-blue-800 flex flex-col justify-between hover:shadow-2xl transition-shadow duration-300">
             <div>
-              <div className="w-16 h-16 rounded-2xl bg-white/15 text-white flex items-center justify-center text-3xl mb-5">
-                🎄
-              </div>
               <div className="flex flex-wrap items-center gap-2 mb-3">
                 <span className="text-xs font-black uppercase tracking-widest text-white bg-white/15 px-3.5 py-1 rounded-full">{t.actProximaBadge}</span>
                 <span className="text-xs font-bold text-blue-200">🗓️ {t.actAlbergueFecha}</span>
@@ -1121,17 +1169,6 @@ export default function App() {
               </div>
             </div>
             <div>
-              <button
-                type="button"
-                onClick={() =>
-                  openRegistroModal(
-                    lang === 'es' ? "Voluntariado general / Próximas actividades" : "General volunteering / Upcoming activities"
-                  )
-                }
-                className="w-full bg-[#0066FF] hover:bg-blue-700 text-white font-bold px-8 py-4 rounded-full shadow-md shadow-blue-500/25 transition-all duration-300 hover:-translate-y-0.5 active:scale-95 cursor-pointer mb-6"
-              >
-                {t.actAlbergueBtn}
-              </button>
               <div className="flex justify-center items-center gap-3 flex-wrap">
               <a
                 href="https://www.instagram.com/impactemosmx"
@@ -1174,6 +1211,17 @@ export default function App() {
                 <RedSocialIcono red="YouTube" className="w-5 h-5" />
               </a>
             </div>
+              <button
+                type="button"
+                onClick={() =>
+                  openRegistroModal(
+                    lang === 'es' ? "Voluntariado general / Próximas actividades" : "General volunteering / Upcoming activities"
+                  )
+                }
+                className="w-full bg-[#0066FF] hover:bg-blue-700 text-white font-bold px-8 py-4 rounded-full shadow-md shadow-blue-500/25 transition-all duration-300 hover:-translate-y-0.5 active:scale-95 cursor-pointer mt-6"
+              >
+                {t.actAlbergueBtn}
+              </button>
             </div>
           </article>
         </div>
@@ -1181,7 +1229,7 @@ export default function App() {
 
 
       {/* 4. Apartado: Otras formas de ayudar */}
-      <section id="otras-formas-de-ayudar" className="relative py-20 sm:py-28 px-6 overflow-hidden scroll-mt-24">
+      <section id="otras-formas-de-ayudar" className="relative py-12 sm:py-16 px-6 overflow-hidden scroll-mt-24">
         <img
           src={fotoDonar}
           alt="Aportaciones para comunidades de Tijuana"
@@ -1191,23 +1239,23 @@ export default function App() {
 
 
         <div className="relative max-w-6xl mx-auto">
-          <div className="text-center max-w-3xl mx-auto mb-10 text-white">
+          <div className="text-center max-w-3xl mx-auto mb-6 text-white">
             <span className="text-teal-300 font-bold text-xs sm:text-sm tracking-widest uppercase bg-white/10 backdrop-blur-md px-4 py-1.5 rounded-full border border-white/15">
               {t.otrasFormasBadge}
             </span>
-            <h3 className="text-3xl sm:text-5xl font-black mt-4 mb-3 tracking-tight">
+            <h3 className="text-2xl sm:text-4xl font-black mt-3 mb-2 tracking-tight">
               {t.otrasFormasTitulo}
             </h3>
             <p className="text-slate-200 text-sm sm:text-base leading-relaxed">
               {t.otrasFormasDesc}
             </p>
-            <p className="text-teal-200 font-semibold text-sm sm:text-base mt-3">
+            <p className="text-teal-200 font-semibold text-sm sm:text-base mt-2">
               {t.donarFraseImpacto}
             </p>
-            <p className="text-white/90 text-sm sm:text-base mt-2 max-w-2xl mx-auto leading-relaxed">
+            <p className="text-white/90 text-sm mt-1.5 max-w-2xl mx-auto leading-relaxed">
               {t.speiIntegro}
             </p>
-            <div className="mt-6">
+            <div className="mt-4">
               <button
                 type="button"
                 onClick={() =>
@@ -1215,7 +1263,7 @@ export default function App() {
                     lang === 'es' ? "Donación en especie" : "In-kind donation"
                   )
                 }
-                className="bg-teal-500 hover:bg-teal-400 text-slate-950 font-black px-7 py-3.5 rounded-2xl shadow-xl transition-all duration-300 hover:-translate-y-0.5 text-sm cursor-pointer"
+                className="bg-teal-500 hover:bg-teal-400 text-slate-950 font-black px-6 py-3 rounded-2xl shadow-xl transition-all duration-300 hover:-translate-y-0.5 text-sm cursor-pointer"
               >
                 {t.btnDonarEspecie}
               </button>
@@ -1223,9 +1271,9 @@ export default function App() {
           </div>
 
 
-          <div className="bg-white rounded-3xl p-8 sm:p-10 shadow-2xl border border-slate-200/80">
-            <div className="text-center mb-8">
-              <div className="inline-flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm font-semibold text-slate-700 bg-slate-50 px-5 py-2.5 rounded-2xl border border-slate-200/70">
+          <div className="bg-white rounded-3xl p-6 sm:p-7 shadow-2xl border border-slate-200/80">
+            <div className="text-center mb-5">
+              <div className="inline-flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm font-semibold text-slate-700 bg-slate-50 px-4 py-2 rounded-2xl border border-slate-200/70">
                 <span>{t.bancoLabel}: <strong className="text-slate-900">{t.bancoValor}</strong></span>
                 <span className="inline-flex items-center gap-2">
                   <span>{t.beneficiarioLabel}: <strong className="text-slate-900 select-all">{t.beneficiarioValor}</strong></span>
@@ -1241,15 +1289,15 @@ export default function App() {
             </div>
 
 
-            <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+            <div className="grid md:grid-cols-2 gap-4 max-w-4xl mx-auto">
               {/* Cuenta en Pesos Mexicanos */}
-              <div className="bg-slate-50 rounded-2xl p-6 border border-slate-200/80 flex flex-col justify-between">
+              <div className="bg-slate-50 rounded-2xl p-4 sm:p-5 border border-slate-200/80 flex flex-col justify-between">
                 <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <h4 className="text-lg font-black text-slate-900">{t.pesosTitulo}</h4>
+                  <div className="flex items-center justify-between mb-3">
+                    <h4 className="text-base font-black text-slate-900">{t.pesosTitulo}</h4>
                     <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-blue-100 text-blue-700">MXN</span>
                   </div>
-                  <div className="space-y-3 text-sm">
+                  <div className="space-y-2.5 text-sm">
                     <div>
                       <p className="text-xs font-semibold text-slate-500">{t.numCuentaLabel}</p>
                       <p className="font-mono font-bold text-slate-900 text-base select-all">0128539812</p>
@@ -1274,20 +1322,20 @@ export default function App() {
                     </div>
                   </div>
                 </div>
-                <div className="mt-5 pt-3 border-t border-slate-200 text-xs text-slate-500">
+                <div className="mt-3 pt-2.5 border-t border-slate-200 text-xs text-slate-500">
                   {t.bancoValor} • {t.beneficiarioValor}
                 </div>
               </div>
 
 
               {/* Cuenta en Dólares */}
-              <div className="bg-slate-50 rounded-2xl p-6 border border-slate-200/80 flex flex-col justify-between">
+              <div className="bg-slate-50 rounded-2xl p-4 sm:p-5 border border-slate-200/80 flex flex-col justify-between">
                 <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <h4 className="text-lg font-black text-slate-900">{t.dolaresTitulo}</h4>
+                  <div className="flex items-center justify-between mb-3">
+                    <h4 className="text-base font-black text-slate-900">{t.dolaresTitulo}</h4>
                     <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700">USD</span>
                   </div>
-                  <div className="space-y-3 text-sm">
+                  <div className="space-y-2.5 text-sm">
                     <div>
                       <p className="text-xs font-semibold text-slate-500">{t.numCuentaLabel}</p>
                       <p className="font-mono font-bold text-slate-900 text-base select-all">0128539936</p>
@@ -1312,7 +1360,7 @@ export default function App() {
                     </div>
                   </div>
                 </div>
-                <div className="mt-5 pt-3 border-t border-slate-200 text-xs text-slate-500">
+                <div className="mt-3 pt-2.5 border-t border-slate-200 text-xs text-slate-500">
                   {t.bancoValor} • {t.beneficiarioValor}
                 </div>
               </div>
@@ -1322,36 +1370,36 @@ export default function App() {
 
 
             {/* Montos con destino vía PayPal */}
-            <div className="mt-10">
-              <h4 className="text-xl sm:text-2xl font-black text-slate-900 text-center mb-2">{t.montosTitulo}</h4>
-              <p className="text-slate-500 text-sm text-center mb-6">{t.montosSub}</p>
-              <div className="grid grid-cols-2 lg:grid-cols-5 gap-4">
+            <div className="mt-6">
+              <h4 className="text-lg sm:text-xl font-black text-slate-900 text-center mb-1">{t.montosTitulo}</h4>
+              <p className="text-slate-500 text-sm text-center mb-4">{t.montosSub}</p>
+              <div className="grid grid-cols-2 lg:grid-cols-5 gap-3">
                 {montosDestino.map((item) => (
                   <a
                     key={item.monto}
                     href={`${paypalUrl}/${item.monto}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="bg-gradient-to-br from-[#0066FF] to-blue-800 hover:to-blue-900 border border-blue-700 rounded-2xl p-5 text-center shadow-lg shadow-blue-600/20 transition-all duration-300 hover:-translate-y-0.5 flex flex-col justify-between"
+                    className="bg-gradient-to-br from-[#0066FF] to-blue-800 hover:to-blue-900 border border-blue-700 rounded-2xl p-3.5 text-center shadow-lg shadow-blue-600/20 transition-all duration-300 hover:-translate-y-0.5 flex flex-col justify-between"
                   >
                     <span>
-                      <span className="block text-2xl sm:text-3xl font-black text-white">${item.monto}</span>
-                      <span className="block text-xs sm:text-sm text-blue-100 mt-1.5 leading-snug">{item.desc}</span>
+                      <span className="block text-xl sm:text-2xl font-black text-white">${item.monto}</span>
+                      <span className="block text-xs sm:text-sm text-blue-100 mt-1 leading-snug">{item.desc}</span>
                     </span>
-                    <span className="block mt-4 bg-white text-blue-800 font-bold text-xs py-2.5 px-3 rounded-xl transition-colors">{t.montosBtn}</span>
+                    <span className="block mt-3 bg-white text-blue-800 font-bold text-xs py-2 px-3 rounded-xl transition-colors">{t.montosBtn}</span>
                   </a>
                 ))}
                 <a
                   href={paypalUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="bg-gradient-to-br from-[#0066FF] to-blue-800 hover:to-blue-900 border border-blue-700 rounded-2xl p-5 text-center shadow-lg shadow-blue-600/20 transition-all duration-300 hover:-translate-y-0.5 flex flex-col justify-between"
+                  className="bg-gradient-to-br from-[#0066FF] to-blue-800 hover:to-blue-900 border border-blue-700 rounded-2xl p-3.5 text-center shadow-lg shadow-blue-600/20 transition-all duration-300 hover:-translate-y-0.5 flex flex-col justify-between"
                 >
                   <span>
-                    <span className="block text-xl sm:text-2xl font-black text-white leading-tight">{t.montoOtraTitulo}</span>
-                    <span className="block text-xs sm:text-sm text-blue-100 mt-1.5 leading-snug">{t.montoOtraDesc}</span>
+                    <span className="block text-lg sm:text-xl font-black text-white leading-tight">{t.montoOtraTitulo}</span>
+                    <span className="block text-xs sm:text-sm text-blue-100 mt-1 leading-snug">{t.montoOtraDesc}</span>
                   </span>
-                  <span className="mt-4 inline-flex items-center justify-center gap-1.5 bg-white text-blue-800 font-bold text-xs py-2.5 px-3 rounded-xl transition-colors">
+                  <span className="mt-3 inline-flex items-center justify-center gap-1.5 bg-white text-blue-800 font-bold text-xs py-2 px-3 rounded-xl transition-colors">
                     {t.paypalCardBtn}
                     <svg viewBox="0 0 24 24" className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
                       <path d="M7 17L17 7M9 7h8v8" strokeLinecap="round" strokeLinejoin="round" />
@@ -1359,7 +1407,7 @@ export default function App() {
                   </span>
                 </a>
               </div>
-              <p className="text-xs text-slate-500 text-center mt-5 leading-relaxed max-w-2xl mx-auto">
+              <p className="text-xs text-slate-500 text-center mt-3 leading-relaxed max-w-2xl mx-auto">
                 {t.montosNota}
               </p>
             </div>
@@ -1505,43 +1553,11 @@ export default function App() {
             </p>
 
 
-            <div className="flex flex-wrap justify-center gap-2 mt-8">
-              <button 
-                onClick={() => setActiveTab('todos')} 
-                className={`px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 ${activeTab === 'todos' ? 'bg-slate-900 text-white shadow-md' : 'bg-white text-slate-600 hover:bg-slate-200'}`}
-              >
-                {t.tabTodos}
-              </button>
-              <button 
-                onClick={() => setActiveTab('eje1')} 
-                className={`px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 ${activeTab === 'eje1' ? 'bg-teal-400 text-slate-900 shadow-md' : 'bg-white text-slate-600 hover:bg-slate-200'}`}
-              >
-                1. Juntos Somos Más
-              </button>
-              <button 
-                onClick={() => setActiveTab('eje2')} 
-                className={`px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 ${activeTab === 'eje2' ? 'bg-lime-500 text-slate-900 shadow-md' : 'bg-white text-slate-600 hover:bg-slate-200'}`}
-              >
-                2. EcoImpacto México
-              </button>
-              <button 
-                onClick={() => setActiveTab('eje3')} 
-                className={`px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 ${activeTab === 'eje3' ? 'bg-orange-500 text-white shadow-md' : 'bg-white text-slate-600 hover:bg-slate-200'}`}
-              >
-                3. Zoolidario México
-              </button>
-              <button 
-                onClick={() => setActiveTab('eje4')} 
-                className={`px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 ${activeTab === 'eje4' ? 'bg-blue-600 text-white shadow-md' : 'bg-white text-slate-600 hover:bg-slate-200'}`}
-              >
-                4. Red de Líderes
-              </button>
-            </div>
+
           </div>
 
 
-          {activeTab === 'todos' && (
-            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
               {/* Eje 1: Juntos Somos Más */}
               <div className="group bg-white rounded-3xl overflow-hidden shadow-xl shadow-slate-200/50 border-t-8 border-teal-400 flex flex-col justify-between transform transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl">
                 <div>
@@ -1570,8 +1586,19 @@ export default function App() {
                   </div>
                 </div>
                 <div className="px-7 pb-7">
+                  <div className="flex justify-center items-center gap-2.5 mb-4">
+                    <a href="https://www.instagram.com/juntossomosmasmexico" target="_blank" rel="noopener noreferrer" aria-label="Instagram - Juntos Somos Más" title="Instagram" className="w-10 h-10 rounded-xl text-white flex items-center justify-center shadow-md hover:scale-110 transition-transform duration-200 bg-gradient-to-tr from-amber-500 via-rose-500 to-purple-600">
+                      <RedSocialIcono red="Instagram" className="w-4 h-4" />
+                    </a>
+                    <a href="https://www.facebook.com/JuntosSomosMasMexico" target="_blank" rel="noopener noreferrer" aria-label="Facebook - Juntos Somos Más" title="Facebook" className="w-10 h-10 rounded-xl text-white flex items-center justify-center shadow-md hover:scale-110 transition-transform duration-200 bg-blue-600">
+                      <RedSocialIcono red="Facebook" className="w-4 h-4" />
+                    </a>
+                    <a href="https://www.tiktok.com/@juntossomosmasmexico" target="_blank" rel="noopener noreferrer" aria-label="TikTok - Juntos Somos Más" title="TikTok" className="w-10 h-10 rounded-xl text-white flex items-center justify-center shadow-md hover:scale-110 transition-transform duration-200 bg-slate-900">
+                      <RedSocialIcono red="TikTok" className="w-4 h-4" />
+                    </a>
+                  </div>
                   <button onClick={() => openRegistroModal('Juntos Somos Más')} className="w-full bg-teal-50 hover:bg-teal-100 text-teal-800 font-semibold py-3 rounded-xl text-sm transition-colors duration-200 cursor-pointer">
-                    {t.verActividades}
+                    {t.ctaEje1}
                   </button>
                 </div>
               </div>
@@ -1598,8 +1625,19 @@ export default function App() {
                   </div>
                 </div>
                 <div className="px-7 pb-7">
+                  <div className="flex justify-center items-center gap-2.5 mb-4">
+                    <a href="https://www.instagram.com/ecoimpacto.mx" target="_blank" rel="noopener noreferrer" aria-label="Instagram - EcoImpacto México" title="Instagram" className="w-10 h-10 rounded-xl text-white flex items-center justify-center shadow-md hover:scale-110 transition-transform duration-200 bg-gradient-to-tr from-amber-500 via-rose-500 to-purple-600">
+                      <RedSocialIcono red="Instagram" className="w-4 h-4" />
+                    </a>
+                    <a href="https://www.facebook.com/ecoimpacto.mx" target="_blank" rel="noopener noreferrer" aria-label="Facebook - EcoImpacto México" title="Facebook" className="w-10 h-10 rounded-xl text-white flex items-center justify-center shadow-md hover:scale-110 transition-transform duration-200 bg-blue-600">
+                      <RedSocialIcono red="Facebook" className="w-4 h-4" />
+                    </a>
+                    <a href="https://www.tiktok.com/@ecoimpactomx" target="_blank" rel="noopener noreferrer" aria-label="TikTok - EcoImpacto México" title="TikTok" className="w-10 h-10 rounded-xl text-white flex items-center justify-center shadow-md hover:scale-110 transition-transform duration-200 bg-slate-900">
+                      <RedSocialIcono red="TikTok" className="w-4 h-4" />
+                    </a>
+                  </div>
                   <button onClick={() => openRegistroModal('EcoImpacto México')} className="w-full bg-lime-50 hover:bg-lime-100 text-lime-800 font-semibold py-3 rounded-xl text-sm transition-colors duration-200 cursor-pointer">
-                    {t.verActividades}
+                    {t.ctaEje2}
                   </button>
                 </div>
               </div>
@@ -1626,8 +1664,19 @@ export default function App() {
                   </div>
                 </div>
                 <div className="px-7 pb-7">
+                  <div className="flex justify-center items-center gap-2.5 mb-4">
+                    <a href="https://www.instagram.com/zoolidariomx" target="_blank" rel="noopener noreferrer" aria-label="Instagram - Zoolidario México" title="Instagram" className="w-10 h-10 rounded-xl text-white flex items-center justify-center shadow-md hover:scale-110 transition-transform duration-200 bg-gradient-to-tr from-amber-500 via-rose-500 to-purple-600">
+                      <RedSocialIcono red="Instagram" className="w-4 h-4" />
+                    </a>
+                    <a href="https://www.facebook.com/zoolidariomx" target="_blank" rel="noopener noreferrer" aria-label="Facebook - Zoolidario México" title="Facebook" className="w-10 h-10 rounded-xl text-white flex items-center justify-center shadow-md hover:scale-110 transition-transform duration-200 bg-blue-600">
+                      <RedSocialIcono red="Facebook" className="w-4 h-4" />
+                    </a>
+                    <a href="https://www.tiktok.com/@zoolidariomx" target="_blank" rel="noopener noreferrer" aria-label="TikTok - Zoolidario México" title="TikTok" className="w-10 h-10 rounded-xl text-white flex items-center justify-center shadow-md hover:scale-110 transition-transform duration-200 bg-slate-900">
+                      <RedSocialIcono red="TikTok" className="w-4 h-4" />
+                    </a>
+                  </div>
                   <button onClick={() => openRegistroModal('Zoolidario México')} className="w-full bg-orange-50 hover:bg-orange-100 text-orange-800 font-semibold py-3 rounded-xl text-sm transition-colors duration-200 cursor-pointer">
-                    {t.verActividades}
+                    {t.ctaEje3}
                   </button>
                 </div>
               </div>
@@ -1661,213 +1710,23 @@ export default function App() {
                   </div>
                 </div>
                 <div className="px-7 pb-7">
+                  <div className="flex justify-center items-center gap-2.5 mb-4">
+                    <a href="https://www.instagram.com/redlideresmexico" target="_blank" rel="noopener noreferrer" aria-label="Instagram - Red de Líderes" title="Instagram" className="w-10 h-10 rounded-xl text-white flex items-center justify-center shadow-md hover:scale-110 transition-transform duration-200 bg-gradient-to-tr from-amber-500 via-rose-500 to-purple-600">
+                      <RedSocialIcono red="Instagram" className="w-4 h-4" />
+                    </a>
+                    <a href="https://www.facebook.com/redlideresmexico" target="_blank" rel="noopener noreferrer" aria-label="Facebook - Red de Líderes" title="Facebook" className="w-10 h-10 rounded-xl text-white flex items-center justify-center shadow-md hover:scale-110 transition-transform duration-200 bg-blue-600">
+                      <RedSocialIcono red="Facebook" className="w-4 h-4" />
+                    </a>
+                    <a href="https://www.tiktok.com/@redlideresmexico" target="_blank" rel="noopener noreferrer" aria-label="TikTok - Red de Líderes" title="TikTok" className="w-10 h-10 rounded-xl text-white flex items-center justify-center shadow-md hover:scale-110 transition-transform duration-200 bg-slate-900">
+                      <RedSocialIcono red="TikTok" className="w-4 h-4" />
+                    </a>
+                  </div>
                   <button onClick={() => openRegistroModal('Red de Líderes')} className="w-full bg-blue-50 hover:bg-blue-100 text-blue-800 font-semibold py-3 rounded-xl text-sm transition-colors duration-200 cursor-pointer">
-                    {t.verActividades}
+                    {t.ctaEje4}
                   </button>
                 </div>
               </div>
             </div>
-          )}
-
-
-          {activeTab === 'eje1' && (
-            <div className="grid lg:grid-cols-3 gap-8 items-start">
-              <div className="bg-white rounded-3xl overflow-hidden shadow-xl border-t-8 border-teal-400 flex flex-col justify-between">
-                <div>
-                  <div className="h-44 w-full relative overflow-hidden bg-teal-50">
-                    <img src={fotoJuntos} alt="Juntos Somos Más" className="w-full h-full object-cover" loading="lazy" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/55 via-transparent to-transparent"></div>
-                    <img src={logoEje1} alt="Logo Juntos Somos Más" className="absolute bottom-3 left-3 h-10 w-auto object-contain bg-white/95 rounded-xl p-1.5 shadow-sm" loading="lazy" />
-                  </div>
-                  <div className="p-7">
-                    <span className="text-xs font-black uppercase tracking-widest text-teal-700 bg-teal-50 px-3.5 py-1 rounded-full mb-3 inline-block">{t.eje1Badge}</span>
-                    <h3 className="text-2xl font-bold text-slate-900 mb-1">Juntos Somos Más</h3>
-                    <p className="text-xs font-semibold text-teal-600 mb-4">{t.eje1Sub}</p>
-                    <p className="text-slate-600 text-sm mb-6 leading-relaxed">
-                      {t.eje1Desc}
-                    </p>
-                  </div>
-                </div>
-                <div className="px-7 pb-7">
-                  <button onClick={() => openRegistroModal('Juntos Somos Más')} className="w-full bg-teal-50 hover:bg-teal-100 text-teal-800 font-semibold py-3 rounded-xl text-sm transition-colors duration-200 cursor-pointer">
-                    {t.verActividades}
-                  </button>
-                </div>
-              </div>
-              <div className="lg:col-span-2 grid sm:grid-cols-3 gap-4">
-                <div className="bg-white p-6 rounded-3xl shadow-xl border border-teal-100 flex flex-col justify-between text-center">
-                  <div>
-                    <h4 className="font-black text-slate-900 mb-2">Instagram</h4>
-                    <p className="text-xs text-slate-600 italic mb-4">{t.frasesEje1.ig}</p>
-                  </div>
-                  <a href="https://www.instagram.com/juntossomosmasmexico" target="_blank" rel="noopener noreferrer" className="bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold py-2.5 px-4 rounded-xl transition-colors">{t.visitarPerfil}</a>
-                </div>
-                <div className="bg-white p-6 rounded-3xl shadow-xl border border-teal-100 flex flex-col justify-between text-center">
-                  <div>
-                    <h4 className="font-black text-slate-900 mb-2">TikTok</h4>
-                    <p className="text-xs text-slate-600 italic mb-4">{t.frasesEje1.tt}</p>
-                  </div>
-                  <a href="https://www.tiktok.com/@juntossomosmasmexico" target="_blank" rel="noopener noreferrer" className="bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold py-2.5 px-4 rounded-xl transition-colors">{t.visitarPerfil}</a>
-                </div>
-                <div className="bg-white p-6 rounded-3xl shadow-xl border border-teal-100 flex flex-col justify-between text-center">
-                  <div>
-                    <h4 className="font-black text-slate-900 mb-2">Facebook</h4>
-                    <p className="text-xs text-slate-600 italic mb-4">{t.frasesEje1.fb}</p>
-                  </div>
-                  <a href="https://www.facebook.com/JuntosSomosMasMexico" target="_blank" rel="noopener noreferrer" className="bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold py-2.5 px-4 rounded-xl transition-colors">{t.visitarPerfil}</a>
-                </div>
-              </div>
-            </div>
-          )}
-
-
-          {activeTab === 'eje2' && (
-            <div className="grid lg:grid-cols-3 gap-8 items-start">
-              <div className="bg-white rounded-3xl overflow-hidden shadow-xl border-t-8 border-lime-500 flex flex-col justify-between">
-                <div>
-                  <div className="h-44 w-full flex items-center justify-center p-6 bg-gradient-to-br from-emerald-600 via-lime-600 to-teal-700">
-                    <img src={logoEje2} alt="EcoImpacto México" className="max-h-24 w-auto object-contain bg-white/95 rounded-2xl p-3 shadow-md" loading="lazy" />
-                  </div>
-                  <div className="p-7">
-                    <span className="text-xs font-black uppercase tracking-widest text-lime-700 bg-lime-50 px-3.5 py-1 rounded-full mb-3 inline-block">{t.eje2Badge}</span>
-                    <h3 className="text-2xl font-bold text-slate-900 mb-1">EcoImpacto México</h3>
-                    <p className="text-xs font-semibold text-lime-600 mb-4">{t.eje2Sub}</p>
-                    <p className="text-slate-600 text-sm mb-6 leading-relaxed">
-                      {t.eje2Desc}
-                    </p>
-                  </div>
-                </div>
-                <div className="px-7 pb-7">
-                  <button onClick={() => openRegistroModal('EcoImpacto México')} className="w-full bg-lime-50 hover:bg-lime-100 text-lime-800 font-semibold py-3 rounded-xl text-sm transition-colors duration-200 cursor-pointer">
-                    {t.verActividades}
-                  </button>
-                </div>
-              </div>
-              <div className="lg:col-span-2 grid sm:grid-cols-3 gap-4">
-                <div className="bg-white p-6 rounded-3xl shadow-xl border border-lime-100 flex flex-col justify-between text-center">
-                  <div>
-                    <h4 className="font-black text-slate-900 mb-2">Instagram</h4>
-                    <p className="text-xs text-slate-600 italic mb-4">{t.frasesEje2.ig}</p>
-                  </div>
-                  <a href="https://www.instagram.com/ecoimpacto.mx" target="_blank" rel="noopener noreferrer" className="bg-lime-600 hover:bg-lime-700 text-white text-xs font-bold py-2.5 px-4 rounded-xl transition-colors">{t.visitarPerfil}</a>
-                </div>
-                <div className="bg-white p-6 rounded-3xl shadow-xl border border-lime-100 flex flex-col justify-between text-center">
-                  <div>
-                    <h4 className="font-black text-slate-900 mb-2">TikTok</h4>
-                    <p className="text-xs text-slate-600 italic mb-4">{t.frasesEje2.tt}</p>
-                  </div>
-                  <a href="https://www.tiktok.com/@ecoimpactomx" target="_blank" rel="noopener noreferrer" className="bg-lime-600 hover:bg-lime-700 text-white text-xs font-bold py-2.5 px-4 rounded-xl transition-colors">{t.visitarPerfil}</a>
-                </div>
-                <div className="bg-white p-6 rounded-3xl shadow-xl border border-lime-100 flex flex-col justify-between text-center">
-                  <div>
-                    <h4 className="font-black text-slate-900 mb-2">Facebook</h4>
-                    <p className="text-xs text-slate-600 italic mb-4">{t.frasesEje2.fb}</p>
-                  </div>
-                  <a href="https://www.facebook.com/ecoimpacto.mx" target="_blank" rel="noopener noreferrer" className="bg-lime-600 hover:bg-lime-700 text-white text-xs font-bold py-2.5 px-4 rounded-xl transition-colors">{t.visitarPerfil}</a>
-                </div>
-              </div>
-            </div>
-          )}
-
-
-          {activeTab === 'eje3' && (
-            <div className="grid lg:grid-cols-3 gap-8 items-start">
-              <div className="bg-white rounded-3xl overflow-hidden shadow-xl border-t-8 border-orange-500 flex flex-col justify-between">
-                <div>
-                  <div className="h-44 w-full flex items-center justify-center p-6 bg-gradient-to-br from-orange-500 via-amber-500 to-rose-600">
-                    <img src={logoEje3} alt="Zoolidario México" className="max-h-24 w-auto object-contain bg-white/95 rounded-2xl p-3 shadow-md" loading="lazy" />
-                  </div>
-                  <div className="p-7">
-                    <span className="text-xs font-black uppercase tracking-widest text-orange-700 bg-orange-50 px-3.5 py-1 rounded-full mb-3 inline-block">{t.eje3Badge}</span>
-                    <h3 className="text-2xl font-bold text-slate-900 mb-1">Zoolidario México</h3>
-                    <p className="text-xs font-semibold text-orange-600 mb-4">{t.eje3Sub}</p>
-                    <p className="text-slate-600 text-sm mb-6 leading-relaxed">
-                      {t.eje3Desc}
-                    </p>
-                  </div>
-                </div>
-                <div className="px-7 pb-7">
-                  <button onClick={() => openRegistroModal('Zoolidario México')} className="w-full bg-orange-50 hover:bg-orange-100 text-orange-800 font-semibold py-3 rounded-xl text-sm transition-colors duration-200 cursor-pointer">
-                    {t.verActividades}
-                  </button>
-                </div>
-              </div>
-              <div className="lg:col-span-2 grid sm:grid-cols-3 gap-4">
-                <div className="bg-white p-6 rounded-3xl shadow-xl border border-orange-100 flex flex-col justify-between text-center">
-                  <div>
-                    <h4 className="font-black text-slate-900 mb-2">Instagram</h4>
-                    <p className="text-xs text-slate-600 italic mb-4">{t.frasesEje3.ig}</p>
-                  </div>
-                  <a href="https://www.instagram.com/zoolidariomx" target="_blank" rel="noopener noreferrer" className="bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold py-2.5 px-4 rounded-xl transition-colors">{t.visitarPerfil}</a>
-                </div>
-                <div className="bg-white p-6 rounded-3xl shadow-xl border border-orange-100 flex flex-col justify-between text-center">
-                  <div>
-                    <h4 className="font-black text-slate-900 mb-2">TikTok</h4>
-                    <p className="text-xs text-slate-600 italic mb-4">{t.frasesEje3.tt}</p>
-                  </div>
-                  <a href="https://www.tiktok.com/@zoolidariomx" target="_blank" rel="noopener noreferrer" className="bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold py-2.5 px-4 rounded-xl transition-colors">{t.visitarPerfil}</a>
-                </div>
-                <div className="bg-white p-6 rounded-3xl shadow-xl border border-orange-100 flex flex-col justify-between text-center">
-                  <div>
-                    <h4 className="font-black text-slate-900 mb-2">Facebook</h4>
-                    <p className="text-xs text-slate-600 italic mb-4">{t.frasesEje3.fb}</p>
-                  </div>
-                  <a href="https://www.facebook.com/zoolidariomx" target="_blank" rel="noopener noreferrer" className="bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold py-2.5 px-4 rounded-xl transition-colors">{t.visitarPerfil}</a>
-                </div>
-              </div>
-            </div>
-          )}
-
-
-          {activeTab === 'eje4' && (
-            <div className="grid lg:grid-cols-3 gap-8 items-start">
-              <div className="bg-white rounded-3xl overflow-hidden shadow-xl border-t-8 border-blue-600 flex flex-col justify-between">
-                <div>
-                  <div className="h-44 w-full relative overflow-hidden bg-blue-50">
-                    <img src={fotoLideres} alt="Red de Líderes" className="w-full h-full object-cover" loading="lazy" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/55 via-transparent to-transparent"></div>
-                    <img src={logoEje4} alt="Logo Red de Líderes" className="absolute bottom-3 left-3 h-10 w-auto object-contain bg-white/95 rounded-xl p-1.5 shadow-sm" loading="lazy" />
-                  </div>
-                  <div className="p-7">
-                    <span className="text-xs font-black uppercase tracking-widest text-blue-700 bg-blue-50 px-3.5 py-1 rounded-full mb-3 inline-block">{t.eje4Badge}</span>
-                    <h3 className="text-2xl font-bold text-slate-900 mb-1">Red de Líderes</h3>
-                    <p className="text-xs font-semibold text-blue-600 mb-4">{t.eje4Sub}</p>
-                    <p className="text-slate-600 text-sm mb-6 leading-relaxed">
-                      {t.eje4Desc}
-                    </p>
-                  </div>
-                </div>
-                <div className="px-7 pb-7">
-                  <button onClick={() => openRegistroModal('Red de Líderes')} className="w-full bg-blue-50 hover:bg-blue-100 text-blue-800 font-semibold py-3 rounded-xl text-sm transition-colors duration-200 cursor-pointer">
-                    {t.verActividades}
-                  </button>
-                </div>
-              </div>
-              <div className="lg:col-span-2 grid sm:grid-cols-3 gap-4">
-                <div className="bg-white p-6 rounded-3xl shadow-xl border border-blue-100 flex flex-col justify-between text-center">
-                  <div>
-                    <h4 className="font-black text-slate-900 mb-2">Instagram</h4>
-                    <p className="text-xs text-slate-600 italic mb-4">{t.frasesEje4.ig}</p>
-                  </div>
-                  <a href="https://www.instagram.com/redlideresmexico" target="_blank" rel="noopener noreferrer" className="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold py-2.5 px-4 rounded-xl transition-colors">{t.visitarPerfil}</a>
-                </div>
-                <div className="bg-white p-6 rounded-3xl shadow-xl border border-blue-100 flex flex-col justify-between text-center">
-                  <div>
-                    <h4 className="font-black text-slate-900 mb-2">TikTok</h4>
-                    <p className="text-xs text-slate-600 italic mb-4">{t.frasesEje4.tt}</p>
-                  </div>
-                  <a href="https://www.tiktok.com/@redlideresmexico" target="_blank" rel="noopener noreferrer" className="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold py-2.5 px-4 rounded-xl transition-colors">{t.visitarPerfil}</a>
-                </div>
-                <div className="bg-white p-6 rounded-3xl shadow-xl border border-blue-100 flex flex-col justify-between text-center">
-                  <div>
-                    <h4 className="font-black text-slate-900 mb-2">Facebook</h4>
-                    <p className="text-xs text-slate-600 italic mb-4">{t.frasesEje4.fb}</p>
-                  </div>
-                  <a href="https://www.facebook.com/redlideresmexico" target="_blank" rel="noopener noreferrer" className="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold py-2.5 px-4 rounded-xl transition-colors">{t.visitarPerfil}</a>
-                </div>
-              </div>
-            </div>
-          )}
         </div>
       </section>
 
@@ -2476,6 +2335,50 @@ export default function App() {
             >
               {t.privacidadCerrar}
             </button>
+          </div>
+        </div>
+      )}
+
+
+      {/* Visor de galería: Visita al relleno sanitario */}
+      {galeriaFoto !== null && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-sm p-4" onClick={cerrarGaleria}>
+          <div className="relative max-w-4xl w-full" onClick={(e) => e.stopPropagation()}>
+            <button
+              type="button"
+              onClick={cerrarGaleria}
+              aria-label={t.galeriaCerrar}
+              className="absolute top-2 right-2 z-10 w-10 h-10 rounded-full bg-white text-slate-900 text-lg font-black flex items-center justify-center shadow-lg hover:bg-slate-200 transition-colors cursor-pointer"
+            >
+              ✕
+            </button>
+            <img
+              src={fotosRelleno[galeriaFoto]}
+              alt={t.actRellenoTitulo}
+              className="w-full max-h-[68vh] object-contain rounded-2xl shadow-2xl bg-black"
+            />
+            <button
+              type="button"
+              onClick={fotoAnterior}
+              aria-label={t.galeriaAnterior}
+              className="absolute left-2 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/90 text-slate-900 text-2xl font-black flex items-center justify-center shadow-lg hover:bg-white transition-colors cursor-pointer"
+            >
+              ‹
+            </button>
+            <button
+              type="button"
+              onClick={fotoSiguiente}
+              aria-label={t.galeriaSiguiente}
+              className="absolute right-2 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/90 text-slate-900 text-2xl font-black flex items-center justify-center shadow-lg hover:bg-white transition-colors cursor-pointer"
+            >
+              ›
+            </button>
+            <p className="text-white text-center text-sm sm:text-lg italic leading-relaxed mt-5 max-w-2xl mx-auto">
+              &ldquo;{t.actRellenoFrase}&rdquo;
+            </p>
+            <p className="text-slate-400 text-xs text-center mt-2 font-bold tracking-widest">
+              {galeriaFoto + 1} / {fotosRelleno.length}
+            </p>
           </div>
         </div>
       )}
