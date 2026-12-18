@@ -15,6 +15,11 @@ import fotoRelleno1 from './assets/extra-donacion-ropa.avif';
 import fotoRelleno2 from './assets/extra-servicio.avif';
 import fotoRelleno3 from './assets/extra-voluntarias.avif';
 import fotoRelleno4 from './assets/extra-yeshua-carpa.avif';
+import fotoRellenoPasada1 from './assets/RellenoSanitario2026-1.avif';
+import fotoRellenoPasada2 from './assets/RellenoSanitario2026-2.avif';
+import fotoRellenoPasada3 from './assets/RellenoSanitario2026-3.avif';
+import fotoRellenoPasada4 from './assets/RellenoSanitario2026-4.avif';
+import fotoRellenoPasada5 from './assets/RellenoSanitario2026-5.avif';
 import logoAliadoMmVerdugo from './assets/aliado-mm-verdugo.png';
 import logoAliadoCoco from './assets/aliado-coco.png';
 import logoAliadoVoces from './assets/aliado-voces.png';
@@ -306,7 +311,17 @@ const translations = {
     actRellenoTitulo: "Visita al relleno sanitario",
     actRellenoFecha: "12 de diciembre de 2026",
     actRellenoDesc: "Llevamos apoyos, alimentos y compañía a las familias que viven y trabajan en la zona del relleno sanitario de Tijuana, junto a organizaciones aliadas y voluntariado de la comunidad.",
-    actRellenoFrase: "Detrás de cada apoyo hay una familia que merece ser vista con dignidad: fuimos a acompañar, a escuchar y a sumar.",
+    actRellenoFrases: [
+      "Cada despensa entregada es una mesa que esa noche no quedó vacía.",
+      "Aquí nadie sobra: cada par de manos suma para que la ayuda llegue más lejos.",
+      "Escuchar antes de dar: así se conoce lo que una familia de verdad necesita.",
+      "La dignidad no se entrega en bolsas: se reconoce mirando a los ojos.",
+      "Volvimos con las manos vacías y el corazón lleno; por eso hay que regresar.",
+      "La ropa que ya no usas puede abrigar a alguien que duerme entre cartones.",
+      "Servir un plato caliente también es decirle a alguien: importas.",
+      "El voluntariado es tiempo, y el tiempo es lo más valioso que podemos regalar.",
+      "Bajo una carpa sencilla cabe la solidaridad de todo un barrio."
+    ],
     actRellenoVerMas: "Ver más fotos",
     galeriaCerrar: "Cerrar galería",
     galeriaAnterior: "Foto anterior",
@@ -509,7 +524,17 @@ const translations = {
     actRellenoTitulo: "Visit to the sanitary landfill community",
     actRellenoFecha: "December 12, 2026",
     actRellenoDesc: "We brought supplies, food, and companionship to the families who live and work around Tijuana's sanitary landfill, together with allied organizations and community volunteers.",
-    actRellenoFrase: "Behind every act of support there is a family that deserves to be seen with dignity: we went to accompany, to listen, and to lend a hand.",
+    actRellenoFrases: [
+      "Every food parcel delivered is a table that did not stay empty that night.",
+      "No one is extra here: every pair of hands helps the aid reach further.",
+      "Listen before giving: that is how you learn what a family truly needs.",
+      "Dignity is not handed out in bags: it is recognized by looking people in the eye.",
+      "We came back with empty hands and a full heart; that is why we must return.",
+      "The clothes you no longer wear can keep someone who sleeps among cardboard warm.",
+      "Serving a hot meal is also a way of telling someone: you matter.",
+      "Volunteering is time, and time is the most valuable thing we can give.",
+      "Under a simple tent fits the solidarity of an entire neighborhood."
+    ],
     actRellenoVerMas: "See more photos",
     galeriaCerrar: "Close gallery",
     galeriaAnterior: "Previous photo",
@@ -949,7 +974,17 @@ export default function App() {
   }, [registroModalOpen, privacidadOpen, modalOpen, galeriaFoto]);
 
 
-  const fotosRelleno = [fotoRelleno1, fotoRelleno2, fotoRelleno3, fotoRelleno4];
+  const fotosRelleno = [
+    fotoRellenoPasada1,
+    fotoRellenoPasada2,
+    fotoRellenoPasada3,
+    fotoRellenoPasada4,
+    fotoRellenoPasada5,
+    fotoRelleno1,
+    fotoRelleno2,
+    fotoRelleno3,
+    fotoRelleno4
+  ];
   const cerrarGaleria = () => setGaleriaFoto(null);
   const fotoAnterior = () =>
     setGaleriaFoto((actual) => (actual === null ? actual : (actual + fotosRelleno.length - 1) % fotosRelleno.length));
@@ -1078,44 +1113,30 @@ export default function App() {
         <div className="grid lg:grid-cols-2 gap-8 items-stretch max-w-6xl mx-auto">
           {/* Actividad realizada: Visita al relleno sanitario — 12 de diciembre de 2026 */}
           <article className="bg-white rounded-3xl overflow-hidden shadow-xl shadow-slate-200/60 border border-slate-200/80 flex flex-col hover:shadow-2xl transition-shadow duration-300">
-            <div className="grid grid-cols-2 gap-1.5 p-1.5 pb-0">
-              <button type="button" onClick={() => setGaleriaFoto(0)} className="col-span-2 block w-full cursor-pointer" aria-label={t.actRellenoTitulo}>
-                <img
-                  src={fotoRelleno1}
-                  alt="Visita al relleno sanitario de Tijuana"
-                  className="h-52 sm:h-60 w-full object-cover rounded-t-2xl hover:opacity-95 transition-opacity duration-200"
-                  loading="lazy"
-                />
-              </button>
-              <button type="button" onClick={() => setGaleriaFoto(1)} className="block w-full cursor-pointer" aria-label={t.actRellenoTitulo}>
-                <img
-                  src={fotoRelleno2}
-                  alt="Entrega de apoyos en el relleno sanitario"
-                  className="h-28 sm:h-32 w-full object-cover hover:opacity-95 transition-opacity duration-200"
-                  loading="lazy"
-                />
-              </button>
-              <button type="button" onClick={() => setGaleriaFoto(2)} className="block w-full cursor-pointer" aria-label={t.actRellenoTitulo}>
-                <img
-                  src={fotoRelleno3}
-                  alt="Voluntariado de Impactemos México en el relleno sanitario"
-                  className="h-28 sm:h-32 w-full object-cover hover:opacity-95 transition-opacity duration-200"
-                  loading="lazy"
-                />
-              </button>
-              <button type="button" onClick={() => setGaleriaFoto(3)} className="col-span-2 block w-full cursor-pointer" aria-label={t.actRellenoTitulo}>
-                <img
-                  src={fotoRelleno4}
-                  alt="Familias de la zona del relleno sanitario"
-                  className="h-28 sm:h-36 w-full object-cover hover:opacity-95 transition-opacity duration-200"
-                  loading="lazy"
-                />
-              </button>
+            <div className="marquee-viewport pt-1.5">
+              <div className="marquee-track marquee-track-fotos">
+                {[...fotosRelleno, ...fotosRelleno].map((foto, i) => (
+                  <button
+                    key={i}
+                    type="button"
+                    onClick={() => setGaleriaFoto(i % fotosRelleno.length)}
+                    className="block shrink-0 cursor-pointer px-0.5"
+                    aria-label={t.actRellenoTitulo}
+                  >
+                    <img
+                      src={foto}
+                      alt={t.actRellenoTitulo}
+                      className="h-44 sm:h-52 w-60 sm:w-72 object-cover rounded-xl hover:opacity-95 transition-opacity duration-200"
+                      loading="lazy"
+                    />
+                  </button>
+                ))}
+              </div>
             </div>
             <div className="p-7 sm:p-8 flex flex-col grow">
               <div className="flex flex-wrap items-center gap-2 mb-3">
                 <span className="text-xs font-black uppercase tracking-widest text-teal-700 bg-teal-50 px-3.5 py-1 rounded-full">{t.actRealizadaBadge}</span>
-                <span className="text-xs font-bold text-slate-500">🗓️ {t.actRellenoFecha}</span>
+                <span className="text-xs font-bold text-slate-500">{t.actRellenoFecha}</span>
               </div>
               <h3 className="text-2xl font-black text-slate-900 mb-2">{t.actRellenoTitulo}</h3>
               <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
@@ -1128,7 +1149,7 @@ export default function App() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm px-6 py-3 rounded-xl shadow-md transition-all duration-200 hover:-translate-y-0.5"
                 >
-                  📸 {t.actRellenoVerMas}
+                  {t.actRellenoVerMas}
                   <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
                     <path d="M7 17L17 7M9 7h8v8" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
@@ -1139,22 +1160,22 @@ export default function App() {
 
 
           {/* Próxima actividad: Albergue Las Memorias — 20 de diciembre de 2026 */}
-          <article className="bg-gradient-to-br from-[#0066FF] via-blue-800 to-blue-950 text-white rounded-3xl p-8 sm:p-10 shadow-xl shadow-blue-900/30 border border-blue-800 flex flex-col justify-between hover:shadow-2xl transition-shadow duration-300">
+          <article className="bg-gradient-to-br from-[#0066FF] via-blue-800 to-blue-950 text-white rounded-3xl p-6 sm:p-7 shadow-xl shadow-blue-900/30 border border-blue-800 flex flex-col justify-between hover:shadow-2xl transition-shadow duration-300">
             <div>
               <div className="flex flex-wrap items-center gap-2 mb-3">
                 <span className="text-xs font-black uppercase tracking-widest text-white bg-white/15 px-3.5 py-1 rounded-full">{t.actProximaBadge}</span>
-                <span className="text-xs font-bold text-blue-200">🗓️ {t.actAlbergueFecha}</span>
+                <span className="text-xs font-bold text-blue-200">{t.actAlbergueFecha}</span>
               </div>
-              <h3 className="text-2xl sm:text-3xl font-black text-white mb-2">{t.actAlbergueTitulo}</h3>
-              <p className="text-blue-100 text-base leading-relaxed mb-8">
+              <h3 className="text-2xl font-black text-white mb-2">{t.actAlbergueTitulo}</h3>
+              <p className="text-blue-100 text-sm sm:text-base leading-relaxed mb-5">
                 {t.actAlbergueDesc}
               </p>
-              <div className="pt-5 border-t border-white/20">
-                <p className="text-[11px] font-black uppercase tracking-widest text-blue-200 mb-3">{t.actAlbergueColab}</p>
-                <div className="flex items-start gap-6 flex-wrap">
+              <div className="pt-4 border-t border-white/20">
+                <p className="text-[11px] font-black uppercase tracking-widest text-blue-200 mb-2">{t.actAlbergueColab}</p>
+                <div className="flex items-start gap-5 flex-wrap">
                   {aliados.slice(0, 3).map((aliado) => (
                     <div key={aliado.nombre} className="flex flex-col items-center w-24">
-                      <div className="h-10 sm:h-12 flex items-center justify-center">
+                      <div className="h-9 sm:h-10 flex items-center justify-center">
                         <img
                           src={aliado.logo}
                           alt={aliado.nombre}
@@ -1162,23 +1183,23 @@ export default function App() {
                           loading="lazy"
                         />
                       </div>
-                      <span className="text-[10px] text-blue-100 font-semibold mt-1.5 text-center leading-tight">{aliado.nombre}</span>
+                      <span className="text-[10px] text-blue-100 font-semibold mt-1 text-center leading-tight">{aliado.nombre}</span>
                     </div>
                   ))}
                 </div>
               </div>
             </div>
             <div>
-              <div className="flex justify-center items-center gap-3 flex-wrap">
+              <div className="flex justify-center items-center gap-2.5 flex-wrap">
               <a
                 href="https://www.instagram.com/impactemosmx"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram"
                 title="Instagram"
-                className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-amber-500 via-rose-500 to-purple-600 text-white flex items-center justify-center shadow-md hover:scale-110 transition-transform duration-200"
+                className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-amber-500 via-rose-500 to-purple-600 text-white flex items-center justify-center shadow-md hover:scale-110 transition-transform duration-200"
               >
-                <RedSocialIcono red="Instagram" className="w-5 h-5" />
+                <RedSocialIcono red="Instagram" className="w-[18px] h-[18px]" />
               </a>
               <a
                 href="https://www.facebook.com/impactemosmx"
@@ -1186,9 +1207,9 @@ export default function App() {
                 rel="noopener noreferrer"
                 aria-label="Facebook"
                 title="Facebook"
-                className="w-12 h-12 rounded-2xl bg-blue-600 text-white flex items-center justify-center shadow-md hover:scale-110 transition-transform duration-200"
+                className="w-10 h-10 rounded-2xl bg-blue-600 text-white flex items-center justify-center shadow-md hover:scale-110 transition-transform duration-200"
               >
-                <RedSocialIcono red="Facebook" className="w-5 h-5" />
+                <RedSocialIcono red="Facebook" className="w-[18px] h-[18px]" />
               </a>
               <a
                 href="https://www.tiktok.com/@impactemosmx"
@@ -1196,9 +1217,9 @@ export default function App() {
                 rel="noopener noreferrer"
                 aria-label="TikTok"
                 title="TikTok"
-                className="w-12 h-12 rounded-2xl bg-slate-900 text-white flex items-center justify-center shadow-md hover:scale-110 transition-transform duration-200"
+                className="w-10 h-10 rounded-2xl bg-slate-900 text-white flex items-center justify-center shadow-md hover:scale-110 transition-transform duration-200"
               >
-                <RedSocialIcono red="TikTok" className="w-5 h-5" />
+                <RedSocialIcono red="TikTok" className="w-[18px] h-[18px]" />
               </a>
               <a
                 href="https://www.youtube.com/@impactemosmx"
@@ -1206,9 +1227,9 @@ export default function App() {
                 rel="noopener noreferrer"
                 aria-label="YouTube"
                 title="YouTube"
-                className="w-12 h-12 rounded-2xl bg-red-600 text-white flex items-center justify-center shadow-md hover:scale-110 transition-transform duration-200"
+                className="w-10 h-10 rounded-2xl bg-red-600 text-white flex items-center justify-center shadow-md hover:scale-110 transition-transform duration-200"
               >
-                <RedSocialIcono red="YouTube" className="w-5 h-5" />
+                <RedSocialIcono red="YouTube" className="w-[18px] h-[18px]" />
               </a>
             </div>
               <button
@@ -1218,7 +1239,7 @@ export default function App() {
                     lang === 'es' ? "Voluntariado general / Próximas actividades" : "General volunteering / Upcoming activities"
                   )
                 }
-                className="w-full bg-[#0066FF] hover:bg-blue-700 text-white font-bold px-8 py-4 rounded-full shadow-md shadow-blue-500/25 transition-all duration-300 hover:-translate-y-0.5 active:scale-95 cursor-pointer mt-6"
+                className="w-full bg-[#0066FF] hover:bg-blue-700 text-white font-bold px-8 py-3 rounded-full shadow-md shadow-blue-500/25 transition-all duration-300 hover:-translate-y-0.5 active:scale-95 cursor-pointer mt-4"
               >
                 {t.actAlbergueBtn}
               </button>
@@ -1430,9 +1451,6 @@ export default function App() {
         <div className="grid md:grid-cols-2 gap-8 items-stretch mb-24">
           <div className="bg-white p-8 sm:p-10 rounded-3xl shadow-xl shadow-slate-200/50 border border-slate-100 flex flex-col justify-between hover:shadow-2xl transition-shadow duration-300">
             <div>
-              <div className="w-14 h-14 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center text-2xl mb-6 shadow-xs">
-                🎯
-              </div>
               <h3 className="text-2xl font-bold text-slate-900 mb-3">{t.misionTitulo}</h3>
               <p className="text-slate-600 leading-relaxed">
                 {t.misionDesc}
@@ -1446,9 +1464,6 @@ export default function App() {
 
           <div className="bg-gradient-to-br from-slate-900 to-blue-950 text-white p-8 sm:p-10 rounded-3xl shadow-xl flex flex-col justify-between hover:shadow-2xl transition-shadow duration-300">
             <div>
-              <div className="w-14 h-14 rounded-2xl bg-white/10 text-teal-400 flex items-center justify-center text-2xl mb-6 backdrop-blur-md shadow-xs">
-                🔭
-              </div>
               <h3 className="text-2xl font-bold mb-3">{t.visionTitulo}</h3>
               <p className="text-slate-300 leading-relaxed font-light">
                 {t.visionDesc}
@@ -2374,7 +2389,7 @@ export default function App() {
               ›
             </button>
             <p className="text-white text-center text-sm sm:text-lg italic leading-relaxed mt-5 max-w-2xl mx-auto">
-              &ldquo;{t.actRellenoFrase}&rdquo;
+              {t.actRellenoFrases[galeriaFoto]}
             </p>
             <p className="text-slate-400 text-xs text-center mt-2 font-bold tracking-widest">
               {galeriaFoto + 1} / {fotosRelleno.length}
