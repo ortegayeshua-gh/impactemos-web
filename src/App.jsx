@@ -297,7 +297,7 @@ const translations = {
     btnDona: "Dona",
     heroTitulo: "Unidos por el cambio",
     heroSubtitulo: "Asociación civil enfocada en el desarrollo comunitario, asistencia social, protección ambiental, bienestar animal y participación cívica.",
-    heroBtnActividad: "🌟 Ver Acciones con impacto",
+    heroBtnActividad: "Ver Acciones con impacto",
     heroBtnEjes: "Conoce nuestros 4 ejes",
 
 
@@ -510,7 +510,7 @@ const translations = {
     btnDona: "Donate",
     heroTitulo: "United for Change",
     heroSubtitulo: "Civil association focused on community development, social assistance, environmental protection, animal welfare, and civic participation.",
-    heroBtnActividad: "🌟 View Actions with Impact",
+    heroBtnActividad: "View Actions with Impact",
     heroBtnEjes: "Explore our 4 pillars",
 
 
@@ -1759,9 +1759,6 @@ export default function App() {
 
         <div className="grid md:grid-cols-3 gap-8">
           <div className="bg-white p-8 rounded-3xl shadow-xl border border-slate-100 text-center hover:-translate-y-1 transition-all duration-300">
-            <div className="w-16 h-16 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center text-3xl mx-auto mb-6 shadow-xs">
-              📍
-            </div>
             <h4 className="text-xl font-bold text-slate-900 mb-2">{t.ubicacionTitulo}</h4>
             <p className="text-slate-600 text-sm leading-relaxed">
               {t.ubicacionTexto}
@@ -1770,9 +1767,6 @@ export default function App() {
 
 
           <div className="bg-white p-8 rounded-3xl shadow-xl border border-slate-100 text-center hover:-translate-y-1 transition-all duration-300">
-            <div className="w-16 h-16 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center text-3xl mx-auto mb-6 shadow-xs">
-              ✉️
-            </div>
             <h4 className="text-xl font-bold text-slate-900 mb-2">{t.correoTitulo}</h4>
             <p className="text-slate-600 text-sm mt-1">
               <a href="mailto:contacto@impactemosmx.org" className="text-blue-600 underline font-semibold hover:text-blue-700">contacto@impactemosmx.org</a>
@@ -1783,9 +1777,6 @@ export default function App() {
           {/* Tarjeta de Redes Sociales con Iconos de cada red */}
           <div className="bg-white p-8 rounded-3xl shadow-xl border border-slate-100 text-center hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
             <div>
-              <div className="w-16 h-16 rounded-2xl bg-pink-50 text-pink-600 flex items-center justify-center text-3xl mx-auto mb-4 shadow-xs">
-                🌐
-              </div>
               <h4 className="text-xl font-bold text-slate-900 mb-3">{t.redesTitulo}</h4>
               <p className="text-slate-500 text-xs mb-4">{t.redesSub}</p>
             </div>
