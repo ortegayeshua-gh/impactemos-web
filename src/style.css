@@ -1,18 +1,64 @@
 @import "tailwindcss";
 
+
 @theme {
-  --color-impactemos-dark: #111827;
-  --color-impactemos-blue: #0066FF;
+ --color-impactemos-dark: #111827;
+ --color-impactemos-blue: #0066FF;
 
-  --color-eje1-primary: #2DD4BF;
-  --color-eje1-dark: #1E293B;
 
-  --color-eje2-light: #84CC16;
-  --color-eje2-dark: #065F46;
+ --color-eje1-primary: #2DD4BF;
+ --color-eje1-dark: #1E293B;
 
-  --color-eje3-primary: #F97316;
-  --color-eje3-light: #FB923C;
 
-  --color-eje4-light: #3B82F6;
-  --color-eje4-dark: #1E3A8A;
+ --color-eje2-light: #84CC16;
+ --color-eje2-dark: #065F46;
+
+
+ --color-eje3-primary: #F97316;
+ --color-eje3-light: #FB923C;
+
+
+ --color-eje4-light: #3B82F6;
+ --color-eje4-dark: #1E3A8A;
 }
+
+
+/* Pasarela de aliados: marquesina horizontal infinita en dos filas */
+@keyframes marquee-izquierda {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marquee-derecha {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.marquee-viewport {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-izquierda 38s linear infinite;
+}
+
+.marquee-track-reversa {
+  animation-name: marquee-derecha;
+}
+
+.marquee-viewport:hover .marquee-track {
+  animation-play-state: paused;
+}
+

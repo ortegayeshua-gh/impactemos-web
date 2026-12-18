@@ -11,11 +11,10 @@ import fotoHero from './assets/hero-principal.avif';
 import fotoJuntos from './assets/eje-juntos-somos-mas.avif';
 import fotoLideres from './assets/eje-red-de-lideres.avif';
 import fotoDonar from './assets/seccion-donar.avif';
-import fotoRelleno1 from './assets/RellenoSanitario2026-1.avif';
-import fotoRelleno2 from './assets/RellenoSanitario2026-2.avif';
-import fotoRelleno3 from './assets/RellenoSanitario2026-3.avif';
-import fotoRelleno4 from './assets/RellenoSanitario2026-4.avif';
-import fotoRelleno5 from './assets/RellenoSanitario2026-5.avif';
+import fotoRelleno1 from './assets/extra-donacion-ropa.avif';
+import fotoRelleno2 from './assets/extra-servicio.avif';
+import fotoRelleno3 from './assets/extra-voluntarias.avif';
+import fotoRelleno4 from './assets/extra-yeshua-carpa.avif';
 import logoAliadoMmVerdugo from './assets/aliado-mm-verdugo.png';
 import logoAliadoCoco from './assets/aliado-coco.png';
 import logoAliadoVoces from './assets/aliado-voces.png';
@@ -98,6 +97,38 @@ const aliados = [
   { nombre: "SANTO", logo: logoAliadoSanto },
   { nombre: "Mexicanos Fuertes", logo: logoAliadoMexicanos }
 ];
+
+
+// Reparto de aliados en dos filas para la pasarela en movimiento
+const aliadosFila1 = aliados.slice(0, 5);
+const aliadosFila2 = aliados.slice(5);
+
+
+// Fila de logos en marquesina infinita (la lista se repite para un loop continuo)
+function FilaAliados({ lista, reversa = false }) {
+  const repetida = [...lista, ...lista, ...lista, ...lista];
+  return (
+    <div className="marquee-viewport">
+      <div className={`marquee-track ${reversa ? 'marquee-track-reversa' : ''}`}>
+        {repetida.map((aliado, i) => (
+          <div key={`${aliado.nombre}-${i}`} className="flex flex-col items-center shrink-0 w-36 sm:w-44 px-3">
+            <div className="h-11 sm:h-14 flex items-center justify-center">
+              <img
+                src={aliado.logo}
+                alt={aliado.nombre}
+                className="max-h-full w-auto object-contain"
+                loading="lazy"
+              />
+            </div>
+            <p className="text-slate-300 text-[11px] sm:text-xs font-semibold mt-2 leading-snug text-center">
+              {aliado.nombre}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 
 function RedSocialIcono({ red, className = "w-4 h-4" }) {
@@ -253,7 +284,7 @@ const initialFormState = {
 const translations = {
   es: {
     navInicio: "Inicio",
-    navProxima: "Próximas Actividades",
+    navProxima: "Nuevas Acciones",
     navQuienes: "Quiénes Somos",
     navEjes: "Cuatro Ejes",
     navContacto: "Contacto",
@@ -261,13 +292,13 @@ const translations = {
     btnDona: "Dona",
     heroTitulo: "Unidos por el cambio",
     heroSubtitulo: "Asociación civil enfocada en el desarrollo comunitario, asistencia social, protección ambiental, bienestar animal y participación cívica.",
-    heroBtnActividad: "🌟 Ver Próximas Actividades",
+    heroBtnActividad: "🌟 Ver Nuevas Acciones",
     heroBtnEjes: "Conoce nuestros 4 ejes",
 
 
-    // Encabezado de Próximas Actividades en pantalla principal
+    // Encabezado de Nuevas Acciones en pantalla principal
     proximasBadge: "Agenda Solidaria",
-    proximasTitulo: "Próximas Actividades",
+    proximasTitulo: "Nuevas Acciones",
     proximasSub: "Conoce nuestras próximas jornadas comunitarias y mantente atento a nuestras convocatorias.",
     proximasVacioTitulo: "Muy pronto anunciaremos nuestra próxima actividad.",
     proximasVacioSub: "Síguenos en redes sociales para enterarte.",
@@ -279,7 +310,8 @@ const translations = {
     actAlbergueTitulo: "Convivio en el Albergue Las Memorias",
     actAlbergueFecha: "Domingo 20 de diciembre de 2026",
     actAlbergueDesc: "Compartiremos un convivio navideño y entregaremos los regalos de las niñas y niños apadrinados del Albergue Las Memorias, en Tijuana.",
-    actAlbergueBtn: "Quiero sumarme", 
+    actAlbergueBtn: "Quiero sumarme",
+    actAlbergueColab: "En colaboración con:",
 
 
     quienesBadge: "Institucional",
@@ -370,6 +402,8 @@ const translations = {
     monto350Desc: "Una esterilización en jornada de Zoolidario",
     monto500Desc: "Útiles y mochila para un estudiante de Juntos Somos Más",
     montosBtn: "Donar con PayPal",
+    montoOtraTitulo: "Otra cantidad",
+    montoOtraDesc: "Aporta el monto que tú decidas",
     montosNota: "Los montos son ejemplos de lo que tu donativo puede lograr; los recursos se aplican donde más se necesitan.",
     aliadosBadge: "Alianzas",
     aliadosTitulo: "Aliados que se suman",
@@ -444,7 +478,7 @@ const translations = {
   },
   en: {
     navInicio: "Home",
-    navProxima: "Upcoming Activities",
+    navProxima: "New Actions",
     navQuienes: "About Us",
     navEjes: "Four Pillars",
     navContacto: "Contact",
@@ -452,13 +486,13 @@ const translations = {
     btnDona: "Donate",
     heroTitulo: "United for Change",
     heroSubtitulo: "Civil association focused on community development, social assistance, environmental protection, animal welfare, and civic participation.",
-    heroBtnActividad: "🌟 View Upcoming Activities",
+    heroBtnActividad: "🌟 View New Actions",
     heroBtnEjes: "Explore our 4 pillars",
 
 
-    // Encabezado de Próximas Actividades en pantalla principal
+    // Encabezado de Nuevas Acciones en pantalla principal
     proximasBadge: "Outreach Schedule",
-    proximasTitulo: "Upcoming Activities",
+    proximasTitulo: "New Actions",
     proximasSub: "Learn about our upcoming community drives and stay tuned for our calls to action.",
     proximasVacioTitulo: "We will announce our next activity very soon.",
     proximasVacioSub: "Follow us on social media to stay updated.",
@@ -470,7 +504,8 @@ const translations = {
     actAlbergueTitulo: "Gathering at Albergue Las Memorias",
     actAlbergueFecha: "Sunday, December 20, 2026",
     actAlbergueDesc: "We will share a Christmas gathering and deliver gifts to the sponsored children of Albergue Las Memorias, in Tijuana.",
-    actAlbergueBtn: "I want to join", 
+    actAlbergueBtn: "I want to join",
+    actAlbergueColab: "In collaboration with:",
 
 
     quienesBadge: "Institutional",
@@ -561,6 +596,8 @@ const translations = {
     monto350Desc: "A spay/neuter surgery at a Zoolidario drive",
     monto500Desc: "School supplies and a backpack for a Juntos Somos Más student",
     montosBtn: "Donate with PayPal",
+    montoOtraTitulo: "Another amount",
+    montoOtraDesc: "Contribute any amount you choose",
     montosNota: "Amounts are examples of what your donation can achieve; funds are applied where they are needed most.",
     aliadosBadge: "Partnerships",
     aliadosTitulo: "Allies who join us",
@@ -993,7 +1030,7 @@ export default function App() {
       </section>
 
 
-      {/* 3. SECCIÓN PRINCIPAL: Próximas Actividades */}
+      {/* 3. SECCIÓN PRINCIPAL: Nuevas Acciones */}
       <section id="proxima-actividad" className="py-24 px-6 max-w-7xl mx-auto">
         <div className="text-center max-w-3xl mx-auto mb-12">
           <span className="text-teal-600 font-bold text-sm tracking-widest uppercase bg-teal-50 px-3.5 py-1 rounded-full">
@@ -1033,13 +1070,7 @@ export default function App() {
               <img
                 src={fotoRelleno4}
                 alt="Familias de la zona del relleno sanitario"
-                className="h-28 sm:h-32 w-full object-cover"
-                loading="lazy"
-              />
-              <img
-                src={fotoRelleno5}
-                alt="Jornada comunitaria en el relleno sanitario"
-                className="h-28 sm:h-32 w-full object-cover"
+                className="col-span-2 h-28 sm:h-36 w-full object-cover"
                 loading="lazy"
               />
             </div>
@@ -1057,19 +1088,37 @@ export default function App() {
 
 
           {/* Próxima actividad: Albergue Las Memorias — 20 de diciembre de 2026 */}
-          <article className="bg-white rounded-3xl p-8 sm:p-10 shadow-xl shadow-slate-200/60 border border-slate-200/80 flex flex-col justify-between hover:shadow-2xl transition-shadow duration-300">
+          <article className="bg-gradient-to-br from-[#0066FF] via-blue-800 to-blue-950 text-white rounded-3xl p-8 sm:p-10 shadow-xl shadow-blue-900/30 border border-blue-800 flex flex-col justify-between hover:shadow-2xl transition-shadow duration-300">
             <div>
-              <div className="w-16 h-16 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center text-3xl mb-5">
+              <div className="w-16 h-16 rounded-2xl bg-white/15 text-white flex items-center justify-center text-3xl mb-5">
                 🎄
               </div>
               <div className="flex flex-wrap items-center gap-2 mb-3">
-                <span className="text-xs font-black uppercase tracking-widest text-blue-700 bg-blue-50 px-3.5 py-1 rounded-full">{t.actProximaBadge}</span>
-                <span className="text-xs font-bold text-slate-500">🗓️ {t.actAlbergueFecha}</span>
+                <span className="text-xs font-black uppercase tracking-widest text-white bg-white/15 px-3.5 py-1 rounded-full">{t.actProximaBadge}</span>
+                <span className="text-xs font-bold text-blue-200">🗓️ {t.actAlbergueFecha}</span>
               </div>
-              <h3 className="text-2xl sm:text-3xl font-black text-slate-900 mb-2">{t.actAlbergueTitulo}</h3>
-              <p className="text-slate-600 text-base leading-relaxed mb-8">
+              <h3 className="text-2xl sm:text-3xl font-black text-white mb-2">{t.actAlbergueTitulo}</h3>
+              <p className="text-blue-100 text-base leading-relaxed mb-8">
                 {t.actAlbergueDesc}
               </p>
+              <div className="pt-5 border-t border-white/20">
+                <p className="text-[11px] font-black uppercase tracking-widest text-blue-200 mb-3">{t.actAlbergueColab}</p>
+                <div className="flex items-start gap-6 flex-wrap">
+                  {aliados.slice(0, 3).map((aliado) => (
+                    <div key={aliado.nombre} className="flex flex-col items-center w-24">
+                      <div className="h-10 sm:h-12 flex items-center justify-center">
+                        <img
+                          src={aliado.logo}
+                          alt={aliado.nombre}
+                          className="max-h-full w-auto object-contain"
+                          loading="lazy"
+                        />
+                      </div>
+                      <span className="text-[10px] text-blue-100 font-semibold mt-1.5 text-center leading-tight">{aliado.nombre}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
             </div>
             <div>
               <button
@@ -1079,7 +1128,7 @@ export default function App() {
                     lang === 'es' ? "Voluntariado general / Próximas actividades" : "General volunteering / Upcoming activities"
                   )
                 }
-                className="w-full bg-teal-500 hover:bg-teal-600 text-slate-950 font-bold px-8 py-4 rounded-2xl shadow-lg shadow-teal-500/25 transition-all duration-300 hover:-translate-y-0.5 cursor-pointer mb-6"
+                className="w-full bg-[#0066FF] hover:bg-blue-700 text-white font-bold px-8 py-4 rounded-full shadow-md shadow-blue-500/25 transition-all duration-300 hover:-translate-y-0.5 active:scale-95 cursor-pointer mb-6"
               >
                 {t.actAlbergueBtn}
               </button>
@@ -1178,12 +1227,21 @@ export default function App() {
             <div className="text-center mb-8">
               <div className="inline-flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm font-semibold text-slate-700 bg-slate-50 px-5 py-2.5 rounded-2xl border border-slate-200/70">
                 <span>{t.bancoLabel}: <strong className="text-slate-900">{t.bancoValor}</strong></span>
-                <span>{t.beneficiarioLabel}: <strong className="text-slate-900">{t.beneficiarioValor}</strong></span>
+                <span className="inline-flex items-center gap-2">
+                  <span>{t.beneficiarioLabel}: <strong className="text-slate-900 select-all">{t.beneficiarioValor}</strong></span>
+                  <button
+                    type="button"
+                    onClick={() => copiarTexto(t.beneficiarioValor, 'beneficiario')}
+                    className="text-xs font-bold text-blue-600 hover:text-blue-800 bg-blue-50 hover:bg-blue-100 px-3 py-1.5 rounded-lg transition-colors cursor-pointer"
+                  >
+                    {copiado === 'beneficiario' ? t.txtCopiado : t.btnCopiar}
+                  </button>
+                </span>
               </div>
             </div>
 
 
-            <div className="grid md:grid-cols-3 gap-6">
+            <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
               {/* Cuenta en Pesos Mexicanos */}
               <div className="bg-slate-50 rounded-2xl p-6 border border-slate-200/80 flex flex-col justify-between">
                 <div>
@@ -1260,36 +1318,6 @@ export default function App() {
               </div>
 
 
-              {/* Opción PayPal */}
-              <div className="bg-gradient-to-br from-slate-900 to-blue-950 text-white rounded-2xl p-6 flex flex-col justify-between shadow-lg">
-                <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <h4 className="text-lg font-black">{t.paypalCardTitulo}</h4>
-                    <span className="text-xl">💳</span>
-                  </div>
-                  <p className="text-xs sm:text-sm text-slate-300 leading-relaxed mb-3">
-                    {t.paypalCardDesc}
-                  </p>
-                  <a
-                    href={paypalUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-xs font-mono text-teal-300 hover:underline break-all block"
-                  >
-                    {paypalUrl}
-                  </a>
-                </div>
-                <div className="mt-6">
-                  <a
-                    href={paypalUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-full inline-flex items-center justify-center bg-[#0070ba] hover:bg-[#005ea6] text-white font-bold text-sm py-3 px-5 rounded-xl shadow-md transition-colors"
-                  >
-                    {t.paypalCardBtn}
-                  </a>
-                </div>
-              </div>
             </div>
 
 
@@ -1297,22 +1325,39 @@ export default function App() {
             <div className="mt-10">
               <h4 className="text-xl sm:text-2xl font-black text-slate-900 text-center mb-2">{t.montosTitulo}</h4>
               <p className="text-slate-500 text-sm text-center mb-6">{t.montosSub}</p>
-              <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+              <div className="grid grid-cols-2 lg:grid-cols-5 gap-4">
                 {montosDestino.map((item) => (
                   <a
                     key={item.monto}
                     href={`${paypalUrl}/${item.monto}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="bg-slate-50 hover:bg-blue-50 border border-slate-200/80 hover:border-blue-200 rounded-2xl p-5 text-center transition-all duration-300 hover:-translate-y-0.5 flex flex-col justify-between"
+                    className="bg-gradient-to-br from-[#0066FF] to-blue-800 hover:to-blue-900 border border-blue-700 rounded-2xl p-5 text-center shadow-lg shadow-blue-600/20 transition-all duration-300 hover:-translate-y-0.5 flex flex-col justify-between"
                   >
                     <span>
-                      <span className="block text-2xl sm:text-3xl font-black text-blue-700">${item.monto}</span>
-                      <span className="block text-xs sm:text-sm text-slate-600 mt-1.5 leading-snug">{item.desc}</span>
+                      <span className="block text-2xl sm:text-3xl font-black text-white">${item.monto}</span>
+                      <span className="block text-xs sm:text-sm text-blue-100 mt-1.5 leading-snug">{item.desc}</span>
                     </span>
-                    <span className="block mt-4 bg-[#0070ba] hover:bg-[#005ea6] text-white font-bold text-xs py-2.5 px-3 rounded-xl transition-colors">{t.montosBtn}</span>
+                    <span className="block mt-4 bg-white text-blue-800 font-bold text-xs py-2.5 px-3 rounded-xl transition-colors">{t.montosBtn}</span>
                   </a>
                 ))}
+                <a
+                  href={paypalUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="bg-gradient-to-br from-[#0066FF] to-blue-800 hover:to-blue-900 border border-blue-700 rounded-2xl p-5 text-center shadow-lg shadow-blue-600/20 transition-all duration-300 hover:-translate-y-0.5 flex flex-col justify-between"
+                >
+                  <span>
+                    <span className="block text-xl sm:text-2xl font-black text-white leading-tight">{t.montoOtraTitulo}</span>
+                    <span className="block text-xs sm:text-sm text-blue-100 mt-1.5 leading-snug">{t.montoOtraDesc}</span>
+                  </span>
+                  <span className="mt-4 inline-flex items-center justify-center gap-1.5 bg-white text-blue-800 font-bold text-xs py-2.5 px-3 rounded-xl transition-colors">
+                    {t.paypalCardBtn}
+                    <svg viewBox="0 0 24 24" className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
+                      <path d="M7 17L17 7M9 7h8v8" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </span>
+                </a>
               </div>
               <p className="text-xs text-slate-500 text-center mt-5 leading-relaxed max-w-2xl mx-auto">
                 {t.montosNota}
@@ -1929,23 +1974,10 @@ export default function App() {
           <p className="text-slate-400 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
             {t.aliadosSub}
           </p>
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-x-8 gap-y-10 items-start mt-12">
-            {aliados.map((aliado) => (
-              <div key={aliado.nombre} className="flex flex-col items-center">
-                <div className="h-20 sm:h-24 flex items-center justify-center">
-                  <img
-                    src={aliado.logo}
-                    alt={aliado.nombre}
-                    className="max-h-full w-auto object-contain"
-                    loading="lazy"
-                  />
-                </div>
-                <p className="text-slate-300 text-xs sm:text-sm font-semibold mt-3 leading-snug">
-                  {aliado.nombre}
-                </p>
-              </div>
-            ))}
-          </div>
+        </div>
+        <div className="mt-12 space-y-8">
+          <FilaAliados lista={aliadosFila1} />
+          <FilaAliados lista={aliadosFila2} reversa />
         </div>
       </section>
 
