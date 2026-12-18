@@ -11,12 +11,30 @@ import fotoHero from './assets/hero-principal.avif';
 import fotoJuntos from './assets/eje-juntos-somos-mas.avif';
 import fotoLideres from './assets/eje-red-de-lideres.avif';
 import fotoDonar from './assets/seccion-donar.avif';
+import fotoRelleno1 from './assets/RellenoSanitario2026-1.avif';
+import fotoRelleno2 from './assets/RellenoSanitario2026-2.avif';
+import fotoRelleno3 from './assets/RellenoSanitario2026-3.avif';
+import fotoRelleno4 from './assets/RellenoSanitario2026-4.avif';
+import fotoRelleno5 from './assets/RellenoSanitario2026-5.avif';
+import logoAliadoMmVerdugo from './assets/aliado-mm-verdugo.png';
+import logoAliadoCoco from './assets/aliado-coco.png';
+import logoAliadoVoces from './assets/aliado-voces.png';
+import logoAliadoUniversidad from './assets/aliado-universidad.png';
+import logoAliadoSembradoras from './assets/aliado-sembradoras.png';
+import logoAliadoRedMundial from './assets/aliado-redmundial.png';
+import logoAliadoCabildo from './assets/aliado-cabildo.png';
+import logoAliadoProSalud from './assets/aliado-prosalud.png';
+import logoAliadoSanto from './assets/aliado-santo.png';
+import logoAliadoMexicanos from './assets/aliado-mexicanos.png';
+
 
 // Enlace oficial de PayPal
 const paypalUrl = "https://www.paypal.com/paypalme/impactemosmx";
 
+
 // URL de tu Google Apps Script conectada a la hoja Impactemos México | A.C. (pestaña Board)
 const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyrUJRtqUii7Hr1301pvBC_AjeMvoZILGd6khAAMOtUxIhMYp5pn_Tm5F-PTt77gXs3Eg/exec";
+
 
 // Enlaces oficiales de redes sociales y WhatsApp de los socios fundadores
 const redesFundadores = {
@@ -66,6 +84,22 @@ const redesFundadores = {
   ]
 };
 
+
+// Aliados institucionales (logos en versión blanca, para banda oscura)
+const aliados = [
+  { nombre: "MM Verdugo Bienes Raíces", logo: logoAliadoMmVerdugo },
+  { nombre: "CoCo Construyendo Comunidad", logo: logoAliadoCoco },
+  { nombre: "Voces del Futuro", logo: logoAliadoVoces },
+  { nombre: "Universidad Nueva Baja", logo: logoAliadoUniversidad },
+  { nombre: "Sembradoras de Amor", logo: logoAliadoSembradoras },
+  { nombre: "Red Mundial de Jóvenes Políticos", logo: logoAliadoRedMundial },
+  { nombre: "Cabildo de la Juventud de Tijuana", logo: logoAliadoCabildo },
+  { nombre: "Pro Salud", logo: logoAliadoProSalud },
+  { nombre: "SANTO", logo: logoAliadoSanto },
+  { nombre: "Mexicanos Fuertes", logo: logoAliadoMexicanos }
+];
+
+
 function RedSocialIcono({ red, className = "w-4 h-4" }) {
   switch (red) {
     case "Facebook":
@@ -102,6 +136,7 @@ function RedSocialIcono({ red, className = "w-4 h-4" }) {
   }
 }
 
+
 const opcionesActividadEs = [
   "Voluntariado general / Próximas actividades",
   "Donación en especie",
@@ -112,6 +147,7 @@ const opcionesActividadEs = [
   "Otra"
 ];
 
+
 const opcionesActividadEn = [
   "General volunteering / Upcoming activities",
   "In-kind donation",
@@ -121,6 +157,7 @@ const opcionesActividadEn = [
   "Red de Líderes",
   "Other"
 ];
+
 
 const estadosRepublica = [
   "Aguascalientes",
@@ -158,6 +195,7 @@ const estadosRepublica = [
   "Extranjero"
 ];
 
+
 const opcionesComoTeEnteraste = [
   "Instagram",
   "Facebook",
@@ -171,6 +209,7 @@ const opcionesComoTeEnteraste = [
   "Otro"
 ];
 
+
 const opcionesGenero = [
   "Mujer",
   "Hombre",
@@ -179,12 +218,14 @@ const opcionesGenero = [
   "Otros"
 ];
 
+
 const opcionesContacto = [
   "Que me envíen información por correo",
   "Que me envíen info por WhatsApp",
   "Solo quiero seguirlos en redes sociales",
   "Otros"
 ];
+
 
 const initialFormState = {
   actividad: "",
@@ -208,6 +249,7 @@ const initialFormState = {
   aceptoPrivacidad: false
 };
 
+
 const translations = {
   es: {
     navInicio: "Inicio",
@@ -222,12 +264,23 @@ const translations = {
     heroBtnActividad: "🌟 Ver Próximas Actividades",
     heroBtnEjes: "Conoce nuestros 4 ejes",
 
+
     // Encabezado de Próximas Actividades en pantalla principal
     proximasBadge: "Agenda Solidaria",
     proximasTitulo: "Próximas Actividades",
     proximasSub: "Conoce nuestras próximas jornadas comunitarias y mantente atento a nuestras convocatorias.",
     proximasVacioTitulo: "Muy pronto anunciaremos nuestra próxima actividad.",
     proximasVacioSub: "Síguenos en redes sociales para enterarte.",
+    actRealizadaBadge: "Actividad realizada",
+    actRellenoTitulo: "Visita al relleno sanitario",
+    actRellenoFecha: "12 de diciembre de 2026",
+    actRellenoDesc: "Llevamos apoyos, alimentos y compañía a las familias que viven y trabajan en la zona del relleno sanitario de Tijuana, junto a organizaciones aliadas y voluntariado de la comunidad.",
+    actProximaBadge: "Próxima actividad",
+    actAlbergueTitulo: "Convivio en el Albergue Las Memorias",
+    actAlbergueFecha: "Domingo 20 de diciembre de 2026",
+    actAlbergueDesc: "Compartiremos un convivio navideño y entregaremos los regalos de las niñas y niños apadrinados del Albergue Las Memorias, en Tijuana.",
+    actAlbergueBtn: "Quiero sumarme", 
+
 
     quienesBadge: "Institucional",
     quienesTitulo: "¿Quiénes Somos?",
@@ -307,6 +360,20 @@ const translations = {
     paypalCardTitulo: "Donación en línea con PayPal",
     paypalCardDesc: "Aporta de forma rápida y segura desde cualquier lugar a través de nuestro enlace oficial:",
     paypalCardBtn: "Ir a PayPal",
+    btnCopiar: "📋 Copiar",
+    txtCopiado: "¡Copiado!",
+    speiIntegro: "Si transfieres por SPEI a nuestra CLABE, tu donativo llega íntegro: sin comisiones ni intermediarios.",
+    montosTitulo: "Elige un monto y hazlo realidad",
+    montosSub: "Al dar clic, PayPal se abre con el monto listo para donar.",
+    monto150Desc: "Una despensa para una familia",
+    monto250Desc: "Un regalo completo para una niña o un niño apadrinado",
+    monto350Desc: "Una esterilización en jornada de Zoolidario",
+    monto500Desc: "Útiles y mochila para un estudiante de Juntos Somos Más",
+    montosBtn: "Donar con PayPal",
+    montosNota: "Los montos son ejemplos de lo que tu donativo puede lograr; los recursos se aplican donde más se necesitan.",
+    aliadosBadge: "Alianzas",
+    aliadosTitulo: "Aliados que se suman",
+    aliadosSub: "Organizaciones y empresas que caminan con nosotros para multiplicar el impacto en Tijuana.",
     footerLema: '"Unidos por el cambio" • Tijuana, Baja California.',
     footerDerechos: "Todos los derechos reservados.",
     footerPrivacidad: "Aviso de Privacidad",
@@ -388,12 +455,23 @@ const translations = {
     heroBtnActividad: "🌟 View Upcoming Activities",
     heroBtnEjes: "Explore our 4 pillars",
 
+
     // Encabezado de Próximas Actividades en pantalla principal
     proximasBadge: "Outreach Schedule",
     proximasTitulo: "Upcoming Activities",
     proximasSub: "Learn about our upcoming community drives and stay tuned for our calls to action.",
     proximasVacioTitulo: "We will announce our next activity very soon.",
     proximasVacioSub: "Follow us on social media to stay updated.",
+    actRealizadaBadge: "Completed activity",
+    actRellenoTitulo: "Visit to the sanitary landfill community",
+    actRellenoFecha: "December 12, 2026",
+    actRellenoDesc: "We brought supplies, food, and companionship to the families who live and work around Tijuana's sanitary landfill, together with allied organizations and community volunteers.",
+    actProximaBadge: "Upcoming activity",
+    actAlbergueTitulo: "Gathering at Albergue Las Memorias",
+    actAlbergueFecha: "Sunday, December 20, 2026",
+    actAlbergueDesc: "We will share a Christmas gathering and deliver gifts to the sponsored children of Albergue Las Memorias, in Tijuana.",
+    actAlbergueBtn: "I want to join", 
+
 
     quienesBadge: "Institutional",
     quienesTitulo: "About Us",
@@ -473,6 +551,20 @@ const translations = {
     paypalCardTitulo: "Online donation with PayPal",
     paypalCardDesc: "Contribute quickly and securely from anywhere using our official link:",
     paypalCardBtn: "Go to PayPal",
+    btnCopiar: "📋 Copy",
+    txtCopiado: "Copied!",
+    speiIntegro: "If you transfer via SPEI to our CLABE account, your donation arrives in full: no fees or intermediaries.",
+    montosTitulo: "Choose an amount and make it happen",
+    montosSub: "Clicking opens PayPal with the amount ready to donate.",
+    monto150Desc: "A food package for a family",
+    monto250Desc: "A complete gift for a sponsored child",
+    monto350Desc: "A spay/neuter surgery at a Zoolidario drive",
+    monto500Desc: "School supplies and a backpack for a Juntos Somos Más student",
+    montosBtn: "Donate with PayPal",
+    montosNota: "Amounts are examples of what your donation can achieve; funds are applied where they are needed most.",
+    aliadosBadge: "Partnerships",
+    aliadosTitulo: "Allies who join us",
+    aliadosSub: "Organizations and companies that walk with us to multiply our impact in Tijuana.",
     footerLema: '"United for Change" • Tijuana, Baja California.',
     footerDerechos: "All rights reserved.",
     footerPrivacidad: "Privacy Notice",
@@ -543,14 +635,35 @@ const translations = {
   }
 };
 
+
 export default function App() {
   const [lang, setLang] = useState('es');
   const t = translations[lang];
+
 
   const [modalOpen, setModalOpen] = useState(false);
   const [modalTitle, setModalTitle] = useState('');
   const [privacidadOpen, setPrivacidadOpen] = useState(false);
   const [activeTab, setActiveTab] = useState('todos');
+  const [copiado, setCopiado] = useState('');
+
+
+  // Copiar datos bancarios al portapapeles con confirmación visual breve
+  const copiarTexto = async (texto, clave) => {
+    try {
+      await navigator.clipboard.writeText(texto);
+    } catch (error) {
+      const areaTemporal = document.createElement('textarea');
+      areaTemporal.value = texto;
+      document.body.appendChild(areaTemporal);
+      areaTemporal.select();
+      document.execCommand('copy');
+      document.body.removeChild(areaTemporal);
+    }
+    setCopiado(clave);
+    setTimeout(() => setCopiado(''), 2000);
+  };
+
 
   // Estados para el modal de formulario de registro / voluntariado
   const [registroModalOpen, setRegistroModalOpen] = useState(false);
@@ -559,9 +672,11 @@ export default function App() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitSuccess, setSubmitSuccess] = useState(false);
 
+
   useEffect(() => {
     document.documentElement.lang = lang;
   }, [lang]);
+
 
   useEffect(() => {
     const link = document.querySelector("link[rel*='icon']") || document.createElement('link');
@@ -571,14 +686,17 @@ export default function App() {
     document.getElementsByTagName('head')[0].appendChild(link);
   }, []);
 
+
   const toggleLanguage = () => {
     setLang((prev) => (prev === 'es' ? 'en' : 'es'));
   };
+
 
   const handleOpenModal = (title) => {
     setModalTitle(title);
     setModalOpen(true);
   };
+
 
   // Abrir formulario de registro (con actividad y comentario opcionales)
   const openRegistroModal = (actividadDefault = "", comentarioDefault = "") => {
@@ -592,11 +710,13 @@ export default function App() {
     setRegistroModalOpen(true);
   };
 
+
   const closeRegistroModal = () => {
     setRegistroModalOpen(false);
     setFormError("");
     setSubmitSuccess(false);
   };
+
 
   const handleInputChange = (e) => {
     const { name, type, checked, value } = e.target;
@@ -605,6 +725,7 @@ export default function App() {
       [name]: type === 'checkbox' ? checked : value
     }));
   };
+
 
   const handleContactoToggle = (opcion) => {
     setFormData((prev) => {
@@ -616,11 +737,14 @@ export default function App() {
     });
   };
 
+
   const handleFormSubmit = async (e) => {
     e.preventDefault();
     setFormError("");
 
+
     const esOtra = formData.actividad === "Otra" || formData.actividad === "Other";
+
 
     if (
       !formData.actividad.trim() ||
@@ -639,55 +763,66 @@ export default function App() {
       return;
     }
 
+
     if (esOtra && !formData.actividadOtra.trim()) {
       setFormError(t.errActividadOtra);
       return;
     }
+
 
     if (formData.genero === "Otros" && !formData.generoOtro.trim()) {
       setFormError(t.errGeneroOtro);
       return;
     }
 
+
     if (formData.comoTeEnteraste === "Otro" && !formData.comoTeEnterasteOtro.trim()) {
       setFormError(t.errEnterasteOtro);
       return;
     }
+
 
     if (formData.contacto.length === 0) {
       setFormError(t.errContactoVacio);
       return;
     }
 
+
     if (formData.contacto.includes("Otros") && !formData.contactoOtro.trim()) {
       setFormError(t.errContactoOtro);
       return;
     }
+
 
     if (!formData.aceptoPrivacidad) {
       setFormError(t.errPrivacidad);
       return;
     }
 
+
     const actividadFinal = esOtra
       ? `Otra: ${formData.actividadOtra.trim()}`
       : formData.actividad.trim();
+
 
     const generoFinal =
       formData.genero === "Otros"
         ? `Otros: ${formData.generoOtro.trim()}`
         : formData.genero;
 
+
     const comoTeEnterasteFinal =
       formData.comoTeEnteraste === "Otro"
         ? `Otro: ${formData.comoTeEnterasteOtro.trim()}`
         : formData.comoTeEnteraste.trim();
+
 
     const contactoFinal = formData.contacto
       .map((item) =>
         item === "Otros" ? `Otros: ${formData.contactoOtro.trim()}` : item
       )
       .join(", ");
+
 
     const payload = {
       actividad: actividadFinal,
@@ -706,7 +841,9 @@ export default function App() {
       comentarios: formData.comentarios.trim()
     };
 
+
     setIsSubmitting(true);
+
 
     try {
       if (GOOGLE_SCRIPT_URL && GOOGLE_SCRIPT_URL.startsWith("http")) {
@@ -720,6 +857,7 @@ export default function App() {
         });
       }
 
+
       setSubmitSuccess(true);
     } catch (error) {
       setFormError(t.errConexion);
@@ -727,6 +865,7 @@ export default function App() {
       setIsSubmitting(false);
     }
   };
+
 
   // Funcionalidad de teclado (tecla ESC)
   useEffect(() => {
@@ -750,8 +889,18 @@ export default function App() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [registroModalOpen, privacidadOpen, modalOpen]);
 
+
+  const montosDestino = [
+    { monto: 150, desc: t.monto150Desc },
+    { monto: 250, desc: t.monto250Desc },
+    { monto: 350, desc: t.monto350Desc },
+    { monto: 500, desc: t.monto500Desc }
+  ];
+
+
   const opcionesActividadActuales = lang === 'es' ? opcionesActividadEs : opcionesActividadEn;
   const esOpcionOtraSeleccionada = formData.actividad === "Otra" || formData.actividad === "Other";
+
 
   return (
     <div
@@ -790,6 +939,7 @@ export default function App() {
               <span className={lang === 'en' ? 'text-blue-600 underline' : 'text-slate-400'}>EN</span>
             </button>
 
+
             <button
               type="button"
               onClick={() => openRegistroModal("")}
@@ -807,6 +957,7 @@ export default function App() {
         </div>
       </header>
 
+
       {/* 2. Sección Hero */}
       <section id="inicio" className="relative overflow-hidden bg-slate-900 text-white py-28 sm:py-36 px-6 text-center min-h-[72vh] flex items-center">
         <img
@@ -815,6 +966,7 @@ export default function App() {
           className="absolute inset-0 w-full h-full object-cover object-center"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-slate-950/75 via-slate-900/70 to-slate-950/85"></div>
+
 
         <div className="relative max-w-4xl mx-auto">
           <h1 className="text-4xl sm:text-6xl font-black tracking-tight mb-6 leading-tight pt-2">
@@ -840,6 +992,7 @@ export default function App() {
         </div>
       </section>
 
+
       {/* 3. SECCIÓN PRINCIPAL: Próximas Actividades */}
       <section id="proxima-actividad" className="py-24 px-6 max-w-7xl mx-auto">
         <div className="text-center max-w-3xl mx-auto mb-12">
@@ -854,18 +1007,83 @@ export default function App() {
           </p>
         </div>
 
-        <div className="max-w-3xl mx-auto">
-          <div className="bg-white rounded-3xl p-8 sm:p-12 shadow-xl shadow-slate-200/60 border border-slate-200/80 text-center">
-            <div className="w-16 h-16 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center text-3xl mx-auto mb-5">
-              🗓️
+
+        <div className="grid lg:grid-cols-2 gap-8 items-stretch max-w-6xl mx-auto">
+          {/* Actividad realizada: Visita al relleno sanitario — 12 de diciembre de 2026 */}
+          <article className="bg-white rounded-3xl overflow-hidden shadow-xl shadow-slate-200/60 border border-slate-200/80 flex flex-col hover:shadow-2xl transition-shadow duration-300">
+            <div className="grid grid-cols-2 gap-1.5 p-1.5 pb-0">
+              <img
+                src={fotoRelleno1}
+                alt="Visita al relleno sanitario de Tijuana"
+                className="col-span-2 h-52 sm:h-60 w-full object-cover rounded-t-2xl"
+                loading="lazy"
+              />
+              <img
+                src={fotoRelleno2}
+                alt="Entrega de apoyos en el relleno sanitario"
+                className="h-28 sm:h-32 w-full object-cover"
+                loading="lazy"
+              />
+              <img
+                src={fotoRelleno3}
+                alt="Voluntariado de Impactemos México en el relleno sanitario"
+                className="h-28 sm:h-32 w-full object-cover"
+                loading="lazy"
+              />
+              <img
+                src={fotoRelleno4}
+                alt="Familias de la zona del relleno sanitario"
+                className="h-28 sm:h-32 w-full object-cover"
+                loading="lazy"
+              />
+              <img
+                src={fotoRelleno5}
+                alt="Jornada comunitaria en el relleno sanitario"
+                className="h-28 sm:h-32 w-full object-cover"
+                loading="lazy"
+              />
             </div>
-            <h3 className="text-2xl sm:text-3xl font-black text-slate-900 mb-2">
-              {t.proximasVacioTitulo}
-            </h3>
-            <p className="text-slate-600 text-base sm:text-lg mb-8">
-              {t.proximasVacioSub}
-            </p>
-            <div className="flex justify-center items-center gap-3 flex-wrap">
+            <div className="p-7 sm:p-8 flex flex-col grow">
+              <div className="flex flex-wrap items-center gap-2 mb-3">
+                <span className="text-xs font-black uppercase tracking-widest text-teal-700 bg-teal-50 px-3.5 py-1 rounded-full">{t.actRealizadaBadge}</span>
+                <span className="text-xs font-bold text-slate-500">🗓️ {t.actRellenoFecha}</span>
+              </div>
+              <h3 className="text-2xl font-black text-slate-900 mb-2">{t.actRellenoTitulo}</h3>
+              <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
+                {t.actRellenoDesc}
+              </p>
+            </div>
+          </article>
+
+
+          {/* Próxima actividad: Albergue Las Memorias — 20 de diciembre de 2026 */}
+          <article className="bg-white rounded-3xl p-8 sm:p-10 shadow-xl shadow-slate-200/60 border border-slate-200/80 flex flex-col justify-between hover:shadow-2xl transition-shadow duration-300">
+            <div>
+              <div className="w-16 h-16 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center text-3xl mb-5">
+                🎄
+              </div>
+              <div className="flex flex-wrap items-center gap-2 mb-3">
+                <span className="text-xs font-black uppercase tracking-widest text-blue-700 bg-blue-50 px-3.5 py-1 rounded-full">{t.actProximaBadge}</span>
+                <span className="text-xs font-bold text-slate-500">🗓️ {t.actAlbergueFecha}</span>
+              </div>
+              <h3 className="text-2xl sm:text-3xl font-black text-slate-900 mb-2">{t.actAlbergueTitulo}</h3>
+              <p className="text-slate-600 text-base leading-relaxed mb-8">
+                {t.actAlbergueDesc}
+              </p>
+            </div>
+            <div>
+              <button
+                type="button"
+                onClick={() =>
+                  openRegistroModal(
+                    lang === 'es' ? "Voluntariado general / Próximas actividades" : "General volunteering / Upcoming activities"
+                  )
+                }
+                className="w-full bg-teal-500 hover:bg-teal-600 text-slate-950 font-bold px-8 py-4 rounded-2xl shadow-lg shadow-teal-500/25 transition-all duration-300 hover:-translate-y-0.5 cursor-pointer mb-6"
+              >
+                {t.actAlbergueBtn}
+              </button>
+              <div className="flex justify-center items-center gap-3 flex-wrap">
               <a
                 href="https://www.instagram.com/impactemosmx"
                 target="_blank"
@@ -907,9 +1125,11 @@ export default function App() {
                 <RedSocialIcono red="YouTube" className="w-5 h-5" />
               </a>
             </div>
-          </div>
+            </div>
+          </article>
         </div>
       </section>
+
 
       {/* 4. Apartado: Otras formas de ayudar */}
       <section id="otras-formas-de-ayudar" className="relative py-20 sm:py-28 px-6 overflow-hidden scroll-mt-24">
@@ -919,6 +1139,7 @@ export default function App() {
           className="absolute inset-0 w-full h-full object-cover object-center"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-slate-950/80 via-blue-950/75 to-slate-950/85"></div>
+
 
         <div className="relative max-w-6xl mx-auto">
           <div className="text-center max-w-3xl mx-auto mb-10 text-white">
@@ -933,6 +1154,9 @@ export default function App() {
             </p>
             <p className="text-teal-200 font-semibold text-sm sm:text-base mt-3">
               {t.donarFraseImpacto}
+            </p>
+            <p className="text-white/90 text-sm sm:text-base mt-2 max-w-2xl mx-auto leading-relaxed">
+              {t.speiIntegro}
             </p>
             <div className="mt-6">
               <button
@@ -949,6 +1173,7 @@ export default function App() {
             </div>
           </div>
 
+
           <div className="bg-white rounded-3xl p-8 sm:p-10 shadow-2xl border border-slate-200/80">
             <div className="text-center mb-8">
               <div className="inline-flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm font-semibold text-slate-700 bg-slate-50 px-5 py-2.5 rounded-2xl border border-slate-200/70">
@@ -956,6 +1181,7 @@ export default function App() {
                 <span>{t.beneficiarioLabel}: <strong className="text-slate-900">{t.beneficiarioValor}</strong></span>
               </div>
             </div>
+
 
             <div className="grid md:grid-cols-3 gap-6">
               {/* Cuenta en Pesos Mexicanos */}
@@ -969,10 +1195,24 @@ export default function App() {
                     <div>
                       <p className="text-xs font-semibold text-slate-500">{t.numCuentaLabel}</p>
                       <p className="font-mono font-bold text-slate-900 text-base select-all">0128539812</p>
+                      <button
+                        type="button"
+                        onClick={() => copiarTexto('0128539812', 'cuenta-mxn')}
+                        className="mt-1.5 text-xs font-bold text-blue-600 hover:text-blue-800 bg-blue-50 hover:bg-blue-100 px-3 py-1.5 rounded-lg transition-colors cursor-pointer"
+                      >
+                        {copiado === 'cuenta-mxn' ? t.txtCopiado : t.btnCopiar}
+                      </button>
                     </div>
                     <div>
                       <p className="text-xs font-semibold text-slate-500">{t.clabeLabel}</p>
                       <p className="font-mono font-bold text-slate-900 text-sm sm:text-base select-all break-all">012028001285398124</p>
+                      <button
+                        type="button"
+                        onClick={() => copiarTexto('012028001285398124', 'clabe-mxn')}
+                        className="mt-1.5 text-xs font-bold text-blue-600 hover:text-blue-800 bg-blue-50 hover:bg-blue-100 px-3 py-1.5 rounded-lg transition-colors cursor-pointer"
+                      >
+                        {copiado === 'clabe-mxn' ? t.txtCopiado : t.btnCopiar}
+                      </button>
                     </div>
                   </div>
                 </div>
@@ -980,6 +1220,7 @@ export default function App() {
                   {t.bancoValor} • {t.beneficiarioValor}
                 </div>
               </div>
+
 
               {/* Cuenta en Dólares */}
               <div className="bg-slate-50 rounded-2xl p-6 border border-slate-200/80 flex flex-col justify-between">
@@ -992,10 +1233,24 @@ export default function App() {
                     <div>
                       <p className="text-xs font-semibold text-slate-500">{t.numCuentaLabel}</p>
                       <p className="font-mono font-bold text-slate-900 text-base select-all">0128539936</p>
+                      <button
+                        type="button"
+                        onClick={() => copiarTexto('0128539936', 'cuenta-usd')}
+                        className="mt-1.5 text-xs font-bold text-blue-600 hover:text-blue-800 bg-blue-50 hover:bg-blue-100 px-3 py-1.5 rounded-lg transition-colors cursor-pointer"
+                      >
+                        {copiado === 'cuenta-usd' ? t.txtCopiado : t.btnCopiar}
+                      </button>
                     </div>
                     <div>
                       <p className="text-xs font-semibold text-slate-500">{t.clabeLabel}</p>
                       <p className="font-mono font-bold text-slate-900 text-sm sm:text-base select-all break-all">012028001285399369</p>
+                      <button
+                        type="button"
+                        onClick={() => copiarTexto('012028001285399369', 'clabe-usd')}
+                        className="mt-1.5 text-xs font-bold text-blue-600 hover:text-blue-800 bg-blue-50 hover:bg-blue-100 px-3 py-1.5 rounded-lg transition-colors cursor-pointer"
+                      >
+                        {copiado === 'clabe-usd' ? t.txtCopiado : t.btnCopiar}
+                      </button>
                     </div>
                   </div>
                 </div>
@@ -1003,6 +1258,7 @@ export default function App() {
                   {t.bancoValor} • {t.beneficiarioValor}
                 </div>
               </div>
+
 
               {/* Opción PayPal */}
               <div className="bg-gradient-to-br from-slate-900 to-blue-950 text-white rounded-2xl p-6 flex flex-col justify-between shadow-lg">
@@ -1035,9 +1291,37 @@ export default function App() {
                 </div>
               </div>
             </div>
+
+
+            {/* Montos con destino vía PayPal */}
+            <div className="mt-10">
+              <h4 className="text-xl sm:text-2xl font-black text-slate-900 text-center mb-2">{t.montosTitulo}</h4>
+              <p className="text-slate-500 text-sm text-center mb-6">{t.montosSub}</p>
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                {montosDestino.map((item) => (
+                  <a
+                    key={item.monto}
+                    href={`${paypalUrl}/${item.monto}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="bg-slate-50 hover:bg-blue-50 border border-slate-200/80 hover:border-blue-200 rounded-2xl p-5 text-center transition-all duration-300 hover:-translate-y-0.5 flex flex-col justify-between"
+                  >
+                    <span>
+                      <span className="block text-2xl sm:text-3xl font-black text-blue-700">${item.monto}</span>
+                      <span className="block text-xs sm:text-sm text-slate-600 mt-1.5 leading-snug">{item.desc}</span>
+                    </span>
+                    <span className="block mt-4 bg-[#0070ba] hover:bg-[#005ea6] text-white font-bold text-xs py-2.5 px-3 rounded-xl transition-colors">{t.montosBtn}</span>
+                  </a>
+                ))}
+              </div>
+              <p className="text-xs text-slate-500 text-center mt-5 leading-relaxed max-w-2xl mx-auto">
+                {t.montosNota}
+              </p>
+            </div>
           </div>
         </div>
       </section>
+
 
       {/* 5. Sección de 'Quiénes Somos' + Socios Fundadores */}
       <section id="quienes-somos" className="py-24 px-6 max-w-7xl mx-auto">
@@ -1048,6 +1332,7 @@ export default function App() {
             {t.quienesDesc}
           </p>
         </div>
+
 
         <div className="grid md:grid-cols-2 gap-8 items-stretch mb-24">
           <div className="bg-white p-8 sm:p-10 rounded-3xl shadow-xl shadow-slate-200/50 border border-slate-100 flex flex-col justify-between hover:shadow-2xl transition-shadow duration-300">
@@ -1065,6 +1350,7 @@ export default function App() {
             </div>
           </div>
 
+
           <div className="bg-gradient-to-br from-slate-900 to-blue-950 text-white p-8 sm:p-10 rounded-3xl shadow-xl flex flex-col justify-between hover:shadow-2xl transition-shadow duration-300">
             <div>
               <div className="w-14 h-14 rounded-2xl bg-white/10 text-teal-400 flex items-center justify-center text-2xl mb-6 backdrop-blur-md shadow-xs">
@@ -1081,6 +1367,7 @@ export default function App() {
           </div>
         </div>
 
+
         {/* Socios Fundadores */}
         <div className="mt-16">
           <div className="text-center mb-20">
@@ -1088,6 +1375,7 @@ export default function App() {
             <h3 className="text-3xl sm:text-4xl font-black text-slate-900 mt-3 tracking-tight">{t.liderazgoTitulo}</h3>
             <p className="text-slate-500 text-sm mt-2">{t.liderazgoSub}</p>
           </div>
+
 
           <div className="grid md:grid-cols-2 gap-12 pt-10">
             <div className="bg-white rounded-3xl shadow-xl border border-slate-100 p-8 pt-20 relative text-center flex flex-col justify-between hover:shadow-2xl transition-all duration-300">
@@ -1122,6 +1410,7 @@ export default function App() {
                 ))}
               </div>
             </div>
+
 
             <div className="bg-white rounded-3xl shadow-xl border border-slate-100 p-8 pt-20 relative text-center flex flex-col justify-between hover:shadow-2xl transition-all duration-300">
               <div className="absolute -top-14 left-1/2 transform -translate-x-1/2 w-32 h-32 sm:w-36 sm:h-36 rounded-full p-1 bg-white shadow-2xl">
@@ -1159,6 +1448,7 @@ export default function App() {
         </div>
       </section>
 
+
       {/* 6. Sección de 'Nuestros Cuatro Ejes Operativos' */}
       <section id="ejes" className="py-24 bg-slate-100/70 px-6 border-y border-slate-200/60">
         <div className="max-w-7xl mx-auto">
@@ -1168,6 +1458,7 @@ export default function App() {
             <p className="text-slate-600 text-lg">
               {t.ejesSub}
             </p>
+
 
             <div className="flex flex-wrap justify-center gap-2 mt-8">
               <button 
@@ -1202,6 +1493,7 @@ export default function App() {
               </button>
             </div>
           </div>
+
 
           {activeTab === 'todos' && (
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -1239,6 +1531,7 @@ export default function App() {
                 </div>
               </div>
 
+
               {/* Eje 2: EcoImpacto México */}
               <div className="group bg-white rounded-3xl overflow-hidden shadow-xl shadow-slate-200/50 border-t-8 border-lime-500 flex flex-col justify-between transform transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl">
                 <div>
@@ -1266,6 +1559,7 @@ export default function App() {
                 </div>
               </div>
 
+
               {/* Eje 3: Zoolidario México */}
               <div className="group bg-white rounded-3xl overflow-hidden shadow-xl shadow-slate-200/50 border-t-8 border-orange-500 flex flex-col justify-between transform transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl">
                 <div>
@@ -1292,6 +1586,7 @@ export default function App() {
                   </button>
                 </div>
               </div>
+
 
               {/* Eje 4: Red de Líderes */}
               <div className="group bg-white rounded-3xl overflow-hidden shadow-xl shadow-slate-200/50 border-t-8 border-blue-600 flex flex-col justify-between transform transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl">
@@ -1328,6 +1623,7 @@ export default function App() {
               </div>
             </div>
           )}
+
 
           {activeTab === 'eje1' && (
             <div className="grid lg:grid-cols-3 gap-8 items-start">
@@ -1379,6 +1675,7 @@ export default function App() {
             </div>
           )}
 
+
           {activeTab === 'eje2' && (
             <div className="grid lg:grid-cols-3 gap-8 items-start">
               <div className="bg-white rounded-3xl overflow-hidden shadow-xl border-t-8 border-lime-500 flex flex-col justify-between">
@@ -1427,6 +1724,7 @@ export default function App() {
             </div>
           )}
 
+
           {activeTab === 'eje3' && (
             <div className="grid lg:grid-cols-3 gap-8 items-start">
               <div className="bg-white rounded-3xl overflow-hidden shadow-xl border-t-8 border-orange-500 flex flex-col justify-between">
@@ -1474,6 +1772,7 @@ export default function App() {
               </div>
             </div>
           )}
+
 
           {activeTab === 'eje4' && (
             <div className="grid lg:grid-cols-3 gap-8 items-start">
@@ -1527,6 +1826,7 @@ export default function App() {
         </div>
       </section>
 
+
       {/* 7. Sección de Contacto */}
       <section id="contacto" className="py-24 px-6 max-w-6xl mx-auto">
         <div className="text-center max-w-3xl mx-auto mb-16">
@@ -1536,6 +1836,7 @@ export default function App() {
             {t.contactoDesc}
           </p>
         </div>
+
 
         <div className="grid md:grid-cols-3 gap-8">
           <div className="bg-white p-8 rounded-3xl shadow-xl border border-slate-100 text-center hover:-translate-y-1 transition-all duration-300">
@@ -1548,6 +1849,7 @@ export default function App() {
             </p>
           </div>
 
+
           <div className="bg-white p-8 rounded-3xl shadow-xl border border-slate-100 text-center hover:-translate-y-1 transition-all duration-300">
             <div className="w-16 h-16 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center text-3xl mx-auto mb-6 shadow-xs">
               ✉️
@@ -1557,6 +1859,7 @@ export default function App() {
               <a href="mailto:contacto@impactemosmx.org" className="text-blue-600 underline font-semibold hover:text-blue-700">contacto@impactemosmx.org</a>
             </p>
           </div>
+
 
           {/* Tarjeta de Redes Sociales con Iconos de cada red */}
           <div className="bg-white p-8 rounded-3xl shadow-xl border border-slate-100 text-center hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
@@ -1613,6 +1916,40 @@ export default function App() {
         </div>
       </section>
 
+
+      {/* 8. Sección de Aliados */}
+      <section id="aliados" className="bg-slate-900 py-16 sm:py-20 px-6 border-t border-slate-800">
+        <div className="max-w-6xl mx-auto text-center">
+          <span className="text-teal-300 font-bold text-sm tracking-widest uppercase bg-white/10 px-3.5 py-1 rounded-full border border-white/15">
+            {t.aliadosBadge}
+          </span>
+          <h2 className="text-2xl sm:text-4xl font-black text-white mt-3 mb-3 tracking-tight">
+            {t.aliadosTitulo}
+          </h2>
+          <p className="text-slate-400 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
+            {t.aliadosSub}
+          </p>
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-x-8 gap-y-10 items-start mt-12">
+            {aliados.map((aliado) => (
+              <div key={aliado.nombre} className="flex flex-col items-center">
+                <div className="h-20 sm:h-24 flex items-center justify-center">
+                  <img
+                    src={aliado.logo}
+                    alt={aliado.nombre}
+                    className="max-h-full w-auto object-contain"
+                    loading="lazy"
+                  />
+                </div>
+                <p className="text-slate-300 text-xs sm:text-sm font-semibold mt-3 leading-snug">
+                  {aliado.nombre}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+
       {/* Footer */}
       <footer className="bg-slate-900 text-white py-12 px-6 border-t border-slate-800">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center text-center md:text-left gap-6">
@@ -1650,6 +1987,7 @@ export default function App() {
         </div>
       </footer>
 
+
       {/* MODAL FORMULARIO DE REGISTRO / VOLUNTARIADO */}
       {registroModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-md p-3 sm:p-6 overflow-y-auto">
@@ -1673,6 +2011,7 @@ export default function App() {
                 ✕
               </button>
             </div>
+
 
             {/* Cuerpo con scroll interno */}
             <div className="p-6 sm:p-8 overflow-y-auto space-y-6 text-slate-800">
@@ -1708,6 +2047,7 @@ export default function App() {
                     </div>
                   )}
 
+
                   {/* 1. ¿A qué actividad te estás registrando? */}
                   <div className="bg-slate-50 p-4 sm:p-5 rounded-2xl border border-slate-200/80">
                     <label className="block text-sm sm:text-base font-bold text-slate-900">
@@ -1742,6 +2082,7 @@ export default function App() {
                     )}
                   </div>
 
+
                   {/* 2. Primer Apellido */}
                   <div className="bg-slate-50 p-4 sm:p-5 rounded-2xl border border-slate-200/80">
                     <label className="block text-sm sm:text-base font-bold text-slate-900">
@@ -1760,6 +2101,7 @@ export default function App() {
                       className="w-full bg-white border border-slate-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 rounded-xl px-4 py-2.5 text-sm outline-none transition-all"
                     />
                   </div>
+
 
                   {/* 3. Segundo Apellido */}
                   <div className="bg-slate-50 p-4 sm:p-5 rounded-2xl border border-slate-200/80">
@@ -1780,6 +2122,7 @@ export default function App() {
                     />
                   </div>
 
+
                   {/* 4. Nombre(s) */}
                   <div className="bg-slate-50 p-4 sm:p-5 rounded-2xl border border-slate-200/80">
                     <label className="block text-sm sm:text-base font-bold text-slate-900">
@@ -1799,6 +2142,7 @@ export default function App() {
                     />
                   </div>
 
+
                   {/* 5. Fecha de nacimiento */}
                   <div className="bg-slate-50 p-4 sm:p-5 rounded-2xl border border-slate-200/80">
                     <label className="block text-sm sm:text-base font-bold text-slate-900">
@@ -1816,6 +2160,7 @@ export default function App() {
                       className="w-full sm:w-auto bg-white border border-slate-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 rounded-xl px-4 py-2.5 text-sm outline-none transition-all"
                     />
                   </div>
+
 
                   {/* 6. Género o sexo con el que te identificas (Opcional) */}
                   <div className="bg-slate-50 p-4 sm:p-5 rounded-2xl border border-slate-200/80">
@@ -1852,6 +2197,7 @@ export default function App() {
                     </div>
                   </div>
 
+
                   {/* 7. Estado de la República */}
                   <div className="bg-slate-50 p-4 sm:p-5 rounded-2xl border border-slate-200/80">
                     <label className="block text-sm sm:text-base font-bold text-slate-900">
@@ -1876,6 +2222,7 @@ export default function App() {
                     </select>
                   </div>
 
+
                   {/* 8. Municipio */}
                   <div className="bg-slate-50 p-4 sm:p-5 rounded-2xl border border-slate-200/80">
                     <label className="block text-sm sm:text-base font-bold text-slate-900">
@@ -1894,6 +2241,7 @@ export default function App() {
                       className="w-full bg-white border border-slate-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 rounded-xl px-4 py-2.5 text-sm outline-none transition-all"
                     />
                   </div>
+
 
                   {/* 9. Colonia */}
                   <div className="bg-slate-50 p-4 sm:p-5 rounded-2xl border border-slate-200/80">
@@ -1914,6 +2262,7 @@ export default function App() {
                     />
                   </div>
 
+
                   {/* 10. Correo electrónico */}
                   <div className="bg-slate-50 p-4 sm:p-5 rounded-2xl border border-slate-200/80">
                     <label className="block text-sm sm:text-base font-bold text-slate-900 mb-3">
@@ -1930,6 +2279,7 @@ export default function App() {
                     />
                   </div>
 
+
                   {/* 11. Número de WhatsApp */}
                   <div className="bg-slate-50 p-4 sm:p-5 rounded-2xl border border-slate-200/80">
                     <label className="block text-sm sm:text-base font-bold text-slate-900 mb-3">
@@ -1945,6 +2295,7 @@ export default function App() {
                       className="w-full bg-white border border-slate-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 rounded-xl px-4 py-2.5 text-sm outline-none transition-all"
                     />
                   </div>
+
 
                   {/* 12. ¿Cómo te enteraste de esta actividad? */}
                   <div className="bg-slate-50 p-4 sm:p-5 rounded-2xl border border-slate-200/80">
@@ -1976,6 +2327,7 @@ export default function App() {
                       />
                     )}
                   </div>
+
 
                   {/* 13. ¿Cómo te gustaría mantenerte en contacto con nosotros? */}
                   <div className="bg-slate-50 p-4 sm:p-5 rounded-2xl border border-slate-200/80">
@@ -2010,6 +2362,7 @@ export default function App() {
                     </div>
                   </div>
 
+
                   {/* 14. Comentarios, ideas o algo que quieras compartir con nosotros (Opcional) */}
                   <div className="bg-slate-50 p-4 sm:p-5 rounded-2xl border border-slate-200/80">
                     <label className="block text-sm sm:text-base font-bold text-slate-900 mb-3">
@@ -2024,6 +2377,7 @@ export default function App() {
                       className="w-full bg-white border border-slate-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 rounded-xl px-4 py-2.5 text-sm outline-none transition-all"
                     />
                   </div>
+
 
                   {/* Aviso de privacidad obligatorio */}
                   <div className="bg-blue-50/70 p-4 rounded-2xl border border-blue-200/80">
@@ -2049,6 +2403,7 @@ export default function App() {
                     </label>
                   </div>
 
+
                   {/* Botón final para enviar registro */}
                   <div className="pt-2 flex flex-col sm:flex-row items-center justify-end gap-3">
                     <button
@@ -2073,6 +2428,7 @@ export default function App() {
         </div>
       )}
 
+
       {/* Modal Aviso de Privacidad */}
       {privacidadOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
@@ -2091,6 +2447,7 @@ export default function App() {
           </div>
         </div>
       )}
+
 
       {/* Modal General */}
       {modalOpen && (
