@@ -7,18 +7,16 @@ import logoEje4 from './assets/logo-eje4.png';
 import logoCorazon from './assets/corazon.png';
 import fotoYeshua from './assets/yeshua.png';
 import fotoKevin from './assets/kevin.png';
+import fotoHero from './assets/hero-principal.avif';
+import fotoJuntos from './assets/eje-juntos-somos-mas.avif';
+import fotoLideres from './assets/eje-red-de-lideres.avif';
+import fotoDonar from './assets/seccion-donar.avif';
 
 // Enlace oficial de PayPal
 const paypalUrl = "https://www.paypal.com/paypalme/impactemosmx";
 
 // URL de tu Google Apps Script conectada a la hoja Impactemos México | A.C. (pestaña Board)
 const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyrUJRtqUii7Hr1301pvBC_AjeMvoZILGd6khAAMOtUxIhMYp5pn_Tm5F-PTt77gXs3Eg/exec";
-
-// Clave de almacenamiento local para conservar menores ya apadrinados
-const STORAGE_KEY_APADRINADOS = "impactemosmx_menores_apadrinados_v1";
-
-// Fecha objetivo (Hora de Tijuana PST -08:00)
-const TARGET_DATE_MEMORIAS = new Date('2026-12-20T12:00:00-08:00').getTime();
 
 // Enlaces oficiales de redes sociales y WhatsApp de los socios fundadores
 const redesFundadores = {
@@ -104,34 +102,9 @@ function RedSocialIcono({ red, className = "w-4 h-4" }) {
   }
 }
 
-// Relación de los 21 niños y niñas del Albergue Las Memorias
-const menoresAlbergue = [
-  { nombre: "Lidia Quiroz", tipo: "NIÑA", edadEs: "14 años", edadEn: "14 years old", ropaEs: "L adulto", ropaEn: "Adult L", calzadoEs: "8 americano", calzadoEn: "8 US" },
-  { nombre: "Briana Ruiz", tipo: "NIÑA", edadEs: "13 años", edadEn: "13 years old", ropaEs: "S adulto", ropaEn: "Adult S", calzadoEs: "5 mexicano", calzadoEn: "5 MX" },
-  { nombre: "Mar Sofia", tipo: "NIÑA", edadEs: "16 años", edadEn: "16 years old", ropaEs: "M", ropaEn: "M", calzadoEs: "23½ mexicano", calzadoEn: "23½ MX" },
-  { nombre: "Tadeo Maya", tipo: "NIÑO", edadEs: "18 años", edadEn: "18 years old", ropaEs: "S juvenil", ropaEn: "Youth S", calzadoEs: "7 americano", calzadoEn: "7 US" },
-  { nombre: "Diego Reinol", tipo: "NIÑO", edadEs: "15 años", edadEn: "15 years old", ropaEs: "L", ropaEn: "L", calzadoEs: "12 americano", calzadoEn: "12 US" },
-  { nombre: "Iker Jimenez", tipo: "NIÑO", edadEs: "9 años", edadEn: "9 years old", ropaEs: "10-11 niño", ropaEn: "Kids 10-11", calzadoEs: "20½ cm", calzadoEn: "20½ cm" },
-  { nombre: "Mateo Jimenez", tipo: "NIÑO", edadEs: "10 años", edadEn: "10 years old", ropaEs: "16", ropaEn: "16", calzadoEs: "23 cm", calzadoEn: "23 cm" },
-  { nombre: "Isabella Rubio", tipo: "NIÑA", edadEs: "10 años", edadEn: "10 years old", ropaEs: "14", ropaEn: "14", calzadoEs: "6 americano", calzadoEn: "6 US" },
-  { nombre: "Cholain Medrano", tipo: "NIÑA", edadEs: "13 años", edadEn: "13 years old", ropaEs: "M", ropaEn: "M", calzadoEs: "4½ americano", calzadoEn: "4½ US" },
-  { nombre: "Karen Gonzales", tipo: "NIÑA", edadEs: "10 años", edadEn: "10 years old", ropaEs: "S", ropaEn: "S", calzadoEs: "5 mexicano", calzadoEn: "5 MX" },
-  { nombre: "Liam Gonzales", tipo: "NIÑO", edadEs: "8 años", edadEn: "8 years old", ropaEs: "7-8", ropaEn: "7-8", calzadoEs: "19 cm", calzadoEn: "19 cm" },
-  { nombre: "Sofia D' Leon", tipo: "NIÑA", edadEs: "3 años", edadEn: "3 years old", ropaEs: "3T", ropaEn: "3T", calzadoEs: "13 cm", calzadoEn: "13 cm" },
-  { nombre: "Emiliano Negrete", tipo: "NIÑO", edadEs: "10 años", edadEn: "10 years old", ropaEs: "16", ropaEn: "16", calzadoEs: "4 americano", calzadoEn: "4 US" },
-  { nombre: "Zoe Trejo", tipo: "NIÑA", edadEs: "14 años", edadEn: "14 years old", ropaEs: "M", ropaEn: "M", calzadoEs: "5 mexicano", calzadoEn: "5 MX" },
-  { nombre: "Leira Ruiz", tipo: "NIÑA", edadEs: "recién nacida", edadEn: "newborn", ropaEs: "recién nacida", ropaEn: "newborn", calzadoEs: "—", calzadoEn: "—" },
-  { nombre: "Jasiel Hernandez", tipo: "NIÑO", edadEs: "2½ años", edadEn: "2½ years old", ropaEs: "3T", ropaEn: "3T", calzadoEs: "14 cm", calzadoEn: "14 cm" },
-  { nombre: "Alessi Quezada", tipo: "NIÑA", edadEs: "14 años", edadEn: "14 years old", ropaEs: "XS", ropaEn: "XS", calzadoEs: "3½ americano", calzadoEn: "3½ US" },
-  { nombre: "Maggie Quezada", tipo: "NIÑA", edadEs: "13 años", edadEn: "13 years old", ropaEs: "XS", ropaEn: "XS", calzadoEs: "3 americano", calzadoEn: "3 US" },
-  { nombre: "Paola Lopez", tipo: "NIÑA", edadEs: "10 años", edadEn: "10 years old", ropaEs: "10", ropaEn: "10", calzadoEs: "1 americano", calzadoEn: "1 US" },
-  { nombre: "Keila Lopez", tipo: "NIÑA", edadEs: "10 años", edadEn: "10 years old", ropaEs: "10", ropaEn: "10", calzadoEs: "1 americano", calzadoEn: "1 US" },
-  { nombre: "Celeste Cuadros", tipo: "NIÑA", edadEs: "10 años", edadEn: "10 years old", ropaEs: "S", ropaEn: "S", calzadoEs: "5 mexicano", calzadoEn: "5 MX" }
-];
-
 const opcionesActividadEs = [
-  "Ser madrina o padrino en el Albergue Las Memorias",
   "Voluntariado general / Próximas actividades",
+  "Donación en especie",
   "Juntos Somos Más",
   "EcoImpacto México",
   "Zoolidario México",
@@ -140,8 +113,8 @@ const opcionesActividadEs = [
 ];
 
 const opcionesActividadEn = [
-  "Become a godmother or godfather at Albergue Las Memorias",
   "General volunteering / Upcoming activities",
+  "In-kind donation",
   "Juntos Somos Más",
   "EcoImpacto México",
   "Zoolidario México",
@@ -216,7 +189,6 @@ const opcionesContacto = [
 const initialFormState = {
   actividad: "",
   actividadOtra: "",
-  apadrinado: "",
   primerApellido: "",
   segundoApellido: "",
   nombres: "",
@@ -232,21 +204,8 @@ const initialFormState = {
   comoTeEnterasteOtro: "",
   contacto: [],
   contactoOtro: "",
-  comentarios: ""
-};
-
-const calcularTiempoRestante = (targetTimestamp) => {
-  const difference = targetTimestamp - Date.now();
-  if (difference <= 0) {
-    return { dias: 0, horas: 0, minutos: 0, segundos: 0, finalizado: true };
-  }
-  return {
-    dias: Math.floor(difference / (1000 * 60 * 60 * 24)),
-    horas: Math.floor((difference / (1000 * 60 * 60)) % 24),
-    minutos: Math.floor((difference / 1000 / 60) % 60),
-    segundos: Math.floor((difference / 1000) % 60),
-    finalizado: false
-  };
+  comentarios: "",
+  aceptoPrivacidad: false
 };
 
 const translations = {
@@ -266,39 +225,9 @@ const translations = {
     // Encabezado de Próximas Actividades en pantalla principal
     proximasBadge: "Agenda Solidaria",
     proximasTitulo: "Próximas Actividades",
-    proximasSub: "Presiona sobre el nombre de la actividad para abrir su ventana con todos los detalles y registro.",
-    abrirVentanaLabel: "Abrir detalles de la actividad",
-
-    faltanLabel: "⏳ Faltan:",
-    diasLabel: "Días",
-    horasLabel: "Horas",
-    minutosLabel: "Minutos",
-    segundosLabel: "Segundos",
-
-    // Sección Albergue Las Memorias
-    memoriasTagSuperior: "Actividad Solidaria • Apadrinamiento",
-    memoriasTituloPrefijo: "¡Llevemos",
-    memoriasTituloCursiva: "Alegría",
-    memoriasTituloSufijo: "al Albergue Las Memorias!",
-    memoriasSubtitulo: "Entrega de obsequios y convivencia con los niños y niñas del albergue",
-    memoriasFechaBadge: "Domingo 20 de diciembre de 2026 • 12:00 PM",
-    memoriasFinalizado: "✨ ¡Hoy es el gran día! Llevamos alegría al Albergue Las Memorias.",
-    memoriasCuentaPiePrefix: "...para llevar",
-    memoriasCuentaPieResaltado: "obsequios y convivencia",
-    memoriasCuentaPieSuffix: "al Albergue Las Memorias ✨",
-    btnSumarseVoluntario: "🙋‍♀️ Sumarse como Voluntario",
-    btnQuieroApadrinar: "🎁 Quiero Apadrinar",
-    btnDonarSeccion: "💙 Donar",
-    apadrinamientoTitulo: "Apadrinamiento — Madrinas y Padrinos",
-    apadrinamientoDesc: "Se buscan madrinas y padrinos que apadrinen a un niño o niña con un obsequio, según su edad, talla de ropa y calzado. Quien quiera sumarse nos escribe por Facebook o WhatsApp desde www.impactemosmx.org.",
-    relacionTitulo: "Relación de niños y niñas",
-    relacionSub: "21 menores (14 niñas y 7 niños) • Selecciona tu favorito para apadrinar",
-    chipNina: "NIÑA",
-    chipNino: "NIÑO",
-    labelEdad: "Edad",
-    labelRopa: "Ropa",
-    labelCalzado: "Calzado",
-    apadrinarEsteMenor: "Apadrinar",
+    proximasSub: "Conoce nuestras próximas jornadas comunitarias y mantente atento a nuestras convocatorias.",
+    proximasVacioTitulo: "Muy pronto anunciaremos nuestra próxima actividad.",
+    proximasVacioSub: "Síguenos en redes sociales para enterarte.",
 
     quienesBadge: "Institucional",
     quienesTitulo: "¿Quiénes Somos?",
@@ -363,8 +292,10 @@ const translations = {
     redesTitulo: "Redes Oficiales",
     redesSub: "Síguenos en nuestras plataformas:",
     otrasFormasBadge: "Aportaciones y Transferencias",
-    otrasFormasTitulo: "Otras formas de ayudar",
+    otrasFormasTitulo: "Tu ayuda se convierte en acciones reales",
     otrasFormasDesc: "Si deseas realizar una aportación directa mediante transferencia bancaria o PayPal, aquí tienes nuestros datos oficiales:",
+    donarFraseImpacto: "Cada aportación se transforma en alimentos, apoyos y actividades para las comunidades de Tijuana",
+    btnDonarEspecie: "Quiero donar en especie",
     bancoLabel: "Banco",
     bancoValor: "Banco BBVA",
     beneficiarioLabel: "Beneficiario",
@@ -378,6 +309,10 @@ const translations = {
     paypalCardBtn: "Ir a PayPal",
     footerLema: '"Unidos por el cambio" • Tijuana, Baja California.',
     footerDerechos: "Todos los derechos reservados.",
+    footerPrivacidad: "Aviso de Privacidad",
+    privacidadTitulo: "Aviso de Privacidad",
+    privacidadTexto: "Impactemos México A.C., con domicilio en Col. El Mirador, C.P. 22204, Tijuana, Baja California, México, recaba los datos de este formulario únicamente para dar seguimiento a voluntariados, donaciones y actividades comunitarias, así como con fines estadísticos internos. Para dudas o solicitudes, escríbenos a contacto@impactemosmx.org.",
+    privacidadCerrar: "Cerrar",
     formTitulo: "💬 ¡Gracias por formar parte!",
     formNotaObligatoria: "Indica que la pregunta es obligatoria",
     formCerrarAria: "Cerrar formulario",
@@ -387,19 +322,16 @@ const translations = {
     btnVolverSitio: "Volver al sitio",
     errCamposObligatorios: "Por favor completa todos los campos marcados con * antes de enviar.",
     errActividadOtra: "Por favor especifica a qué actividad te estás registrando.",
-    errApadrinadoVacio: "Por favor selecciona el nombre de la niña o niño que deseas apadrinar.",
     errGeneroOtro: "Por favor especifica tu respuesta en la opción 'Otros' de género.",
     errEnterasteOtro: "Por favor especifica cómo te enteraste de esta actividad.",
     errContactoVacio: "Por favor selecciona al menos una opción en '¿Cómo te gustaría mantenerte en contacto con nosotros?'.",
     errContactoOtro: "Por favor especifica tu respuesta en la opción 'Otros' de contacto.",
+    errPrivacidad: "Debes aceptar el aviso de privacidad para enviar tu registro.",
     errConexion: "Ocurrió un problema de conexión al enviar tu registro. Intenta de nuevo por favor.",
     q1Label: "1. ¿A qué actividad te estás registrando?",
     q1Desc: "Esta información nos ayuda a organizar mejor cada actividad y a darte seguimiento personalizado.",
     q1PlaceholderSelect: "Selecciona una actividad...",
     q1OtraPlaceholder: "Escribe el nombre de la actividad...",
-    qApadrinadoLabel: "🎁 ¿A qué niña o niño del Albergue Las Memorias deseas apadrinar?",
-    qApadrinadoDesc: "Confirma o selecciona el menor para reservar tu apadrinamiento con su edad y tallas correspondientes.",
-    qApadrinadoPlaceholder: "Selecciona una niña o niño...",
     q2Label: "2. Primer Apellido",
     q2Desc: "(Para poder dirigirnos a ti de forma cercana y personalizada)",
     q2Placeholder: "Tu primer apellido",
@@ -436,6 +368,7 @@ const translations = {
     q13OtroPlaceholder: "Especifica otro medio de contacto...",
     q14Label: "14. Comentarios, ideas o algo que quieras compartir con nosotros:",
     q14Placeholder: "Escribe aquí tus comentarios o ideas...",
+    aceptoPrivacidadLabel: "Acepto el aviso de privacidad",
     btnCancelar: "Cancelar",
     btnEnviando: "Enviando registro...",
     btnEnviarRegistro: "✅ Enviar mi registro",
@@ -458,39 +391,9 @@ const translations = {
     // Encabezado de Próximas Actividades en pantalla principal
     proximasBadge: "Outreach Schedule",
     proximasTitulo: "Upcoming Activities",
-    proximasSub: "Click on the activity name to open its window with full details and registration.",
-    abrirVentanaLabel: "Open activity details window",
-
-    faltanLabel: "⏳ Time remaining:",
-    diasLabel: "Days",
-    horasLabel: "Hours",
-    minutosLabel: "Minutes",
-    segundosLabel: "Seconds",
-
-    // Sección Albergue Las Memorias
-    memoriasTagSuperior: "Solidarity Event • Sponsorship",
-    memoriasTituloPrefijo: "¡Llevemos",
-    memoriasTituloCursiva: "Alegría",
-    memoriasTituloSufijo: "al Albergue Las Memorias!",
-    memoriasSubtitulo: "Gift distribution and time together with the boys and girls of the shelter",
-    memoriasFechaBadge: "Sunday, December 20, 2026 • 12:00 PM",
-    memoriasFinalizado: "✨ Today is the big day! Bringing joy to Albergue Las Memorias.",
-    memoriasCuentaPiePrefix: "...until we bring",
-    memoriasCuentaPieResaltado: "gifts and fellowship",
-    memoriasCuentaPieSuffix: "to Albergue Las Memorias ✨",
-    btnSumarseVoluntario: "🙋‍♀️ Join as a Volunteer",
-    btnQuieroApadrinar: "🎁 I Want to Sponsor",
-    btnDonarSeccion: "💙 Donate",
-    apadrinamientoTitulo: "Sponsorship — Godmothers & Godfathers",
-    apadrinamientoDesc: "We are looking for godmothers and godfathers to sponsor a boy or girl with a gift based on their age, clothing size, and shoe size. Anyone who wants to join can message us on Facebook or WhatsApp from www.impactemosmx.org.",
-    relacionTitulo: "List of boys and girls",
-    relacionSub: "21 children & youth (14 girls and 7 boys) • Pick one to sponsor",
-    chipNina: "GIRL",
-    chipNino: "BOY",
-    labelEdad: "Age",
-    labelRopa: "Clothing",
-    labelCalzado: "Shoes",
-    apadrinarEsteMenor: "Sponsor",
+    proximasSub: "Learn about our upcoming community drives and stay tuned for our calls to action.",
+    proximasVacioTitulo: "We will announce our next activity very soon.",
+    proximasVacioSub: "Follow us on social media to stay updated.",
 
     quienesBadge: "Institutional",
     quienesTitulo: "About Us",
@@ -555,8 +458,10 @@ const translations = {
     redesTitulo: "Official Social Media",
     redesSub: "Follow us on our channels:",
     otrasFormasBadge: "Donations & Transfers",
-    otrasFormasTitulo: "Other ways to help",
+    otrasFormasTitulo: "Your help turns into real action",
     otrasFormasDesc: "If you would like to make a direct contribution via bank transfer or PayPal, here are our official details:",
+    donarFraseImpacto: "Every contribution turns into food, support, and activities for Tijuana's communities",
+    btnDonarEspecie: "I want to donate in kind",
     bancoLabel: "Bank",
     bancoValor: "Banco BBVA",
     beneficiarioLabel: "Beneficiary",
@@ -570,6 +475,10 @@ const translations = {
     paypalCardBtn: "Go to PayPal",
     footerLema: '"United for Change" • Tijuana, Baja California.',
     footerDerechos: "All rights reserved.",
+    footerPrivacidad: "Privacy Notice",
+    privacidadTitulo: "Privacy Notice",
+    privacidadTexto: "Impactemos México A.C., located at Col. El Mirador, C.P. 22204, Tijuana, Baja California, Mexico, collects the information in this form solely to follow up on volunteering, donations, and community activities, as well as for internal statistical purposes. For questions or requests, email contacto@impactemosmx.org.",
+    privacidadCerrar: "Close",
     formTitulo: "💬 Thank you for joining!",
     formNotaObligatoria: "Indicates a required question",
     formCerrarAria: "Close form",
@@ -579,19 +488,16 @@ const translations = {
     btnVolverSitio: "Back to site",
     errCamposObligatorios: "Please complete all fields marked with * before submitting.",
     errActividadOtra: "Please specify which activity you are registering for.",
-    errApadrinadoVacio: "Please select the boy or girl you would like to sponsor.",
     errGeneroOtro: "Please specify your answer under 'Otros' for gender/sex.",
     errEnterasteOtro: "Please specify how you heard about this activity.",
     errContactoVacio: "Please select at least one option under 'How would you like to stay in touch with us?'.",
     errContactoOtro: "Please specify your answer under 'Otros' for contact preferences.",
+    errPrivacidad: "You must accept the privacy notice to submit your registration.",
     errConexion: "There was a connection issue while sending your registration. Please try again.",
     q1Label: "1. Which activity are you registering for?",
     q1Desc: "This information helps us organize each activity better and follow up personally with you.",
     q1PlaceholderSelect: "Select an activity...",
     q1OtraPlaceholder: "Write the name of the activity...",
-    qApadrinadoLabel: "🎁 Which boy or girl from Albergue Las Memorias would you like to sponsor?",
-    qApadrinadoDesc: "Confirm or select the child to register your sponsorship along with their age and sizes.",
-    qApadrinadoPlaceholder: "Select a boy or girl...",
     q2Label: "2. First Last Name",
     q2Desc: "(So we can address you warmly and personally)",
     q2Placeholder: "Your first last name",
@@ -628,6 +534,7 @@ const translations = {
     q13OtroPlaceholder: "Specify another contact method...",
     q14Label: "14. Comments, ideas, or anything you would like to share with us:",
     q14Placeholder: "Write your comments or ideas here...",
+    aceptoPrivacidadLabel: "I accept the privacy notice",
     btnCancelar: "Cancel",
     btnEnviando: "Sending registration...",
     btnEnviarRegistro: "✅ Submit my registration",
@@ -642,20 +549,8 @@ export default function App() {
 
   const [modalOpen, setModalOpen] = useState(false);
   const [modalTitle, setModalTitle] = useState('');
+  const [privacidadOpen, setPrivacidadOpen] = useState(false);
   const [activeTab, setActiveTab] = useState('todos');
-
-  // Ventana modal de actividad seleccionada ('memorias' | null)
-  const [actividadModal, setActividadModal] = useState(null);
-
-  // Nombres de niños/niñas ya registrados para apadrinar (oculta su botón automáticamente)
-  const [menoresApadrinados, setMenoresApadrinados] = useState(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY_APADRINADOS);
-      return saved ? JSON.parse(saved) : [];
-    } catch {
-      return [];
-    }
-  });
 
   // Estados para el modal de formulario de registro / voluntariado
   const [registroModalOpen, setRegistroModalOpen] = useState(false);
@@ -663,25 +558,6 @@ export default function App() {
   const [formError, setFormError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitSuccess, setSubmitSuccess] = useState(false);
-
-  // Cuenta regresiva automatizada
-  const [timeLeftMemorias, setTimeLeftMemorias] = useState(() => calcularTiempoRestante(TARGET_DATE_MEMORIAS));
-
-  useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_KEY_APADRINADOS, JSON.stringify(menoresApadrinados));
-    } catch {
-      // Ignorar errores de almacenamiento si el navegador restringe localStorage
-    }
-  }, [menoresApadrinados]);
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setTimeLeftMemorias(calcularTiempoRestante(TARGET_DATE_MEMORIAS));
-    }, 1000);
-
-    return () => clearInterval(timer);
-  }, []);
 
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -704,12 +580,11 @@ export default function App() {
     setModalOpen(true);
   };
 
-  // Abrir formulario de registro (con actividad, comentario y menor apadrinado opcionales)
-  const openRegistroModal = (actividadDefault = "", comentarioDefault = "", apadrinadoDefault = "") => {
+  // Abrir formulario de registro (con actividad y comentario opcionales)
+  const openRegistroModal = (actividadDefault = "", comentarioDefault = "") => {
     setFormData({
       ...initialFormState,
       actividad: actividadDefault,
-      apadrinado: apadrinadoDefault,
       comentarios: comentarioDefault
     });
     setFormError("");
@@ -724,8 +599,11 @@ export default function App() {
   };
 
   const handleInputChange = (e) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
+    const { name, type, checked, value } = e.target;
+    setFormData((prev) => ({
+      ...prev,
+      [name]: type === 'checkbox' ? checked : value
+    }));
   };
 
   const handleContactoToggle = (opcion) => {
@@ -737,10 +615,6 @@ export default function App() {
       return { ...prev, contacto: nuevaLista };
     });
   };
-
-  const esApadrinamientoSeleccionado =
-    formData.actividad === "Ser madrina o padrino en el Albergue Las Memorias" ||
-    formData.actividad === "Become a godmother or godfather at Albergue Las Memorias";
 
   const handleFormSubmit = async (e) => {
     e.preventDefault();
@@ -770,11 +644,6 @@ export default function App() {
       return;
     }
 
-    if (esApadrinamientoSeleccionado && !formData.apadrinado.trim()) {
-      setFormError(t.errApadrinadoVacio);
-      return;
-    }
-
     if (formData.genero === "Otros" && !formData.generoOtro.trim()) {
       setFormError(t.errGeneroOtro);
       return;
@@ -795,13 +664,14 @@ export default function App() {
       return;
     }
 
-    let actividadFinal = esOtra
+    if (!formData.aceptoPrivacidad) {
+      setFormError(t.errPrivacidad);
+      return;
+    }
+
+    const actividadFinal = esOtra
       ? `Otra: ${formData.actividadOtra.trim()}`
       : formData.actividad.trim();
-
-    if (esApadrinamientoSeleccionado && formData.apadrinado.trim()) {
-      actividadFinal = `${actividadFinal} — Apadrina a: ${formData.apadrinado.trim()}`;
-    }
 
     const generoFinal =
       formData.genero === "Otros"
@@ -819,21 +689,8 @@ export default function App() {
       )
       .join(", ");
 
-    const menorSeleccionadoObj = menoresAlbergue.find(
-      (m) => m.nombre === formData.apadrinado.trim()
-    );
-
-    const detalleApadrinado = menorSeleccionadoObj
-      ? `Apadrina a: ${menorSeleccionadoObj.nombre} (${menorSeleccionadoObj.tipo}, ${menorSeleccionadoObj.edadEs} · Ropa: ${menorSeleccionadoObj.ropaEs} · Calzado: ${menorSeleccionadoObj.calzadoEs})`
-      : "";
-
-    const comentariosFinales = [detalleApadrinado, formData.comentarios.trim()]
-      .filter(Boolean)
-      .join(" | ");
-
     const payload = {
       actividad: actividadFinal,
-      apadrinado: esApadrinamientoSeleccionado ? formData.apadrinado.trim() : "",
       primerApellido: formData.primerApellido.trim(),
       segundoApellido: formData.segundoApellido.trim(),
       nombres: formData.nombres.trim(),
@@ -846,7 +703,7 @@ export default function App() {
       whatsapp: formData.whatsapp.trim(),
       comoTeEnteraste: comoTeEnterasteFinal,
       contacto: contactoFinal,
-      comentarios: comentariosFinales
+      comentarios: formData.comentarios.trim()
     };
 
     setIsSubmitting(true);
@@ -861,13 +718,6 @@ export default function App() {
           },
           body: JSON.stringify(payload)
         });
-      }
-
-      if (esApadrinamientoSeleccionado && formData.apadrinado.trim()) {
-        const nombreApadrinado = formData.apadrinado.trim();
-        setMenoresApadrinados((prev) =>
-          prev.includes(nombreApadrinado) ? prev : [...prev, nombreApadrinado]
-        );
       }
 
       setSubmitSuccess(true);
@@ -886,8 +736,8 @@ export default function App() {
           closeRegistroModal();
           return;
         }
-        if (actividadModal !== null) {
-          setActividadModal(null);
+        if (privacidadOpen) {
+          setPrivacidadOpen(false);
           return;
         }
         if (modalOpen) {
@@ -898,14 +748,10 @@ export default function App() {
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [registroModalOpen, actividadModal, modalOpen]);
+  }, [registroModalOpen, privacidadOpen, modalOpen]);
 
   const opcionesActividadActuales = lang === 'es' ? opcionesActividadEs : opcionesActividadEn;
   const esOpcionOtraSeleccionada = formData.actividad === "Otra" || formData.actividad === "Other";
-  const menoresDisponiblesSelect = menoresAlbergue.filter(
-    (m) => !menoresApadrinados.includes(m.nombre) || m.nombre === formData.apadrinado
-  );
-  const menorSeleccionadoForm = menoresAlbergue.find((m) => m.nombre === formData.apadrinado);
 
   return (
     <div
@@ -962,28 +808,31 @@ export default function App() {
       </header>
 
       {/* 2. Sección Hero */}
-      <section id="inicio" className="relative overflow-hidden bg-slate-900 text-white py-24 sm:py-32 px-6 text-center">
-        <div className="absolute inset-0 opacity-15 bg-[radial-gradient(#3b82f6_1px,transparent_1px)] [background-size:16px_16px]"></div>
-        <div className="absolute -top-40 -right-40 w-96 h-96 bg-blue-600/20 rounded-full blur-3xl"></div>
-        <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-teal-500/15 rounded-full blur-3xl"></div>
+      <section id="inicio" className="relative overflow-hidden bg-slate-900 text-white py-28 sm:py-36 px-6 text-center min-h-[72vh] flex items-center">
+        <img
+          src={fotoHero}
+          alt="Impactemos México A.C. en comunidad"
+          className="absolute inset-0 w-full h-full object-cover object-center"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-slate-950/75 via-slate-900/70 to-slate-950/85"></div>
 
         <div className="relative max-w-4xl mx-auto">
           <h1 className="text-4xl sm:text-6xl font-black tracking-tight mb-6 leading-tight pt-2">
-            <span className="bg-gradient-to-r from-blue-400 via-teal-300 to-lime-300 bg-clip-text text-transparent">{t.heroTitulo}</span>
+            <span className="bg-gradient-to-r from-blue-300 via-teal-200 to-lime-200 bg-clip-text text-transparent">{t.heroTitulo}</span>
           </h1>
-          <p className="text-lg sm:text-xl text-slate-300 mb-10 max-w-2xl mx-auto leading-relaxed font-light">
+          <p className="text-lg sm:text-xl text-slate-200 mb-10 max-w-2xl mx-auto leading-relaxed font-light">
             {t.heroSubtitulo}
           </p>
           <div className="flex flex-col sm:flex-row justify-center gap-4">
             <a 
               href="#proxima-actividad" 
-              className="bg-teal-500 hover:bg-teal-600 text-slate-950 font-bold px-8 py-4 rounded-2xl shadow-xl shadow-teal-500/20 transition-all duration-300 hover:-translate-y-0.5"
+              className="bg-teal-500 hover:bg-teal-600 text-slate-950 font-bold px-8 py-4 rounded-2xl shadow-xl shadow-teal-500/25 transition-all duration-300 hover:-translate-y-0.5"
             >
               {t.heroBtnActividad}
             </a>
             <a 
               href="#ejes" 
-              className="bg-white/5 hover:bg-white/10 text-white font-semibold px-8 py-4 rounded-2xl border border-white/10 backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5"
+              className="bg-white/10 hover:bg-white/15 text-white font-semibold px-8 py-4 rounded-2xl border border-white/20 backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5"
             >
               {t.heroBtnEjes}
             </a>
@@ -992,7 +841,7 @@ export default function App() {
       </section>
 
       {/* 3. SECCIÓN PRINCIPAL: Próximas Actividades */}
-      <section id="proxima-actividad" className="py-20 px-6 max-w-7xl mx-auto">
+      <section id="proxima-actividad" className="py-24 px-6 max-w-7xl mx-auto">
         <div className="text-center max-w-3xl mx-auto mb-12">
           <span className="text-teal-600 font-bold text-sm tracking-widest uppercase bg-teal-50 px-3.5 py-1 rounded-full">
             {t.proximasBadge}
@@ -1006,462 +855,195 @@ export default function App() {
         </div>
 
         <div className="max-w-3xl mx-auto">
-          {/* Cuadro: Albergue Las Memorias */}
-          <div
-            style={{
-              background: "linear-gradient(135deg, #0B1131 0%, #141E52 50%, #1C276F 100%)"
-            }}
-            className="text-white rounded-3xl p-8 sm:p-10 shadow-2xl border border-[#F2C14E]/35 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1"
-          >
-            <div>
-              <span
-                style={{
-                  backgroundColor: "rgba(242, 193, 78, 0.14)",
-                  borderColor: "rgba(242, 193, 78, 0.45)",
-                  color: "#F2C14E"
-                }}
-                className="inline-block border text-xs font-extrabold px-3.5 py-1 rounded-full uppercase tracking-wider mb-5"
-              >
-                {t.memoriasFechaBadge}
-              </span>
-
-              <button
-                type="button"
-                onClick={() => setActividadModal('memorias')}
-                aria-label={t.abrirVentanaLabel}
-                className="text-left group cursor-pointer block w-full"
-              >
-                <h3 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight text-white group-hover:text-[#F2C14E] transition-colors underline decoration-[#F2C14E]/40 underline-offset-4">
-                  {t.memoriasTituloPrefijo}{" "}
-                  <span
-                    style={{
-                      fontFamily: "'Great Vibes', cursive",
-                      color: "#F2C14E"
-                    }}
-                    className="text-4xl sm:text-6xl font-normal px-1.5 inline-block align-middle"
-                  >
-                    {t.memoriasTituloCursiva}
-                  </span>{" "}
-                  {t.memoriasTituloSufijo}
-                </h3>
-              </button>
+          <div className="bg-white rounded-3xl p-8 sm:p-12 shadow-xl shadow-slate-200/60 border border-slate-200/80 text-center">
+            <div className="w-16 h-16 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center text-3xl mx-auto mb-5">
+              🗓️
             </div>
-
-            <div className="mt-8 pt-6 border-t border-white/10">
-              {timeLeftMemorias.finalizado ? (
-                <p style={{ color: "#F2C14E" }} className="text-base font-black">{t.memoriasFinalizado}</p>
-              ) : (
-                <>
-                  <p style={{ color: "#F2C14E" }} className="text-xs font-extrabold uppercase tracking-widest mb-3">
-                    {t.faltanLabel}
-                  </p>
-                  <div className="grid grid-cols-4 gap-2.5">
-                    <div className="bg-[#0B1131]/80 border border-white/10 rounded-xl py-2.5 px-2 text-center">
-                      <span className="text-xl sm:text-2xl font-black text-white tabular-nums block">
-                        {String(timeLeftMemorias.dias).padStart(2, '0')}
-                      </span>
-                      <span style={{ color: "#A8F0EA" }} className="text-[10px] font-bold uppercase tracking-wider">
-                        {t.diasLabel}
-                      </span>
-                    </div>
-                    <div className="bg-[#0B1131]/80 border border-white/10 rounded-xl py-2.5 px-2 text-center">
-                      <span className="text-xl sm:text-2xl font-black text-white tabular-nums block">
-                        {String(timeLeftMemorias.horas).padStart(2, '0')}
-                      </span>
-                      <span style={{ color: "#A8F0EA" }} className="text-[10px] font-bold uppercase tracking-wider">
-                        {t.horasLabel}
-                      </span>
-                    </div>
-                    <div className="bg-[#0B1131]/80 border border-white/10 rounded-xl py-2.5 px-2 text-center">
-                      <span className="text-xl sm:text-2xl font-black text-white tabular-nums block">
-                        {String(timeLeftMemorias.minutos).padStart(2, '0')}
-                      </span>
-                      <span style={{ color: "#A8F0EA" }} className="text-[10px] font-bold uppercase tracking-wider">
-                        {t.minutosLabel}
-                      </span>
-                    </div>
-                    <div className="bg-[#0B1131]/80 border border-white/10 rounded-xl py-2.5 px-2 text-center">
-                      <span style={{ color: "#F2C14E" }} className="text-xl sm:text-2xl font-black text-white tabular-nums block">
-                        {String(timeLeftMemorias.segundos).padStart(2, '0')}
-                      </span>
-                      <span style={{ color: "#A8F0EA" }} className="text-[10px] font-bold uppercase tracking-wider">
-                        {t.segundosLabel}
-                      </span>
-                    </div>
-                  </div>
-                </>
-              )}
+            <h3 className="text-2xl sm:text-3xl font-black text-slate-900 mb-2">
+              {t.proximasVacioTitulo}
+            </h3>
+            <p className="text-slate-600 text-base sm:text-lg mb-8">
+              {t.proximasVacioSub}
+            </p>
+            <div className="flex justify-center items-center gap-3 flex-wrap">
+              <a
+                href="https://www.instagram.com/impactemosmx"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+                title="Instagram"
+                className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-amber-500 via-rose-500 to-purple-600 text-white flex items-center justify-center shadow-md hover:scale-110 transition-transform duration-200"
+              >
+                <RedSocialIcono red="Instagram" className="w-5 h-5" />
+              </a>
+              <a
+                href="https://www.facebook.com/impactemosmx"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Facebook"
+                title="Facebook"
+                className="w-12 h-12 rounded-2xl bg-blue-600 text-white flex items-center justify-center shadow-md hover:scale-110 transition-transform duration-200"
+              >
+                <RedSocialIcono red="Facebook" className="w-5 h-5" />
+              </a>
+              <a
+                href="https://www.tiktok.com/@impactemosmx"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="TikTok"
+                title="TikTok"
+                className="w-12 h-12 rounded-2xl bg-slate-900 text-white flex items-center justify-center shadow-md hover:scale-110 transition-transform duration-200"
+              >
+                <RedSocialIcono red="TikTok" className="w-5 h-5" />
+              </a>
+              <a
+                href="https://www.youtube.com/@impactemosmx"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="YouTube"
+                title="YouTube"
+                className="w-12 h-12 rounded-2xl bg-red-600 text-white flex items-center justify-center shadow-md hover:scale-110 transition-transform duration-200"
+              >
+                <RedSocialIcono red="YouTube" className="w-5 h-5" />
+              </a>
             </div>
           </div>
         </div>
       </section>
 
       {/* 4. Apartado: Otras formas de ayudar */}
-      <section id="otras-formas-de-ayudar" className="py-10 px-6 max-w-6xl mx-auto scroll-mt-24">
-        <div className="bg-white rounded-3xl p-8 sm:p-10 shadow-xl border border-slate-200/80">
-          <div className="text-center max-w-3xl mx-auto mb-10">
-            <span className="text-teal-600 font-bold text-xs sm:text-sm tracking-widest uppercase bg-teal-50 px-3.5 py-1 rounded-full">
+      <section id="otras-formas-de-ayudar" className="relative py-20 sm:py-28 px-6 overflow-hidden scroll-mt-24">
+        <img
+          src={fotoDonar}
+          alt="Aportaciones para comunidades de Tijuana"
+          className="absolute inset-0 w-full h-full object-cover object-center"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-slate-950/80 via-blue-950/75 to-slate-950/85"></div>
+
+        <div className="relative max-w-6xl mx-auto">
+          <div className="text-center max-w-3xl mx-auto mb-10 text-white">
+            <span className="text-teal-300 font-bold text-xs sm:text-sm tracking-widest uppercase bg-white/10 backdrop-blur-md px-4 py-1.5 rounded-full border border-white/15">
               {t.otrasFormasBadge}
             </span>
-            <h3 className="text-2xl sm:text-4xl font-black text-slate-900 mt-3 mb-3 tracking-tight">
+            <h3 className="text-3xl sm:text-5xl font-black mt-4 mb-3 tracking-tight">
               {t.otrasFormasTitulo}
             </h3>
-            <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
+            <p className="text-slate-200 text-sm sm:text-base leading-relaxed">
               {t.otrasFormasDesc}
             </p>
-            <div className="mt-4 inline-flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm font-semibold text-slate-700 bg-slate-50 px-5 py-2.5 rounded-2xl border border-slate-200/70">
-              <span>{t.bancoLabel}: <strong className="text-slate-900">{t.bancoValor}</strong></span>
-              <span>{t.beneficiarioLabel}: <strong className="text-slate-900">{t.beneficiarioValor}</strong></span>
+            <p className="text-teal-200 font-semibold text-sm sm:text-base mt-3">
+              {t.donarFraseImpacto}
+            </p>
+            <div className="mt-6">
+              <button
+                type="button"
+                onClick={() =>
+                  openRegistroModal(
+                    lang === 'es' ? "Donación en especie" : "In-kind donation"
+                  )
+                }
+                className="bg-teal-500 hover:bg-teal-400 text-slate-950 font-black px-7 py-3.5 rounded-2xl shadow-xl transition-all duration-300 hover:-translate-y-0.5 text-sm cursor-pointer"
+              >
+                {t.btnDonarEspecie}
+              </button>
             </div>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-6">
-            {/* Cuenta en Pesos Mexicanos */}
-            <div className="bg-slate-50 rounded-2xl p-6 border border-slate-200/80 flex flex-col justify-between">
-              <div>
-                <div className="flex items-center justify-between mb-4">
-                  <h4 className="text-lg font-black text-slate-900">{t.pesosTitulo}</h4>
-                  <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-blue-100 text-blue-700">MXN</span>
-                </div>
-                <div className="space-y-3 text-sm">
-                  <div>
-                    <p className="text-xs font-semibold text-slate-500">{t.numCuentaLabel}</p>
-                    <p className="font-mono font-bold text-slate-900 text-base select-all">0128539812</p>
-                  </div>
-                  <div>
-                    <p className="text-xs font-semibold text-slate-500">{t.clabeLabel}</p>
-                    <p className="font-mono font-bold text-slate-900 text-sm sm:text-base select-all break-all">012028001285398124</p>
-                  </div>
-                </div>
-              </div>
-              <div className="mt-5 pt-3 border-t border-slate-200 text-xs text-slate-500">
-                {t.bancoValor} • {t.beneficiarioValor}
+          <div className="bg-white rounded-3xl p-8 sm:p-10 shadow-2xl border border-slate-200/80">
+            <div className="text-center mb-8">
+              <div className="inline-flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm font-semibold text-slate-700 bg-slate-50 px-5 py-2.5 rounded-2xl border border-slate-200/70">
+                <span>{t.bancoLabel}: <strong className="text-slate-900">{t.bancoValor}</strong></span>
+                <span>{t.beneficiarioLabel}: <strong className="text-slate-900">{t.beneficiarioValor}</strong></span>
               </div>
             </div>
 
-            {/* Cuenta en Dólares */}
-            <div className="bg-slate-50 rounded-2xl p-6 border border-slate-200/80 flex flex-col justify-between">
-              <div>
-                <div className="flex items-center justify-between mb-4">
-                  <h4 className="text-lg font-black text-slate-900">{t.dolaresTitulo}</h4>
-                  <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700">USD</span>
+            <div className="grid md:grid-cols-3 gap-6">
+              {/* Cuenta en Pesos Mexicanos */}
+              <div className="bg-slate-50 rounded-2xl p-6 border border-slate-200/80 flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between mb-4">
+                    <h4 className="text-lg font-black text-slate-900">{t.pesosTitulo}</h4>
+                    <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-blue-100 text-blue-700">MXN</span>
+                  </div>
+                  <div className="space-y-3 text-sm">
+                    <div>
+                      <p className="text-xs font-semibold text-slate-500">{t.numCuentaLabel}</p>
+                      <p className="font-mono font-bold text-slate-900 text-base select-all">0128539812</p>
+                    </div>
+                    <div>
+                      <p className="text-xs font-semibold text-slate-500">{t.clabeLabel}</p>
+                      <p className="font-mono font-bold text-slate-900 text-sm sm:text-base select-all break-all">012028001285398124</p>
+                    </div>
+                  </div>
                 </div>
-                <div className="space-y-3 text-sm">
-                  <div>
-                    <p className="text-xs font-semibold text-slate-500">{t.numCuentaLabel}</p>
-                    <p className="font-mono font-bold text-slate-900 text-base select-all">0128539936</p>
-                  </div>
-                  <div>
-                    <p className="text-xs font-semibold text-slate-500">{t.clabeLabel}</p>
-                    <p className="font-mono font-bold text-slate-900 text-sm sm:text-base select-all break-all">012028001285399369</p>
-                  </div>
+                <div className="mt-5 pt-3 border-t border-slate-200 text-xs text-slate-500">
+                  {t.bancoValor} • {t.beneficiarioValor}
                 </div>
               </div>
-              <div className="mt-5 pt-3 border-t border-slate-200 text-xs text-slate-500">
-                {t.bancoValor} • {t.beneficiarioValor}
-              </div>
-            </div>
 
-            {/* Opción PayPal */}
-            <div className="bg-gradient-to-br from-slate-900 to-blue-950 text-white rounded-2xl p-6 flex flex-col justify-between shadow-lg">
-              <div>
-                <div className="flex items-center justify-between mb-4">
-                  <h4 className="text-lg font-black">{t.paypalCardTitulo}</h4>
-                  <span className="text-xl">💳</span>
+              {/* Cuenta en Dólares */}
+              <div className="bg-slate-50 rounded-2xl p-6 border border-slate-200/80 flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between mb-4">
+                    <h4 className="text-lg font-black text-slate-900">{t.dolaresTitulo}</h4>
+                    <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700">USD</span>
+                  </div>
+                  <div className="space-y-3 text-sm">
+                    <div>
+                      <p className="text-xs font-semibold text-slate-500">{t.numCuentaLabel}</p>
+                      <p className="font-mono font-bold text-slate-900 text-base select-all">0128539936</p>
+                    </div>
+                    <div>
+                      <p className="text-xs font-semibold text-slate-500">{t.clabeLabel}</p>
+                      <p className="font-mono font-bold text-slate-900 text-sm sm:text-base select-all break-all">012028001285399369</p>
+                    </div>
+                  </div>
                 </div>
-                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed mb-3">
-                  {t.paypalCardDesc}
-                </p>
-                <a
-                  href={paypalUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-xs font-mono text-teal-300 hover:underline break-all block"
-                >
-                  {paypalUrl}
-                </a>
+                <div className="mt-5 pt-3 border-t border-slate-200 text-xs text-slate-500">
+                  {t.bancoValor} • {t.beneficiarioValor}
+                </div>
               </div>
-              <div className="mt-6">
-                <a
-                  href={paypalUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center bg-[#0070ba] hover:bg-[#005ea6] text-white font-bold text-sm py-3 px-5 rounded-xl shadow-md transition-colors"
-                >
-                  {t.paypalCardBtn}
-                </a>
+
+              {/* Opción PayPal */}
+              <div className="bg-gradient-to-br from-slate-900 to-blue-950 text-white rounded-2xl p-6 flex flex-col justify-between shadow-lg">
+                <div>
+                  <div className="flex items-center justify-between mb-4">
+                    <h4 className="text-lg font-black">{t.paypalCardTitulo}</h4>
+                    <span className="text-xl">💳</span>
+                  </div>
+                  <p className="text-xs sm:text-sm text-slate-300 leading-relaxed mb-3">
+                    {t.paypalCardDesc}
+                  </p>
+                  <a
+                    href={paypalUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-xs font-mono text-teal-300 hover:underline break-all block"
+                  >
+                    {paypalUrl}
+                  </a>
+                </div>
+                <div className="mt-6">
+                  <a
+                    href={paypalUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full inline-flex items-center justify-center bg-[#0070ba] hover:bg-[#005ea6] text-white font-bold text-sm py-3 px-5 rounded-xl shadow-md transition-colors"
+                  >
+                    {t.paypalCardBtn}
+                  </a>
+                </div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* VENTANA MODAL: Detalles de Albergue Las Memorias */}
-      {actividadModal === 'memorias' && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-md p-3 sm:p-6 overflow-y-auto">
-          <div
-            style={{
-              background: "linear-gradient(135deg, #0B1131 0%, #141E52 50%, #1C276F 100%)"
-            }}
-            className="text-white rounded-3xl max-w-5xl w-full max-h-[92vh] flex flex-col shadow-2xl border border-[#F2C14E]/35 overflow-hidden my-auto"
-          >
-            <div className="px-6 sm:px-8 py-5 flex items-start justify-between gap-4 border-b border-white/10 bg-[#0B1131]/60">
-              <div>
-                <span
-                  style={{
-                    borderColor: "rgba(242, 193, 78, 0.5)",
-                    backgroundColor: "rgba(242, 193, 78, 0.12)",
-                    color: "#F2C14E"
-                  }}
-                  className="inline-block border text-xs font-extrabold px-3.5 py-1 rounded-full uppercase tracking-wider mb-2"
-                >
-                  ✦ {t.memoriasTagSuperior} ✦
-                </span>
-                <h3 className="text-2xl sm:text-4xl font-black tracking-tight leading-tight text-white">
-                  {t.memoriasTituloPrefijo}{" "}
-                  <span
-                    style={{
-                      fontFamily: "'Great Vibes', cursive",
-                      color: "#F2C14E"
-                    }}
-                    className="text-4xl sm:text-6xl font-normal px-1.5 inline-block align-middle"
-                  >
-                    {t.memoriasTituloCursiva}
-                  </span>{" "}
-                  {t.memoriasTituloSufijo}
-                </h3>
-                <p className="text-sm text-white/85 mt-1">{t.memoriasSubtitulo}</p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setActividadModal(null)}
-                aria-label="Cerrar ventana"
-                className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center text-lg font-bold transition-colors shrink-0 cursor-pointer"
-              >
-                ✕
-              </button>
-            </div>
-
-            <div className="p-6 sm:p-8 overflow-y-auto space-y-8">
-              <div className="text-center">
-                <div
-                  style={{
-                    backgroundColor: "rgba(242, 193, 78, 0.14)",
-                    borderColor: "rgba(242, 193, 78, 0.45)",
-                    color: "#F2C14E"
-                  }}
-                  className="inline-block border text-xs sm:text-sm font-extrabold px-5 py-2 rounded-full uppercase tracking-wider"
-                >
-                  {t.memoriasFechaBadge}
-                </div>
-              </div>
-
-              {/* Cuenta regresiva */}
-              <div
-                style={{ borderColor: "rgba(242, 193, 78, 0.35)" }}
-                className="bg-white/5 backdrop-blur-md border rounded-2xl p-6 max-w-2xl mx-auto text-center shadow-xl"
-              >
-                {timeLeftMemorias.finalizado ? (
-                  <p style={{ color: "#F2C14E" }} className="text-xl sm:text-2xl font-black">
-                    {t.memoriasFinalizado}
-                  </p>
-                ) : (
-                  <>
-                    <p style={{ color: "#F2C14E" }} className="text-xs sm:text-sm font-extrabold uppercase tracking-widest mb-4">
-                      {t.faltanLabel}
-                    </p>
-                    <div className="grid grid-cols-4 gap-3 sm:gap-5 mb-4">
-                      <div className="bg-[#0B1131]/80 border border-white/10 rounded-2xl py-3 px-2 flex flex-col items-center justify-center">
-                        <span className="text-2xl sm:text-3xl font-black text-white tabular-nums">
-                          {String(timeLeftMemorias.dias).padStart(2, '0')}
-                        </span>
-                        <span style={{ color: "#A8F0EA" }} className="text-[10px] sm:text-xs font-bold uppercase tracking-wider mt-1">
-                          {t.diasLabel}
-                        </span>
-                      </div>
-                      <div className="bg-[#0B1131]/80 border border-white/10 rounded-2xl py-3 px-2 flex flex-col items-center justify-center">
-                        <span className="text-2xl sm:text-3xl font-black text-white tabular-nums">
-                          {String(timeLeftMemorias.horas).padStart(2, '0')}
-                        </span>
-                        <span style={{ color: "#A8F0EA" }} className="text-[10px] sm:text-xs font-bold uppercase tracking-wider mt-1">
-                          {t.horasLabel}
-                        </span>
-                      </div>
-                      <div className="bg-[#0B1131]/80 border border-white/10 rounded-2xl py-3 px-2 flex flex-col items-center justify-center">
-                        <span className="text-2xl sm:text-3xl font-black text-white tabular-nums">
-                          {String(timeLeftMemorias.minutos).padStart(2, '0')}
-                        </span>
-                        <span style={{ color: "#A8F0EA" }} className="text-[10px] sm:text-xs font-bold uppercase tracking-wider mt-1">
-                          {t.minutosLabel}
-                        </span>
-                      </div>
-                      <div className="bg-[#0B1131]/80 border border-white/10 rounded-2xl py-3 px-2 flex flex-col items-center justify-center">
-                        <span style={{ color: "#F2C14E" }} className="text-2xl sm:text-3xl font-black text-white tabular-nums">
-                          {String(timeLeftMemorias.segundos).padStart(2, '0')}
-                        </span>
-                        <span style={{ color: "#A8F0EA" }} className="text-[10px] sm:text-xs font-bold uppercase tracking-wider mt-1">
-                          {t.segundosLabel}
-                        </span>
-                      </div>
-                    </div>
-                    <p className="text-sm font-medium text-white/90">
-                      {t.memoriasCuentaPiePrefix}{" "}
-                      <span style={{ color: "#F2C14E" }} className="font-bold">
-                        {t.memoriasCuentaPieResaltado}
-                      </span>{" "}
-                      {t.memoriasCuentaPieSuffix}
-                    </p>
-                  </>
-                )}
-              </div>
-
-              {/* Botones de acción */}
-              <div className="flex flex-wrap justify-center gap-4">
-                <a
-                  href="#otras-formas-de-ayudar"
-                  onClick={() => setActividadModal(null)}
-                  style={{ backgroundColor: "#F2C14E", color: "#0B1131" }}
-                  className="hover:opacity-95 font-black px-6 py-3.5 rounded-2xl shadow-lg transition-all duration-300 text-sm flex items-center space-x-2"
-                >
-                  <span>{t.btnDonarSeccion}</span>
-                </a>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setActividadModal(null);
-                    openRegistroModal("Voluntariado general / Próximas actividades", "Interesado(a) en sumarme como voluntario(a) a ¡Llevemos Alegría al Albergue Las Memorias! (20 de diciembre de 2026).");
-                  }}
-                  style={{ backgroundColor: "#A8F0EA", color: "#0B1131" }}
-                  className="hover:opacity-95 font-black px-6 py-3.5 rounded-2xl shadow-lg transition-all duration-300 text-sm flex items-center space-x-2 cursor-pointer"
-                >
-                  <span>{t.btnSumarseVoluntario}</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setActividadModal(null);
-                    openRegistroModal(
-                      lang === 'es'
-                        ? "Ser madrina o padrino en el Albergue Las Memorias"
-                        : "Become a godmother or godfather at Albergue Las Memorias",
-                      "",
-                      ""
-                    );
-                  }}
-                  style={{ backgroundColor: "#FF9E94", color: "#0B1131" }}
-                  className="hover:opacity-95 font-black px-6 py-3.5 rounded-2xl shadow-lg transition-all duration-300 text-sm flex items-center space-x-2 cursor-pointer"
-                >
-                  <span>{t.btnQuieroApadrinar}</span>
-                </button>
-              </div>
-
-              {/* Apadrinamiento */}
-              <div
-                style={{ borderColor: "rgba(242, 193, 78, 0.35)" }}
-                className="bg-[#0B1131]/65 backdrop-blur-md border rounded-2xl p-6 text-center"
-              >
-                <h4 style={{ color: "#F2C14E" }} className="text-2xl font-black mb-2">
-                  {t.apadrinamientoTitulo}
-                </h4>
-                <p className="text-white/90 text-sm leading-relaxed max-w-3xl mx-auto">
-                  {t.apadrinamientoDesc}
-                </p>
-              </div>
-
-              {/* Relación de niños y niñas */}
-              <div>
-                <div className="text-center mb-5">
-                  <h4 className="text-2xl font-black text-white">
-                    {t.relacionTitulo}
-                  </h4>
-                  <p style={{ color: "#A8F0EA" }} className="text-xs sm:text-sm font-semibold mt-1">
-                    {t.relacionSub}
-                  </p>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                  {menoresAlbergue.map((menor, index) => {
-                    const esNina = menor.tipo === "NIÑA";
-                    const chipBg = esNina ? "#FF9E94" : "#A8F0EA";
-                    const chipTexto = esNina ? t.chipNina : t.chipNino;
-                    const edadTexto = lang === 'es' ? menor.edadEs : menor.edadEn;
-                    const ropaTexto = lang === 'es' ? menor.ropaEs : menor.ropaEn;
-                    const calzadoTexto = lang === 'es' ? menor.calzadoEs : menor.calzadoEn;
-                    const yaApadrinado = menoresApadrinados.includes(menor.nombre);
-
-                    return (
-                      <div
-                        key={index}
-                        className="bg-white/5 hover:bg-white/10 border border-white/15 rounded-2xl p-4 flex flex-col justify-between transition-all duration-200"
-                      >
-                        <div>
-                          <div className="flex items-center justify-between gap-2 mb-2.5">
-                            <h5 className="font-extrabold text-white text-base leading-snug">
-                              {menor.nombre}
-                            </h5>
-                            <span
-                              style={{ backgroundColor: chipBg, color: "#0B1131" }}
-                              className="text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full shrink-0"
-                            >
-                              {chipTexto}
-                            </span>
-                          </div>
-
-                          <div className="space-y-1 text-xs text-white/85">
-                            <p>
-                              <span style={{ color: "#F2C14E" }} className="font-bold">{t.labelEdad}:</span>{" "}
-                              {edadTexto}
-                            </p>
-                            <p>
-                              <span style={{ color: "#F2C14E" }} className="font-bold">{t.labelRopa}:</span>{" "}
-                              {ropaTexto}
-                            </p>
-                            <p>
-                              <span style={{ color: "#F2C14E" }} className="font-bold">{t.labelCalzado}:</span>{" "}
-                              {calzadoTexto}
-                            </p>
-                          </div>
-                        </div>
-
-                        {!yaApadrinado && (
-                          <div className="mt-4 pt-3 border-t border-white/10 flex justify-end">
-                            <button
-                              type="button"
-                              onClick={() => {
-                                setActividadModal(null);
-                                openRegistroModal(
-                                  lang === 'es'
-                                    ? "Ser madrina o padrino en el Albergue Las Memorias"
-                                    : "Become a godmother or godfather at Albergue Las Memorias",
-                                  "",
-                                  menor.nombre
-                                );
-                              }}
-                              style={{
-                                borderColor: chipBg,
-                                color: chipBg
-                              }}
-                              className="text-xs font-extrabold border hover:bg-white/10 px-3.5 py-1.5 rounded-xl transition-colors cursor-pointer"
-                            >
-                              🎁 {t.apadrinarEsteMenor}
-                            </button>
-                          </div>
-                        )}
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
-
       {/* 5. Sección de 'Quiénes Somos' + Socios Fundadores */}
-      <section id="quienes-somos" className="py-20 px-6 max-w-7xl mx-auto">
+      <section id="quienes-somos" className="py-24 px-6 max-w-7xl mx-auto">
         <div className="text-center max-w-3xl mx-auto mb-16">
           <span className="text-blue-600 font-bold text-sm tracking-widest uppercase bg-blue-50 px-3.5 py-1 rounded-full">{t.quienesBadge}</span>
-          <h2 className="text-3xl sm:text-4xl font-black text-slate-900 mt-3 mb-4 tracking-tight">{t.quienesTitulo}</h2>
+          <h2 className="text-3xl sm:text-5xl font-black text-slate-900 mt-3 mb-4 tracking-tight">{t.quienesTitulo}</h2>
           <p className="text-slate-600 text-lg leading-relaxed">
             {t.quienesDesc}
           </p>
@@ -1478,7 +1060,7 @@ export default function App() {
                 {t.misionDesc}
               </p>
             </div>
-            <div className="mt-8 pt-6 border-t border-slate-100 text-xs font-semibold text-blue-600">
+            <div className="mt-8 pt-6 border-t border-slate-100 text-xs font-semibold text-slate-500">
               Impactemos México A.C. • {t.misionPie}
             </div>
           </div>
@@ -1578,11 +1160,11 @@ export default function App() {
       </section>
 
       {/* 6. Sección de 'Nuestros Cuatro Ejes Operativos' */}
-      <section id="ejes" className="py-20 bg-slate-100/70 px-6 border-y border-slate-200/60">
+      <section id="ejes" className="py-24 bg-slate-100/70 px-6 border-y border-slate-200/60">
         <div className="max-w-7xl mx-auto">
           <div className="text-center max-w-3xl mx-auto mb-16">
             <span className="text-blue-600 font-bold text-sm tracking-widest uppercase bg-blue-50 px-3.5 py-1 rounded-full">{t.ejesBadge}</span>
-            <h2 className="text-3xl sm:text-4xl font-black text-slate-900 mt-3 mb-4 tracking-tight">{t.ejesTitulo}</h2>
+            <h2 className="text-3xl sm:text-5xl font-black text-slate-900 mt-3 mb-4 tracking-tight">{t.ejesTitulo}</h2>
             <p className="text-slate-600 text-lg">
               {t.ejesSub}
             </p>
@@ -1623,93 +1205,153 @@ export default function App() {
 
           {activeTab === 'todos' && (
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-              <div className="group bg-white rounded-3xl p-8 shadow-xl shadow-slate-200/50 border-t-8 border-teal-400 flex flex-col justify-between transform transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl">
+              {/* Eje 1: Juntos Somos Más */}
+              <div className="group bg-white rounded-3xl overflow-hidden shadow-xl shadow-slate-200/50 border-t-8 border-teal-400 flex flex-col justify-between transform transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl">
                 <div>
-                  <div className="h-28 w-full flex items-center justify-center mb-6 p-2 bg-slate-50 rounded-2xl group-hover:bg-teal-50/40 transition-colors duration-300">
-                    <img src={logoEje1} alt="Juntos Somos Más" className="max-h-20 w-auto object-contain group-hover:scale-105 transition-transform duration-300" loading="lazy" />
+                  <div className="h-44 w-full relative overflow-hidden bg-teal-50">
+                    <img
+                      src={fotoJuntos}
+                      alt="Juntos Somos Más"
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                      loading="lazy"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/55 via-transparent to-transparent"></div>
+                    <img
+                      src={logoEje1}
+                      alt="Logo Juntos Somos Más"
+                      className="absolute bottom-3 left-3 h-10 w-auto object-contain bg-white/95 rounded-xl p-1.5 shadow-sm"
+                      loading="lazy"
+                    />
                   </div>
-                  <span className="text-xs font-black uppercase tracking-widest text-teal-700 bg-teal-50 px-3.5 py-1 rounded-full mb-3 inline-block">{t.eje1Badge}</span>
-                  <h3 className="text-xl font-bold text-slate-900 mb-1">Juntos Somos Más</h3>
-                  <p className="text-xs font-semibold text-teal-600 mb-4">{t.eje1Sub}</p>
-                  <p className="text-slate-600 text-sm mb-6 leading-relaxed">
-                    {t.eje1Desc}
-                  </p>
+                  <div className="p-7">
+                    <span className="text-xs font-black uppercase tracking-widest text-teal-700 bg-teal-50 px-3.5 py-1 rounded-full mb-3 inline-block">{t.eje1Badge}</span>
+                    <h3 className="text-xl font-bold text-slate-900 mb-1">Juntos Somos Más</h3>
+                    <p className="text-xs font-semibold text-teal-600 mb-4">{t.eje1Sub}</p>
+                    <p className="text-slate-600 text-sm mb-6 leading-relaxed">
+                      {t.eje1Desc}
+                    </p>
+                  </div>
                 </div>
-                <button onClick={() => handleOpenModal('Juntos Somos Más')} className="w-full bg-teal-50 hover:bg-teal-100 text-teal-800 font-semibold py-3 rounded-xl text-sm transition-colors duration-200">
-                  {t.verActividades}
-                </button>
+                <div className="px-7 pb-7">
+                  <button onClick={() => openRegistroModal('Juntos Somos Más')} className="w-full bg-teal-50 hover:bg-teal-100 text-teal-800 font-semibold py-3 rounded-xl text-sm transition-colors duration-200 cursor-pointer">
+                    {t.verActividades}
+                  </button>
+                </div>
               </div>
 
-              <div className="group bg-white rounded-3xl p-8 shadow-xl shadow-slate-200/50 border-t-8 border-lime-500 flex flex-col justify-between transform transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl">
+              {/* Eje 2: EcoImpacto México */}
+              <div className="group bg-white rounded-3xl overflow-hidden shadow-xl shadow-slate-200/50 border-t-8 border-lime-500 flex flex-col justify-between transform transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl">
                 <div>
-                  <div className="h-28 w-full flex items-center justify-center mb-6 p-2 bg-slate-50 rounded-2xl group-hover:bg-lime-50/40 transition-colors duration-300">
-                    <img src={logoEje2} alt="EcoImpacto México" className="max-h-20 w-auto object-contain group-hover:scale-105 transition-transform duration-300" loading="lazy" />
+                  <div className="h-44 w-full flex items-center justify-center p-6 bg-gradient-to-br from-emerald-600 via-lime-600 to-teal-700">
+                    <img
+                      src={logoEje2}
+                      alt="EcoImpacto México"
+                      className="max-h-24 w-auto object-contain bg-white/95 rounded-2xl p-3 shadow-md group-hover:scale-105 transition-transform duration-300"
+                      loading="lazy"
+                    />
                   </div>
-                  <span className="text-xs font-black uppercase tracking-widest text-lime-700 bg-lime-50 px-3.5 py-1 rounded-full mb-3 inline-block">{t.eje2Badge}</span>
-                  <h3 className="text-xl font-bold text-slate-900 mb-1">EcoImpacto México</h3>
-                  <p className="text-xs font-semibold text-lime-600 mb-4">{t.eje2Sub}</p>
-                  <p className="text-slate-600 text-sm mb-6 leading-relaxed">
-                    {t.eje2Desc}
-                  </p>
+                  <div className="p-7">
+                    <span className="text-xs font-black uppercase tracking-widest text-lime-700 bg-lime-50 px-3.5 py-1 rounded-full mb-3 inline-block">{t.eje2Badge}</span>
+                    <h3 className="text-xl font-bold text-slate-900 mb-1">EcoImpacto México</h3>
+                    <p className="text-xs font-semibold text-lime-600 mb-4">{t.eje2Sub}</p>
+                    <p className="text-slate-600 text-sm mb-6 leading-relaxed">
+                      {t.eje2Desc}
+                    </p>
+                  </div>
                 </div>
-                <button onClick={() => handleOpenModal('EcoImpacto México')} className="w-full bg-lime-50 hover:bg-lime-100 text-lime-800 font-semibold py-3 rounded-xl text-sm transition-colors duration-200">
-                  {t.verActividades}
-                </button>
+                <div className="px-7 pb-7">
+                  <button onClick={() => openRegistroModal('EcoImpacto México')} className="w-full bg-lime-50 hover:bg-lime-100 text-lime-800 font-semibold py-3 rounded-xl text-sm transition-colors duration-200 cursor-pointer">
+                    {t.verActividades}
+                  </button>
+                </div>
               </div>
 
-              <div className="group bg-white rounded-3xl p-8 shadow-xl shadow-slate-200/50 border-t-8 border-orange-500 flex flex-col justify-between transform transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl">
+              {/* Eje 3: Zoolidario México */}
+              <div className="group bg-white rounded-3xl overflow-hidden shadow-xl shadow-slate-200/50 border-t-8 border-orange-500 flex flex-col justify-between transform transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl">
                 <div>
-                  <div className="h-28 w-full flex items-center justify-center mb-6 p-2 bg-slate-50 rounded-2xl group-hover:bg-orange-50/40 transition-colors duration-300">
-                    <img src={logoEje3} alt="Zoolidario México" className="max-h-20 w-auto object-contain group-hover:scale-105 transition-transform duration-300" loading="lazy" />
+                  <div className="h-44 w-full flex items-center justify-center p-6 bg-gradient-to-br from-orange-500 via-amber-500 to-rose-600">
+                    <img
+                      src={logoEje3}
+                      alt="Zoolidario México"
+                      className="max-h-24 w-auto object-contain bg-white/95 rounded-2xl p-3 shadow-md group-hover:scale-105 transition-transform duration-300"
+                      loading="lazy"
+                    />
                   </div>
-                  <span className="text-xs font-black uppercase tracking-widest text-orange-700 bg-orange-50 px-3.5 py-1 rounded-full mb-3 inline-block">{t.eje3Badge}</span>
-                  <h3 className="text-xl font-bold text-slate-900 mb-1">Zoolidario México</h3>
-                  <p className="text-xs font-semibold text-orange-600 mb-4">{t.eje3Sub}</p>
-                  <p className="text-slate-600 text-sm mb-6 leading-relaxed">
-                    {t.eje3Desc}
-                  </p>
+                  <div className="p-7">
+                    <span className="text-xs font-black uppercase tracking-widest text-orange-700 bg-orange-50 px-3.5 py-1 rounded-full mb-3 inline-block">{t.eje3Badge}</span>
+                    <h3 className="text-xl font-bold text-slate-900 mb-1">Zoolidario México</h3>
+                    <p className="text-xs font-semibold text-orange-600 mb-4">{t.eje3Sub}</p>
+                    <p className="text-slate-600 text-sm mb-6 leading-relaxed">
+                      {t.eje3Desc}
+                    </p>
+                  </div>
                 </div>
-                <button onClick={() => handleOpenModal('Zoolidario México')} className="w-full bg-orange-50 hover:bg-orange-100 text-orange-800 font-semibold py-3 rounded-xl text-sm transition-colors duration-200">
-                  {t.verActividades}
-                </button>
+                <div className="px-7 pb-7">
+                  <button onClick={() => openRegistroModal('Zoolidario México')} className="w-full bg-orange-50 hover:bg-orange-100 text-orange-800 font-semibold py-3 rounded-xl text-sm transition-colors duration-200 cursor-pointer">
+                    {t.verActividades}
+                  </button>
+                </div>
               </div>
 
-              <div className="group bg-white rounded-3xl p-8 shadow-xl shadow-slate-200/50 border-t-8 border-blue-600 flex flex-col justify-between transform transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl">
+              {/* Eje 4: Red de Líderes */}
+              <div className="group bg-white rounded-3xl overflow-hidden shadow-xl shadow-slate-200/50 border-t-8 border-blue-600 flex flex-col justify-between transform transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl">
                 <div>
-                  <div className="h-28 w-full flex items-center justify-center mb-6 p-2 bg-slate-50 rounded-2xl group-hover:bg-blue-50/40 transition-colors duration-300">
-                    <img src={logoEje4} alt="Red de Líderes" className="max-h-20 w-auto object-contain group-hover:scale-105 transition-transform duration-300" loading="lazy" />
+                  <div className="h-44 w-full relative overflow-hidden bg-blue-50">
+                    <img
+                      src={fotoLideres}
+                      alt="Red de Líderes"
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                      loading="lazy"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/55 via-transparent to-transparent"></div>
+                    <img
+                      src={logoEje4}
+                      alt="Logo Red de Líderes"
+                      className="absolute bottom-3 left-3 h-10 w-auto object-contain bg-white/95 rounded-xl p-1.5 shadow-sm"
+                      loading="lazy"
+                    />
                   </div>
-                  <span className="text-xs font-black uppercase tracking-widest text-blue-700 bg-blue-50 px-3.5 py-1 rounded-full mb-3 inline-block">{t.eje4Badge}</span>
-                  <h3 className="text-xl font-bold text-slate-900 mb-1">Red de Líderes</h3>
-                  <p className="text-xs font-semibold text-blue-600 mb-4">{t.eje4Sub}</p>
-                  <p className="text-slate-600 text-sm mb-6 leading-relaxed">
-                    {t.eje4Desc}
-                  </p>
+                  <div className="p-7">
+                    <span className="text-xs font-black uppercase tracking-widest text-blue-700 bg-blue-50 px-3.5 py-1 rounded-full mb-3 inline-block">{t.eje4Badge}</span>
+                    <h3 className="text-xl font-bold text-slate-900 mb-1">Red de Líderes</h3>
+                    <p className="text-xs font-semibold text-blue-600 mb-4">{t.eje4Sub}</p>
+                    <p className="text-slate-600 text-sm mb-6 leading-relaxed">
+                      {t.eje4Desc}
+                    </p>
+                  </div>
                 </div>
-                <button onClick={() => handleOpenModal('Red de Líderes')} className="w-full bg-blue-50 hover:bg-blue-100 text-blue-800 font-semibold py-3 rounded-xl text-sm transition-colors duration-200">
-                  {t.verActividades}
-                </button>
+                <div className="px-7 pb-7">
+                  <button onClick={() => openRegistroModal('Red de Líderes')} className="w-full bg-blue-50 hover:bg-blue-100 text-blue-800 font-semibold py-3 rounded-xl text-sm transition-colors duration-200 cursor-pointer">
+                    {t.verActividades}
+                  </button>
+                </div>
               </div>
             </div>
           )}
 
           {activeTab === 'eje1' && (
             <div className="grid lg:grid-cols-3 gap-8 items-start">
-              <div className="bg-white rounded-3xl p-8 shadow-xl border-t-8 border-teal-400 flex flex-col justify-between">
+              <div className="bg-white rounded-3xl overflow-hidden shadow-xl border-t-8 border-teal-400 flex flex-col justify-between">
                 <div>
-                  <div className="h-28 w-full flex items-center justify-center mb-6 p-2 bg-slate-50 rounded-2xl">
-                    <img src={logoEje1} alt="Juntos Somos Más" className="max-h-20 w-auto object-contain" loading="lazy" />
+                  <div className="h-44 w-full relative overflow-hidden bg-teal-50">
+                    <img src={fotoJuntos} alt="Juntos Somos Más" className="w-full h-full object-cover" loading="lazy" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/55 via-transparent to-transparent"></div>
+                    <img src={logoEje1} alt="Logo Juntos Somos Más" className="absolute bottom-3 left-3 h-10 w-auto object-contain bg-white/95 rounded-xl p-1.5 shadow-sm" loading="lazy" />
                   </div>
-                  <span className="text-xs font-black uppercase tracking-widest text-teal-700 bg-teal-50 px-3.5 py-1 rounded-full mb-3 inline-block">{t.eje1Badge}</span>
-                  <h3 className="text-2xl font-bold text-slate-900 mb-1">Juntos Somos Más</h3>
-                  <p className="text-xs font-semibold text-teal-600 mb-4">{t.eje1Sub}</p>
-                  <p className="text-slate-600 text-sm mb-6 leading-relaxed">
-                    {t.eje1Desc}
-                  </p>
+                  <div className="p-7">
+                    <span className="text-xs font-black uppercase tracking-widest text-teal-700 bg-teal-50 px-3.5 py-1 rounded-full mb-3 inline-block">{t.eje1Badge}</span>
+                    <h3 className="text-2xl font-bold text-slate-900 mb-1">Juntos Somos Más</h3>
+                    <p className="text-xs font-semibold text-teal-600 mb-4">{t.eje1Sub}</p>
+                    <p className="text-slate-600 text-sm mb-6 leading-relaxed">
+                      {t.eje1Desc}
+                    </p>
+                  </div>
                 </div>
-                <button onClick={() => handleOpenModal('Juntos Somos Más')} className="w-full bg-teal-50 hover:bg-teal-100 text-teal-800 font-semibold py-3 rounded-xl text-sm transition-colors duration-200">
-                  {t.verActividades}
-                </button>
+                <div className="px-7 pb-7">
+                  <button onClick={() => openRegistroModal('Juntos Somos Más')} className="w-full bg-teal-50 hover:bg-teal-100 text-teal-800 font-semibold py-3 rounded-xl text-sm transition-colors duration-200 cursor-pointer">
+                    {t.verActividades}
+                  </button>
+                </div>
               </div>
               <div className="lg:col-span-2 grid sm:grid-cols-3 gap-4">
                 <div className="bg-white p-6 rounded-3xl shadow-xl border border-teal-100 flex flex-col justify-between text-center">
@@ -1739,21 +1381,25 @@ export default function App() {
 
           {activeTab === 'eje2' && (
             <div className="grid lg:grid-cols-3 gap-8 items-start">
-              <div className="bg-white rounded-3xl p-8 shadow-xl border-t-8 border-lime-500 flex flex-col justify-between">
+              <div className="bg-white rounded-3xl overflow-hidden shadow-xl border-t-8 border-lime-500 flex flex-col justify-between">
                 <div>
-                  <div className="h-28 w-full flex items-center justify-center mb-6 p-2 bg-slate-50 rounded-2xl">
-                    <img src={logoEje2} alt="EcoImpacto México" className="max-h-20 w-auto object-contain" loading="lazy" />
+                  <div className="h-44 w-full flex items-center justify-center p-6 bg-gradient-to-br from-emerald-600 via-lime-600 to-teal-700">
+                    <img src={logoEje2} alt="EcoImpacto México" className="max-h-24 w-auto object-contain bg-white/95 rounded-2xl p-3 shadow-md" loading="lazy" />
                   </div>
-                  <span className="text-xs font-black uppercase tracking-widest text-lime-700 bg-lime-50 px-3.5 py-1 rounded-full mb-3 inline-block">{t.eje2Badge}</span>
-                  <h3 className="text-2xl font-bold text-slate-900 mb-1">EcoImpacto México</h3>
-                  <p className="text-xs font-semibold text-lime-600 mb-4">{t.eje2Sub}</p>
-                  <p className="text-slate-600 text-sm mb-6 leading-relaxed">
-                    {t.eje2Desc}
-                  </p>
+                  <div className="p-7">
+                    <span className="text-xs font-black uppercase tracking-widest text-lime-700 bg-lime-50 px-3.5 py-1 rounded-full mb-3 inline-block">{t.eje2Badge}</span>
+                    <h3 className="text-2xl font-bold text-slate-900 mb-1">EcoImpacto México</h3>
+                    <p className="text-xs font-semibold text-lime-600 mb-4">{t.eje2Sub}</p>
+                    <p className="text-slate-600 text-sm mb-6 leading-relaxed">
+                      {t.eje2Desc}
+                    </p>
+                  </div>
                 </div>
-                <button onClick={() => handleOpenModal('EcoImpacto México')} className="w-full bg-lime-50 hover:bg-lime-100 text-lime-800 font-semibold py-3 rounded-xl text-sm transition-colors duration-200">
-                  {t.verActividades}
-                </button>
+                <div className="px-7 pb-7">
+                  <button onClick={() => openRegistroModal('EcoImpacto México')} className="w-full bg-lime-50 hover:bg-lime-100 text-lime-800 font-semibold py-3 rounded-xl text-sm transition-colors duration-200 cursor-pointer">
+                    {t.verActividades}
+                  </button>
+                </div>
               </div>
               <div className="lg:col-span-2 grid sm:grid-cols-3 gap-4">
                 <div className="bg-white p-6 rounded-3xl shadow-xl border border-lime-100 flex flex-col justify-between text-center">
@@ -1783,21 +1429,25 @@ export default function App() {
 
           {activeTab === 'eje3' && (
             <div className="grid lg:grid-cols-3 gap-8 items-start">
-              <div className="bg-white rounded-3xl p-8 shadow-xl border-t-8 border-orange-500 flex flex-col justify-between">
+              <div className="bg-white rounded-3xl overflow-hidden shadow-xl border-t-8 border-orange-500 flex flex-col justify-between">
                 <div>
-                  <div className="h-28 w-full flex items-center justify-center mb-6 p-2 bg-slate-50 rounded-2xl">
-                    <img src={logoEje3} alt="Zoolidario México" className="max-h-20 w-auto object-contain" loading="lazy" />
+                  <div className="h-44 w-full flex items-center justify-center p-6 bg-gradient-to-br from-orange-500 via-amber-500 to-rose-600">
+                    <img src={logoEje3} alt="Zoolidario México" className="max-h-24 w-auto object-contain bg-white/95 rounded-2xl p-3 shadow-md" loading="lazy" />
                   </div>
-                  <span className="text-xs font-black uppercase tracking-widest text-orange-700 bg-orange-50 px-3.5 py-1 rounded-full mb-3 inline-block">{t.eje3Badge}</span>
-                  <h3 className="text-2xl font-bold text-slate-900 mb-1">Zoolidario México</h3>
-                  <p className="text-xs font-semibold text-orange-600 mb-4">{t.eje3Sub}</p>
-                  <p className="text-slate-600 text-sm mb-6 leading-relaxed">
-                    {t.eje3Desc}
-                  </p>
+                  <div className="p-7">
+                    <span className="text-xs font-black uppercase tracking-widest text-orange-700 bg-orange-50 px-3.5 py-1 rounded-full mb-3 inline-block">{t.eje3Badge}</span>
+                    <h3 className="text-2xl font-bold text-slate-900 mb-1">Zoolidario México</h3>
+                    <p className="text-xs font-semibold text-orange-600 mb-4">{t.eje3Sub}</p>
+                    <p className="text-slate-600 text-sm mb-6 leading-relaxed">
+                      {t.eje3Desc}
+                    </p>
+                  </div>
                 </div>
-                <button onClick={() => handleOpenModal('Zoolidario México')} className="w-full bg-orange-50 hover:bg-orange-100 text-orange-800 font-semibold py-3 rounded-xl text-sm transition-colors duration-200">
-                  {t.verActividades}
-                </button>
+                <div className="px-7 pb-7">
+                  <button onClick={() => openRegistroModal('Zoolidario México')} className="w-full bg-orange-50 hover:bg-orange-100 text-orange-800 font-semibold py-3 rounded-xl text-sm transition-colors duration-200 cursor-pointer">
+                    {t.verActividades}
+                  </button>
+                </div>
               </div>
               <div className="lg:col-span-2 grid sm:grid-cols-3 gap-4">
                 <div className="bg-white p-6 rounded-3xl shadow-xl border border-orange-100 flex flex-col justify-between text-center">
@@ -1827,21 +1477,27 @@ export default function App() {
 
           {activeTab === 'eje4' && (
             <div className="grid lg:grid-cols-3 gap-8 items-start">
-              <div className="bg-white rounded-3xl p-8 shadow-xl border-t-8 border-blue-600 flex flex-col justify-between">
+              <div className="bg-white rounded-3xl overflow-hidden shadow-xl border-t-8 border-blue-600 flex flex-col justify-between">
                 <div>
-                  <div className="h-28 w-full flex items-center justify-center mb-6 p-2 bg-slate-50 rounded-2xl">
-                    <img src={logoEje4} alt="Red de Líderes" className="max-h-20 w-auto object-contain" loading="lazy" />
+                  <div className="h-44 w-full relative overflow-hidden bg-blue-50">
+                    <img src={fotoLideres} alt="Red de Líderes" className="w-full h-full object-cover" loading="lazy" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/55 via-transparent to-transparent"></div>
+                    <img src={logoEje4} alt="Logo Red de Líderes" className="absolute bottom-3 left-3 h-10 w-auto object-contain bg-white/95 rounded-xl p-1.5 shadow-sm" loading="lazy" />
                   </div>
-                  <span className="text-xs font-black uppercase tracking-widest text-blue-700 bg-blue-50 px-3.5 py-1 rounded-full mb-3 inline-block">{t.eje4Badge}</span>
-                  <h3 className="text-2xl font-bold text-slate-900 mb-1">Red de Líderes</h3>
-                  <p className="text-xs font-semibold text-blue-600 mb-4">{t.eje4Sub}</p>
-                  <p className="text-slate-600 text-sm mb-6 leading-relaxed">
-                    {t.eje4Desc}
-                  </p>
+                  <div className="p-7">
+                    <span className="text-xs font-black uppercase tracking-widest text-blue-700 bg-blue-50 px-3.5 py-1 rounded-full mb-3 inline-block">{t.eje4Badge}</span>
+                    <h3 className="text-2xl font-bold text-slate-900 mb-1">Red de Líderes</h3>
+                    <p className="text-xs font-semibold text-blue-600 mb-4">{t.eje4Sub}</p>
+                    <p className="text-slate-600 text-sm mb-6 leading-relaxed">
+                      {t.eje4Desc}
+                    </p>
+                  </div>
                 </div>
-                <button onClick={() => handleOpenModal('Red de Líderes')} className="w-full bg-blue-50 hover:bg-blue-100 text-blue-800 font-semibold py-3 rounded-xl text-sm transition-colors duration-200">
-                  {t.verActividades}
-                </button>
+                <div className="px-7 pb-7">
+                  <button onClick={() => openRegistroModal('Red de Líderes')} className="w-full bg-blue-50 hover:bg-blue-100 text-blue-800 font-semibold py-3 rounded-xl text-sm transition-colors duration-200 cursor-pointer">
+                    {t.verActividades}
+                  </button>
+                </div>
               </div>
               <div className="lg:col-span-2 grid sm:grid-cols-3 gap-4">
                 <div className="bg-white p-6 rounded-3xl shadow-xl border border-blue-100 flex flex-col justify-between text-center">
@@ -1872,7 +1528,7 @@ export default function App() {
       </section>
 
       {/* 7. Sección de Contacto */}
-      <section id="contacto" className="py-20 px-6 max-w-6xl mx-auto">
+      <section id="contacto" className="py-24 px-6 max-w-6xl mx-auto">
         <div className="text-center max-w-3xl mx-auto mb-16">
           <span className="text-blue-600 font-bold text-sm tracking-widest uppercase bg-blue-50 px-3.5 py-1 rounded-full">{t.contactoBadge}</span>
           <h2 className="text-3xl sm:text-5xl font-black text-slate-900 mt-3 mb-4 tracking-tight">{t.contactoTitulo}</h2>
@@ -1898,7 +1554,7 @@ export default function App() {
             </div>
             <h4 className="text-xl font-bold text-slate-900 mb-2">{t.correoTitulo}</h4>
             <p className="text-slate-600 text-sm mt-1">
-              <a href="mailto:impactemosmx@gmail.com" className="text-blue-600 underline font-semibold hover:text-blue-700">impactemosmx@gmail.com</a>
+              <a href="mailto:contacto@impactemosmx.org" className="text-blue-600 underline font-semibold hover:text-blue-700">contacto@impactemosmx.org</a>
             </p>
           </div>
 
@@ -1963,9 +1619,33 @@ export default function App() {
           <div>
             <span className="text-xl font-black tracking-tight block">IMPACTEMOS MÉXICO A.C.</span>
             <p className="text-slate-400 text-sm mt-1">{t.footerLema}</p>
+            <div className="flex flex-wrap justify-center md:justify-start items-center gap-4 mt-3 text-xs text-slate-300">
+              <button
+                type="button"
+                onClick={() => setPrivacidadOpen(true)}
+                className="hover:text-teal-300 underline underline-offset-4 transition-colors cursor-pointer"
+              >
+                {t.footerPrivacidad}
+              </button>
+              <a href="#contacto" className="hover:text-teal-300 underline underline-offset-4 transition-colors">
+                {t.navContacto}
+              </a>
+              <a href="https://www.instagram.com/impactemosmx" target="_blank" rel="noopener noreferrer" className="hover:text-teal-300 transition-colors">
+                Instagram
+              </a>
+              <a href="https://www.facebook.com/impactemosmx" target="_blank" rel="noopener noreferrer" className="hover:text-teal-300 transition-colors">
+                Facebook
+              </a>
+              <a href="https://www.tiktok.com/@impactemosmx" target="_blank" rel="noopener noreferrer" className="hover:text-teal-300 transition-colors">
+                TikTok
+              </a>
+              <a href="https://www.youtube.com/@impactemosmx" target="_blank" rel="noopener noreferrer" className="hover:text-teal-300 transition-colors">
+                YouTube
+              </a>
+            </div>
           </div>
           <div className="text-slate-400 text-xs">
-            &copy; 2027 Impactemos México A.C. {t.footerDerechos}
+            &copy; 2026 Impactemos México A.C. {t.footerDerechos}
           </div>
         </div>
       </footer>
@@ -2059,49 +1739,6 @@ export default function App() {
                         placeholder={t.q1OtraPlaceholder}
                         className="mt-2.5 w-full bg-white border border-slate-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 rounded-xl px-4 py-2.5 text-sm outline-none transition-all"
                       />
-                    )}
-
-                    {/* Selector dinámico del menor a apadrinar */}
-                    {esApadrinamientoSeleccionado && (
-                      <div className="mt-4 pt-4 border-t border-slate-200">
-                        <label className="block text-sm font-bold text-blue-900">
-                          {t.qApadrinadoLabel} <span className="text-rose-600">*</span>
-                        </label>
-                        <p className="text-xs text-slate-500 mt-1 mb-2.5">
-                          {t.qApadrinadoDesc}
-                        </p>
-                        <select
-                          name="apadrinado"
-                          required
-                          value={formData.apadrinado}
-                          onChange={handleInputChange}
-                          className="w-full bg-blue-50/70 border border-blue-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-900 outline-none transition-all"
-                        >
-                          <option value="">{t.qApadrinadoPlaceholder}</option>
-                          {menoresDisponiblesSelect.map((menor) => (
-                            <option key={menor.nombre} value={menor.nombre}>
-                              {menor.nombre} ({menor.tipo === "NIÑA" ? t.chipNina : t.chipNino} • {lang === 'es' ? menor.edadEs : menor.edadEn})
-                            </option>
-                          ))}
-                        </select>
-
-                        {menorSeleccionadoForm && (
-                          <div className="mt-2.5 bg-white border border-blue-200 rounded-xl px-4 py-2.5 text-xs text-slate-700 flex flex-wrap gap-x-4 gap-y-1">
-                            <span>
-                              <strong className="text-blue-700">{t.labelEdad}:</strong>{" "}
-                              {lang === 'es' ? menorSeleccionadoForm.edadEs : menorSeleccionadoForm.edadEn}
-                            </span>
-                            <span>
-                              <strong className="text-blue-700">{t.labelRopa}:</strong>{" "}
-                              {lang === 'es' ? menorSeleccionadoForm.ropaEs : menorSeleccionadoForm.ropaEn}
-                            </span>
-                            <span>
-                              <strong className="text-blue-700">{t.labelCalzado}:</strong>{" "}
-                              {lang === 'es' ? menorSeleccionadoForm.calzadoEs : menorSeleccionadoForm.calzadoEn}
-                            </span>
-                          </div>
-                        )}
-                      </div>
                     )}
                   </div>
 
@@ -2388,6 +2025,30 @@ export default function App() {
                     />
                   </div>
 
+                  {/* Aviso de privacidad obligatorio */}
+                  <div className="bg-blue-50/70 p-4 rounded-2xl border border-blue-200/80">
+                    <label className="flex items-start space-x-3 text-sm font-semibold text-slate-800 cursor-pointer">
+                      <input
+                        type="checkbox"
+                        name="aceptoPrivacidad"
+                        required
+                        checked={formData.aceptoPrivacidad}
+                        onChange={handleInputChange}
+                        className="mt-0.5 w-4 h-4 rounded text-blue-600 focus:ring-blue-500 shrink-0"
+                      />
+                      <span>
+                        {t.aceptoPrivacidadLabel} <span className="text-rose-600">*</span>{" "}
+                        <button
+                          type="button"
+                          onClick={() => setPrivacidadOpen(true)}
+                          className="text-blue-600 underline hover:text-blue-800 font-bold ml-1 cursor-pointer"
+                        >
+                          ({t.footerPrivacidad})
+                        </button>
+                      </span>
+                    </label>
+                  </div>
+
                   {/* Botón final para enviar registro */}
                   <div className="pt-2 flex flex-col sm:flex-row items-center justify-end gap-3">
                     <button
@@ -2408,6 +2069,25 @@ export default function App() {
                 </form>
               )}
             </div>
+          </div>
+        </div>
+      )}
+
+      {/* Modal Aviso de Privacidad */}
+      {privacidadOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+          <div className="bg-white rounded-3xl max-w-lg w-full p-8 shadow-2xl relative text-left">
+            <h3 className="text-2xl font-bold text-slate-900 mb-3">{t.privacidadTitulo}</h3>
+            <p className="text-slate-600 text-sm mb-6 leading-relaxed">
+              {t.privacidadTexto}
+            </p>
+            <button
+              type="button"
+              onClick={() => setPrivacidadOpen(false)}
+              className="w-full bg-slate-900 hover:bg-blue-600 text-white font-semibold py-3 rounded-xl transition duration-200 cursor-pointer"
+            >
+              {t.privacidadCerrar}
+            </button>
           </div>
         </div>
       )}
