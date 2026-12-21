@@ -329,7 +329,7 @@ const translations = {
     actProximaBadge: "Próxima actividad",
     actAlbergueTitulo: "Convivio en el Albergue Las Memorias",
     actAlbergueFecha: "Domingo 20 de diciembre de 2026",
-    actAlbergueDesc: "Compartiremos un convivio navideño y entregaremos los regalos de las niñas y niños apadrinados del Albergue Las Memorias, en Tijuana.",
+    actAlbergueDesc: "Compartimos un convivio navideño y entregamos los regalos de las 21 niñas y niños apadrinados del Albergue Las Memorias, en Tijuana, conviviendo también con sus familias.",
     actAlbergueBtn: "Quiero sumarme",
     actAlbergueColab: "En colaboración con:",
 
@@ -542,7 +542,7 @@ const translations = {
     actProximaBadge: "Upcoming activity",
     actAlbergueTitulo: "Gathering at Albergue Las Memorias",
     actAlbergueFecha: "Sunday, December 20, 2026",
-    actAlbergueDesc: "We will share a Christmas gathering and deliver gifts to the sponsored children of Albergue Las Memorias, in Tijuana.",
+    actAlbergueDesc: "We shared a Christmas gathering and delivered gifts to the 21 sponsored children of Albergue Las Memorias, in Tijuana, spending time with their families as well.",
     actAlbergueBtn: "I want to join",
     actAlbergueColab: "In collaboration with:",
 
@@ -1159,90 +1159,30 @@ export default function App() {
           </article>
 
 
-          {/* Próxima actividad: Albergue Las Memorias — 20 de diciembre de 2026 */}
-          <article className="bg-gradient-to-br from-[#0066FF] via-blue-800 to-blue-950 text-white rounded-3xl p-6 sm:p-7 shadow-xl shadow-blue-900/30 border border-blue-800 flex flex-col justify-between hover:shadow-2xl transition-shadow duration-300">
-            <div>
+          {/* Actividad realizada: Albergue Las Memorias — 20 de diciembre de 2026 */}
+          <article className="bg-white rounded-3xl overflow-hidden shadow-xl shadow-slate-200/60 border border-slate-200/80 flex flex-col hover:shadow-2xl transition-shadow duration-300">
+            <div className="p-7 sm:p-8 flex flex-col grow">
               <div className="flex flex-wrap items-center gap-2 mb-3">
-                <span className="text-xs font-black uppercase tracking-widest text-white bg-white/15 px-3.5 py-1 rounded-full">{t.actProximaBadge}</span>
-                <span className="text-xs font-bold text-blue-200">{t.actAlbergueFecha}</span>
+                <span className="text-xs font-black uppercase tracking-widest text-teal-700 bg-teal-50 px-3.5 py-1 rounded-full">{t.actRealizadaBadge}</span>
+                <span className="text-xs font-bold text-slate-500">{t.actAlbergueFecha}</span>
               </div>
-              <h3 className="text-2xl font-black text-white mb-2">{t.actAlbergueTitulo}</h3>
-              <p className="text-blue-100 text-sm sm:text-base leading-relaxed mb-5">
+              <h3 className="text-2xl font-black text-slate-900 mb-2">{t.actAlbergueTitulo}</h3>
+              <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
                 {t.actAlbergueDesc}
               </p>
-              <div className="pt-4 border-t border-white/20">
-                <p className="text-[11px] font-black uppercase tracking-widest text-blue-200 mb-2">{t.actAlbergueColab}</p>
-                <div className="flex items-start gap-5 flex-wrap">
-                  {aliados.slice(0, 3).map((aliado) => (
-                    <div key={aliado.nombre} className="flex flex-col items-center w-24">
-                      <div className="h-9 sm:h-10 flex items-center justify-center">
-                        <img
-                          src={aliado.logo}
-                          alt={aliado.nombre}
-                          className="max-h-full w-auto object-contain"
-                          loading="lazy"
-                        />
-                      </div>
-                      <span className="text-[10px] text-blue-100 font-semibold mt-1 text-center leading-tight">{aliado.nombre}</span>
-                    </div>
-                  ))}
-                </div>
+              <div className="mt-6">
+                <a
+                  href="https://photos.app.goo.gl/6PqLZoBSougYa4Hz9"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm px-6 py-3 rounded-xl shadow-md transition-all duration-200 hover:-translate-y-0.5"
+                >
+                  {t.actRellenoVerMas}
+                  <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
+                    <path d="M7 17L17 7M9 7h8v8" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </a>
               </div>
-            </div>
-            <div>
-              <div className="flex justify-center items-center gap-2.5 flex-wrap">
-              <a
-                href="https://www.instagram.com/impactemosmx"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Instagram"
-                title="Instagram"
-                className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-amber-500 via-rose-500 to-purple-600 text-white flex items-center justify-center shadow-md hover:scale-110 transition-transform duration-200"
-              >
-                <RedSocialIcono red="Instagram" className="w-[18px] h-[18px]" />
-              </a>
-              <a
-                href="https://www.facebook.com/impactemosmx"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Facebook"
-                title="Facebook"
-                className="w-10 h-10 rounded-2xl bg-blue-600 text-white flex items-center justify-center shadow-md hover:scale-110 transition-transform duration-200"
-              >
-                <RedSocialIcono red="Facebook" className="w-[18px] h-[18px]" />
-              </a>
-              <a
-                href="https://www.tiktok.com/@impactemosmx"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="TikTok"
-                title="TikTok"
-                className="w-10 h-10 rounded-2xl bg-slate-900 text-white flex items-center justify-center shadow-md hover:scale-110 transition-transform duration-200"
-              >
-                <RedSocialIcono red="TikTok" className="w-[18px] h-[18px]" />
-              </a>
-              <a
-                href="https://www.youtube.com/@impactemosmx"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="YouTube"
-                title="YouTube"
-                className="w-10 h-10 rounded-2xl bg-red-600 text-white flex items-center justify-center shadow-md hover:scale-110 transition-transform duration-200"
-              >
-                <RedSocialIcono red="YouTube" className="w-[18px] h-[18px]" />
-              </a>
-            </div>
-              <button
-                type="button"
-                onClick={() =>
-                  openRegistroModal(
-                    lang === 'es' ? "Voluntariado general / Próximas actividades" : "General volunteering / Upcoming activities"
-                  )
-                }
-                className="w-full bg-[#0066FF] hover:bg-blue-700 text-white font-bold px-8 py-3 rounded-full shadow-md shadow-blue-500/25 transition-all duration-300 hover:-translate-y-0.5 active:scale-95 cursor-pointer mt-4"
-              >
-                {t.actAlbergueBtn}
-              </button>
             </div>
           </article>
         </div>
