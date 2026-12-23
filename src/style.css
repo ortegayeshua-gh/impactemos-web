@@ -58,6 +58,11 @@
   animation-name: marquee-derecha;
 }
 
+/* Pasarela de fotos (galería del relleno): mismo loop, paso más lento */
+.marquee-track-fotos {
+  animation-duration: 65s;
+}
+
 .marquee-viewport:hover .marquee-track {
   animation-play-state: paused;
 }
