@@ -938,6 +938,15 @@ export default function App() {
       }
 
 
+      // Conversión de Google Ads: registro al Board completado
+      if (window.gtag) {
+        window.gtag('event', 'conversion', {
+          send_to: 'AW-18647853911/8gyYCIrk0NIdENfW_rtF',
+          value: 0.0,
+          currency: 'USD'
+        });
+      }
+
       setSubmitSuccess(true);
     } catch (error) {
       setFormError(t.errConexion);
